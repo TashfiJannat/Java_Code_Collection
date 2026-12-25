@@ -1,4 +1,3 @@
-// Bar chart printing program.
 public class BarChart
 {
    public static void main(String[] args)
