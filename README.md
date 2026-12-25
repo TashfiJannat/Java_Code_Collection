@@ -1,10 +1,8 @@
-# Java Programming Examples – Chapters 6–12 & 15
+# Java Programming Examples
 
-This repository contains a collection of Java programming examples based on *Java How to Program, 10th Edition (Early Objects)*.
+Based on *Java How to Program, 10th Edition (Early Objects)*.
 
-The examples are organized chapter by chapter to make learning, practicing, and reviewing Java programming concepts easier.
-
-| Chapter | Topics |
+| Chapters | Topics |
 |---|---|
 | Chapter 6 | Methods |
 | Chapter 7 | Arrays and ArrayLists |
