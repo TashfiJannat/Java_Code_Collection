@@ -1,0 +1,124 @@
+PDF page 571
+Fig. 12.37: KeyDemo.java
+2
+// Testing KeyDemoFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class KeyDemo 
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      KeyDemoFrame keyDemoFrame = new KeyDemoFrame(); 
+10
+      keyDemoFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      keyDemoFrame.setSize(350, 100); 
+12
+      keyDemoFrame.setVisible(true); 
+13
+   } 
+14
+} // end class KeyDemo
+Fig. 12.37 | Testing KeyDemoFrame. (Part 1 of 2.)
+Fig. 12.36 | Key event handling. (Part 3 of 3.)
+event.isActionKey()
+String temp = KeyEvent.getKeyModifiersText(event.getModifiers());
+
+
+PDF page 572
+528
+Chapter 12
+GUI Components: Part 1
+At line 25, the constructor adds the JTextArea textArea (where the application’s
+output is displayed) to the JFrame. A JTextArea is a multiline area in which you can dis-
+play text. (We discuss JTextAreas in more detail in Section 12.20.) Notice in the screen
+captures that textArea occupies the entire window. This is due to the JFrame’s default
+BorderLayout (discussed in Section 12.18.2 and demonstrated in Fig. 12.41). When a
+single Component is added to a BorderLayout, the Component occupies the entire Con-
+tainer. Line 23 disables the JTextArea so the user cannot type in it. This causes the text
+in the JTextArea to become gray. Line 24 uses method setDisabledTextColor to change
+the text color in the JTextArea to black for readability.
+Methods keyPressed (lines 31–37) and keyReleased (lines 40–46) use KeyEvent
+method getKeyCode to get the virtual key code of the pressed key. Class KeyEvent con-
+tains virtual key-code constants that represent every key on the keyboard. These constants
+can be compared with getKeyCode’s return value to test for individual keys on the key-
+board. The value returned by getKeyCode is passed to static KeyEvent method getKey-
+Text, which returns a string containing the name of the key that was pressed. For a
+complete list of virtual key constants, see the online documentation for class KeyEvent
+(package java.awt.event). Method keyTyped (lines 49–54) uses KeyEvent method get-
+KeyChar (which returns a char) to get the Unicode value of the character typed.
+All three event-handling methods finish by calling method setLines2and3 (lines 57–
+69) and passing it the KeyEvent object. This method uses KeyEvent method isActionKey
+(line 60) to determine whether the key in the event was an action key. Also, InputEvent
+method getModifiers is called (line 62) to determine whether any modifier keys (such as
+Shift, Alt and Ctrl) were pressed when the key event occurred. The result of this method
+is passed to static KeyEvent method getKeyModifiersText, which produces a String
+containing the names of the pressed modifier keys. 
+[Note: If you need to test for a specific key on the keyboard, class KeyEvent provides
+a key constant for each one. These constants can be used from the key event handlers to
+determine whether a particular key was pressed. Also, to determine whether the Alt, Ctrl,
+Meta and Shift keys are pressed individually, InputEvent methods isAltDown, isCon-
+trolDown, isMetaDown and isShiftDown each return a boolean indicating whether the
+particular key was pressed during the key event.]
+12.18 Introduction to Layout Managers
+Layout managers arrange GUI components in a container for presentation purposes. You
+can use the layout managers for basic layout capabilities instead of determining every GUI
+component’s exact position and size. This functionality enables you to concentrate on the
+basic look-and-feel and lets the layout managers process most of the layout details. All lay-
+out managers implement the interface LayoutManager (in package java.awt). Class Con-
+Fig. 12.37 | Testing KeyDemoFrame. (Part 2 of 2.)
+
+
+PDF page 573
+12.18  Introduction to Layout Managers
+529
+tainer’s setLayout method takes an object that implements the LayoutManager interface
+as an argument. There are basically three ways for you to arrange components in a GUI:
+1. Absolute positioning: This provides the greatest level of control over a GUI’s ap-
+pearance. By setting a Container’s layout to null, you can specify the absolute
+position of each GUI component with respect to the upper-left corner of the Con-
+tainer by using Component methods setSize and setLocation or setBounds. If
+you do this, you also must specify each GUI component’s size. Programming a
+GUI with absolute positioning can be tedious, unless you have an integrated de-
+velopment environment (IDE) that can generate the code for you.
+2. Layout managers: Using layout managers to position elements can be simpler and
+faster than creating a GUI with absolute positioning, and makes your GUIs more
+resizable, but you lose some control over the size and the precise positioning of
+each component. 
+3. Visual programming in an IDE: IDEs provide tools that make it easy to create
+GUIs. Each IDE typically provides a GUI design tool that allows you to drag and
+drop GUI components from a tool box onto a design area. You can then position,
+size and align GUI components as you like. The IDE generates the Java code that
+creates the GUI. In addition, you can typically add event-handling code for a par-
+ticular component by double-clicking the component. Some design tools also al-
+low you to use the layout managers described in this chapter and in Chapter 22. 
+Figure 12.38 summarizes the layout managers presented in this chapter. A couple of
+additional layout managers are discussed in Chapter 22. 
+Look-and-Feel Observation 12.15
+Most Java IDEs provide GUI design tools for visually designing a GUI; the tools then
+write Java code that creates the GUI. Such tools often provide greater control over the size,
+position and alignment of GUI components than do the built-in layout managers.
+Look-and-Feel Observation 12.16
+It’s possible to set a Container’s layout to null, which indicates that no layout manager
+should be used. In a Container without a layout manager, you must position and size the
+components and take care that, on resize events, all components are repositioned as neces-
+sary. A component’s resize events can be processed by a ComponentListener.
+Layout manager
+Description
+FlowLayout
+Default for javax.swing.JPanel. Places components sequentially, left to 
+right, in the order they were added. It’s also possible to specify the order 
+of the components by using the Container method add, which takes a 
+Component and an integer index position as arguments.
+BorderLayout
+Default for JFrames (and other windows). Arranges the components 
+into five areas: NORTH, SOUTH, EAST, WEST and CENTER.
+GridLayout
+Arranges the components into rows and columns.
+Fig. 12.38 | Layout managers.

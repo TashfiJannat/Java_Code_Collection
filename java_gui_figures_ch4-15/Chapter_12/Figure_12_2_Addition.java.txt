@@ -1,0 +1,188 @@
+PDF page 520
+Fig. 12.2: Addition.java
+2
+// Addition program that uses JOptionPane for input and output.
+3
+import javax.swing.JOptionPane;
+4
+5
+public class Addition 
+6
+{
+7
+   public static void main(String[] args)
+8
+   {
+9
+      
+10
+      
+11
+      
+Fig. 12.2 | Addition program that uses JOptionPane for input and output. (Part 1 of 2.)
+// obtain user input from JOptionPane input dialogs    
+String firstNumber =                                   
+   JOptionPane.showInputDialog("Enter first integer"); 
+
+
+PDF page 521
+12.3  Simple GUI-Based Input/Output with JOptionPane
+477
+Input Dialogs
+Line 3 imports class JOptionPane. Lines 10–11 declare the local String variable first-
+Number and assign it the result of the call to JOptionPane static method showInputDia-
+log. This method displays an input dialog (see the screen capture in Fig. 12.2(a)), using
+the method’s String argument ("Enter first integer") as a prompt. 
+The user types characters in the text field, then clicks OK or presses the Enter key to
+submit the String to the program. Clicking OK also dismisses (hides) the dialog. [Note:
+If you type in the text field and nothing appears, activate the text field by clicking it with
+the mouse.] Unlike Scanner, which can be used to input values of several types from the
+user at the keyboard, an input dialog can input only Strings. This is typical of most GUI
+12
+      
+13
+      
+14
+15
+      // convert String inputs to int values for use in a calculation
+16
+      int number1 = Integer.parseInt(firstNumber);                 
+17
+      int number2 = Integer.parseInt(secondNumber);                
+18
+19
+      int sum = number1 + number2; 
+20
+21
+      
+22
+      
+23
+      
+24
+   } 
+25
+} // end class Addition
+Look-and-Feel Observation 12.2
+The prompt in an input dialog typically uses sentence-style capitalization—a style that
+capitalizes only the first letter of the first word in the text unless the word is a proper noun
+(for example, Jones). 
+Fig. 12.2 | Addition program that uses JOptionPane for input and output. (Part 2 of 2.)
+String secondNumber =                                  
+   JOptionPane.showInputDialog("Enter second integer");
+// display result in a JOptionPane message dialog       
+JOptionPane.showMessageDialog(null, "The sum is " + sum,
+   "Sum of Two Integers", JOptionPane.PLAIN_MESSAGE);   
+(a) Input dialog displayed by lines 10–11
+(b) Input dialog displayed by lines 12–13
+When the user clicks OK,
+showInputDialog returns
+to the program the 100 typed
+by the user as a String; the
+program must convert the
+String to an int
+Text field in which the 
+user types a value
+Prompt to the user
+(c) Message dialog displayed by lines 22–23—When the user clicks 
+OK, the message dialog is dismissed (removed from the screen)
+
+
+PDF page 522
+478
+Chapter 12
+GUI Components: Part 1
+components. The user can type any characters in the input dialog’s text field. Our program
+assumes that the user enters a valid integer. If the user clicks Cancel, showInputDialog
+returns null. If the user either types a noninteger value or clicks the Cancel button in the
+input dialog, an exception will occur and the program will not operate correctly. Lines 12–
+13 display another input dialog that prompts the user to enter the second integer. Each
+JOptionPane dialog that you display is a so called modal dialog—while the dialog is on
+the screen, the user cannot interact with the rest of the application.
+Converting Strings to int Values
+To perform the calculation, we convert the Strings that the user entered to int values.
+Recall that the Integer class’s static method parseInt converts its String argument to
+an int value and might throw a NumberFormatException. Lines 16–17 assign the convert-
+ed values to local variables number1 and number2, and line 19 sums these values.
+Message Dialogs
+Lines 22–23 use JOptionPane static method showMessageDialog to display a message di-
+alog (the last screen of Fig. 12.2) containing the sum. The first argument helps the Java ap-
+plication determine where to position the dialog box. A dialog is typically displayed from a
+GUI application with its own window. The first argument refers to that window (known as
+the parent window) and causes the dialog to appear centered over the parent (as we’ll do in
+Section 12.9). If the first argument is null, the dialog box is displayed at the center of your
+screen. The second argument is the message to display—in this case, the result of concatenat-
+ing the String "The sum is " and the value of sum. The third argument—"Sum of Two In-
+tegers"—is the String that should appear in the title bar at the top of the dialog. The fourth
+argument—JOptionPane.PLAIN_MESSAGE—is the type of message dialog to display. A
+PLAIN_MESSAGE dialog does not display an icon to the left of the message. Class JOptionPane
+provides several overloaded versions of methods showInputDialog and showMessageDialog,
+as well as methods that display other dialog types. For complete information, visit http://
+docs.oracle.com/javase/7/docs/api/javax/swing/JOptionPane.html.
+JOptionPane Message Dialog Constants
+The constants that represent the message dialog types are shown in Fig. 12.3. All message
+dialog types except PLAIN_MESSAGE display an icon to the left of the message. These icons
+provide a visual indication of the message’s importance to the user. A QUESTION_MESSAGE
+icon is the default icon for an input dialog box (see Fig. 12.2). 
+Look-and-Feel Observation 12.3
+Do not overuse modal dialogs, as they can reduce the usability of your applications. Use a
+modal dialog only when it’s necessary to prevent users from interacting with the rest of an
+application until they dismiss the dialog.
+Look-and-Feel Observation 12.4
+The title bar of a window typically uses book-title capitalization—a style that capital-
+izes the first letter of each significant word in the text and does not end with any punctu-
+ation (for example, Capitalization in a Book Title).
+
+
+PDF page 523
+12.4  Overview of Swing Components
+479
+12.4 Overview of Swing Components
+Though it’s possible to perform input and output using the JOptionPane dialogs, most
+GUI applications require more elaborate user interfaces. The remainder of this chapter
+discusses many GUI components that enable application developers to create robust
+GUIs. Figure 12.4 lists several basic Swing GUI components that we discuss. 
+Swing vs. AWT
+There are actually two sets of Java GUI components. In Java’s early days, GUIs were built
+with components from the Abstract Window Toolkit (AWT) in package java.awt.
+These look like the native GUI components of the platform on which a Java program ex-
+ecutes. For example, a Button object displayed in a Java program running on Microsoft
+Windows looks like those in other Windows applications. On Apple Mac OS X, the But-
+ton looks like those in other Mac applications. Sometimes, even the manner in which a
+user can interact with an AWT component differs between platforms. The component’s ap-
+pearance and the way in which the user interacts with it are known as its look-and-feel. 
+Message dialog type
+Icon
+Description
+ERROR_MESSAGE 
+Indicates an error.
+INFORMATION_MESSAGE 
+Indicates an informational message. 
+WARNING_MESSAGE 
+Warns of a potential problem.
+QUESTION_MESSAGE 
+Poses a question. This dialog normally requires a 
+response, such as clicking a Yes or a No button.
+PLAIN_MESSAGE 
+no 
+icon
+A dialog that contains a message, but no icon.
+Fig. 12.3 | JOptionPane static constants for message dialogs.
+Component
+Description
+JLabel 
+Displays uneditable text and/or icons.
+JTextField 
+Typically receives input from the user.
+JButton 
+Triggers an event when clicked with the mouse.
+JCheckBox 
+Specifies an option that can be selected or not selected.
+JComboBox 
+A drop-down list of items from which the user can make a selection.
+JList 
+A list of items from which the user can make a selection by clicking on any one 
+of them. Multiple elements can be selected.
+JPanel 
+An area in which components can be placed and organized. 
+Fig. 12.4 | Some basic Swing GUI components.

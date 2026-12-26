@@ -1,0 +1,122 @@
+PDF page 550
+Fig. 12.22: ComboBoxTest.java
+2
+// Testing ComboBoxFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class ComboBoxTest
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      ComboBoxFrame comboBoxFrame = new ComboBoxFrame(); 
+10
+      comboBoxFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      comboBoxFrame.setSize(350, 150); 
+12
+      comboBoxFrame.setVisible(true); 
+13
+   } 
+14
+} // end class ComboBoxTest
+Fig. 12.22 | Testing ComboBoxFrame.
+Fig. 12.21 | JComboBox that displays a list of image names. (Part 2 of 2.)
+Scrollbar to scroll through the 
+items in the list
+Scroll arrows
+Scroll box
+
+
+PDF page 551
+12.11  JComboBox; Using an Anonymous Inner Class for Event Handling
+507
+Lines 19–23 (Fig. 12.21) declare and initialize array icons with four new ImageIcon
+objects. String array names (lines 17–18) contains the names of the four image files that
+are stored in the same directory as the application.
+At line 31, the constructor initializes a JComboBox object with the Strings in array
+names as the elements in the list. Each item in the list has an index. The first item is added
+at index 0, the next at index 1 and so forth. The first item added to a JComboBox appears
+as the currently selected item when the JComboBox is displayed. Other items are selected
+by clicking the JComboBox, then selecting an item from the list that appears.
+Line 32 uses JComboBox method setMaximumRowCount to set the maximum number
+of elements that are displayed when the user clicks the JComboBox. If there are additional
+items, the JComboBox provides a scrollbar (see the first screen) that allows the user to scroll
+through all the elements in the list. The user can click the scroll arrows at the top and
+bottom of the scrollbar to move up and down through the list one element at a time, or
+else drag the scroll box in the middle of the scrollbar up and down. To drag the scroll box,
+position the mouse cursor on it, hold the mouse button down and move the mouse. In
+this example, the drop-down list is too short to drag the scroll box, so you can click the up
+and down arrows or use your mouse’s wheel to scroll through the four items in the list.
+Line 49 attaches the JComboBox to the ComboBoxFrame’s FlowLayout (set in line 29). Line
+50 creates the JLabel that displays ImageIcons and initializes it with the first ImageIcon
+in array icons. Line 51 attaches the JLabel to the ComboBoxFrame’s FlowLayout.
+Using an Anonymous Inner Class for Event Handling
+Lines 34–46 are one statement that declares the event listener’s class, creates an object of
+that class and registers it as imagesJComboBox’s ItemEvent listener. This event-listener ob-
+ject is an instance of an anonymous inner class—a class that’s declared without a name
+and typically appears inside a method declaration. As with other inner classes, an anonymous
+inner class can access its top-level class’s members. However, an anonymous inner class has
+limited access to the local variables of the method in which it’s declared. Since an anony-
+mous inner class has no name, one object of the class must be created at the point where
+the class is declared (starting at line 35). 
+Lines 34–47 are a call to imagesJComboBox’s addItemListener method. The argu-
+ment to this method must be an object that is an ItemListener (i.e., any object of a class
+that implements ItemListener). Lines 35–46 are a class-instance creation expression that
+declares an anonymous inner class and creates one object of that class. A reference to that
+object is then passed as the argument to addItemListener. The syntax ItemListener()
+Look-and-Feel Observation 12.12
+Set the maximum row count for a JComboBox to a number of rows that prevents the list
+from expanding outside the bounds of the window in which it’s used. 
+Software Engineering Observation 12.3
+An anonymous inner class declared in a method can access the instance variables and
+methods of the top-level class object that declared it, as well as the method’s final local
+variables, but cannot access the method’s non-final local variables. As of Java SE 8,
+anonymous inner classes may also access a methods “effectively final” local variables—see
+Chapter 17 for more information.
+
+
+PDF page 552
+508
+Chapter 12
+GUI Components: Part 1
+after new begins the declaration of an anonymous inner class that implements interface
+ItemListener. This is similar to beginning a class declaration with 
+The opening left brace at line 36 and the closing right brace at line 46 delimit the
+body of the anonymous inner class. Lines 38–45 declare the ItemListener’s itemState-
+Changed method. When the user makes a selection from imagesJComboBox, this method
+sets label’s Icon. The Icon is selected from array icons by determining the index of the
+selected item in the JComboBox with method getSelectedIndex in line 44. For each item
+selected from a JComboBox, another item is first deselected—so two ItemEvents occur
+when an item is selected. We wish to display only the icon for the item the user just
+selected. For this reason, line 42 determines whether ItemEvent method getStateChange
+returns ItemEvent.SELECTED. If so, lines 43–44 set label’s icon.
+The syntax shown in lines 35–46 for creating an event handler with an anonymous
+inner class is similar to the code that would be generated by a Java integrated development
+environment (IDE). Typically, an IDE enables you to design a GUI visually, then it gen-
+erates code that implements the GUI. You simply insert statements in the event-handling
+methods that declare how to handle each event.
+Java SE 8: Implementing Anonymous Inner Classes with Lambdas
+In Section 17.9, we show how to use Java SE 8 lambdas to create event handlers. As you’ll
+learn, the compiler translates a lambda into an object of an anonymous inner class. 
+12.12 JList 
+A list displays a series of items from which the user may select one or more items (see the output
+of Fig. 12.24). Lists are created with class JList, which directly extends class JComponent.
+Class JList—which like JComboBox is a generic class—supports single-selection lists (which
+allow only one item to be selected at a time) and multiple-selection lists (which allow any
+number of items to be selected). In this section, we discuss single-selection lists.
+The application of Figs. 12.23–12.24 creates a JList containing 13 color names.
+When a color name is clicked in the JList, a ListSelectionEvent occurs and the appli-
+cation changes the background color of the application window to the selected color. Class
+ListTest (Fig. 12.24) contains the main method that executes this application.
+public class MyHandler implements ItemListener
+Software Engineering Observation 12.4
+Like any other class, when an anonymous inner class implements an interface, the class
+must implement every abstract method in the interface.
+1
+// 

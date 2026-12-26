@@ -1,0 +1,167 @@
+PDF page 612
+Fig. 13.11: FontJPanel.java
+2
+// Display strings in different fonts and colors.
+3
+4
+import java.awt.Color;
+5
+import java.awt.Graphics;
+6
+import javax.swing.JPanel;
+7
+8
+public class FontJPanel extends JPanel
+9
+{
+10
+   // display Strings in different fonts and colors
+11
+   @Override
+12
+   public void paintComponent(Graphics g)
+13
+   {
+14
+      super.paintComponent(g); 
+15
+16
+      // set font to Serif (Times), bold, 12pt and draw a string 
+17
+      
+18
+      g.drawString("Serif 12 point bold.", 20, 30);
+19
+20
+      // set font to Monospaced (Courier), italic, 24pt and draw a string 
+21
+      
+22
+      g.drawString("Monospaced 24 point italic.", 20, 50);
+23
+24
+      // set font to SansSerif (Helvetica), plain, 14pt and draw a string 
+25
+      
+26
+      g.drawString("SansSerif 14 point plain.", 20, 70);
+27
+28
+      // set font to Serif (Times), bold/italic, 18pt and draw a string
+29
+      g.setColor(Color.RED);
+30
+      
+31
+      g.drawString(
+ + " " + 
+ +
+32
+         " point bold italic.", 20, 90);
+33
+   } 
+34
+} // end class FontJPanel
+Fig. 13.11 | Display strings in different fonts and colors.
+1
+// Fig. 13.12: Fonts.java
+2
+// Using fonts.
+3
+import javax.swing.JFrame;
+4
+5
+public class Fonts 
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+10
+      // create frame for FontJPanel
+11
+      JFrame frame = new JFrame("Using fonts");
+12
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+14
+      FontJPanel fontJPanel = new FontJPanel();
+15
+      frame.add(fontJPanel); 
+Fig. 13.12 | Using fonts. (Part 1 of 2.)
+import java.awt.Font;
+g.setFont(new Font("Serif", Font.BOLD, 12));
+g.setFont(new Font("Monospaced", Font.ITALIC, 24));
+g.setFont(new Font("SansSerif", Font.PLAIN, 14));
+g.setFont(new Font("Serif", Font.BOLD + Font.ITALIC, 18));
+g.getFont().getName()
+g.getFont().getSize()
+
+
+PDF page 613
+13.4  Manipulating Fonts
+569
+Font Metrics
+Sometimes it’s necessary to get information about the current drawing font, such as its
+name, style and size. Several Font methods used to get font information are summarized
+in Fig. 13.10. Method getStyle returns an integer value representing the current style.
+The integer value returned is either Font.PLAIN, Font.ITALIC, Font.BOLD or the combi-
+nation of Font.ITALIC and Font.BOLD. Method getFamily returns the name of the font
+family to which the current font belongs. The name of the font family is platform specific.
+Font methods are also available to test the style of the current font, and these too are sum-
+marized in Fig. 13.10. Methods isPlain, isBold and isItalic return true if the current
+font style is plain, bold or italic, respectively.
+Figure 13.13 illustrates some of the common font metrics, which provide precise
+information about a font, such as height, descent (the amount a character dips below the
+baseline), ascent (the amount a character rises above the baseline) and leading (the differ-
+ence between the descent of one line of text and the ascent of the line of text below it—
+that is, the interline spacing). 
+Class FontMetrics declares several methods for obtaining font metrics. These
+methods and Graphics method getFontMetrics are summarized in Fig. 13.14. The
+application of Figs. 13.15–13.16 uses the methods of Fig. 13.14 to obtain font metric
+information for two fonts.    
+16
+      frame.setSize(420, 150); 
+17
+      frame.setVisible(true); 
+18
+   } 
+19
+} // end class Fonts
+Fig. 13.13 | Font metrics.
+Fig. 13.12 | Using fonts. (Part 2 of 2.)
+ascent
+height
+leading
+descent
+baseline
+
+
+PDF page 614
+570
+Chapter 13
+Graphics and Java 2D
+Method
+Description
+FontMetrics methods 
+public int getAscent() 
+Returns the ascent of a font in points.
+public int getDescent() 
+Returns the descent of a font in points.
+public int getLeading() 
+Returns the leading of a font in points.
+public int getHeight() 
+Returns the height of a font in points.
+Graphics methods for getting a Font’s FontMetrics
+public FontMetrics getFontMetrics() 
+   
+Returns the FontMetrics object for the current drawing Font. 
+public FontMetrics getFontMetrics(Font f) 
+   
+Returns the FontMetrics object for the specified Font argument.
+Fig. 13.14 | FontMetrics and Graphics methods for obtaining font metrics.
+1
+// 

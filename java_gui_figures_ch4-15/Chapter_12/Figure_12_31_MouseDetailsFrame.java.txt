@@ -1,0 +1,101 @@
+PDF page 563
+Fig. 12.31: MouseDetailsFrame.java
+2
+// Demonstrating mouse clicks and distinguishing between mouse buttons.
+3
+import java.awt.BorderLayout;
+4
+import java.awt.event.MouseAdapter;
+5
+import java.awt.event.MouseEvent;
+6
+import javax.swing.JFrame;
+7
+import javax.swing.JLabel;
+8
+9
+public class MouseDetailsFrame extends JFrame 
+10
+{
+11
+   private String details; // String displayed in the statusBar 
+12
+   private final JLabel statusBar; // JLabel at bottom of window
+13
+14
+   // constructor sets title bar String and register mouse listener
+15
+   public MouseDetailsFrame()
+16
+   {
+17
+      super("Mouse clicks and buttons");
+18
+19
+      statusBar = new JLabel("Click the mouse");
+20
+      add(statusBar, BorderLayout.SOUTH);
+21
+      
+22
+   } 
+23
+24
+   // inner class to handle mouse events
+25
+   private class MouseClickHandler extends MouseAdapter 
+26
+   {
+27
+      // handle mouse-click event and determine which button was pressed
+28
+      @Override
+29
+      public void mouseClicked(MouseEvent event)
+30
+      {
+Fig. 12.31 | Demonstrating mouse clicks and distinguishing between mouse buttons. (Part 1 of 2.)
+addMouseListener(new MouseClickHandler()); // add handler
+
+
+PDF page 564
+520
+Chapter 12
+GUI Components: Part 1
+31
+         int xPos = event.getX(); // get x-position of mouse
+32
+         int yPos = event.getY(); // get y-position of mouse
+33
+34
+         details = String.format("Clicked %d time(s)", 
+35
+            
+);
+36
+      
+37
+         if (
+) // right mouse button   
+38
+            details += " with right mouse button";
+39
+         else if (
+) // middle mouse button
+40
+            details += " with center mouse button";
+41
+         else // left mouse button                       
+42
+            details += " with left mouse button";
+43
+44
+         statusBar.setText(details); // display message in statusBar
+45
+      } 
+46
+   } 
+47
+} // end class MouseDetailsFrame
+1
+// 

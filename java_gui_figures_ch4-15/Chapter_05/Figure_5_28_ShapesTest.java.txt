@@ -1,0 +1,105 @@
+PDF page 232
+Fig. 5.28: ShapesTest.java
+2
+// Obtaining user input and creating a JFrame to display Shapes.
+3
+import javax.swing.JFrame; //handle the display
+4
+import javax.swing.JOptionPane;
+5
+6
+public class ShapesTest
+7
+{
+8
+   public static void main(String[] args)
+9
+   {
+Fig. 5.28 | Obtaining user input and creating a JFrame to display Shapes. (Part 1 of 2.)
+
+
+PDF page 233
+5.11  (Optional) GUI and Graphics Case Study: Drawing Rectangles and Ovals
+189
+GUI and Graphics Case Study Exercises
+5.1
+Draw 12 concentric circles in the center of a JPanel (Fig. 5.29). The innermost circle
+should have a radius of 10 pixels, and each successive circle should have a radius 10 pixels larger than
+the previous one. Begin by finding the center of the JPanel. To get the upper-left corner of a circle,
+move up one radius and to the left one radius from the center. The width and height of the bound-
+ing rectangle are both the same as the circle’s diameter (i.e., twice the radius). 
+10
+      // obtain user's choice
+11
+      String input = JOptionPane.showInputDialog(
+12
+         "Enter 1 to draw rectangles
+" +
+13
+         "Enter 2 to draw ovals");
+14
+      
+15
+      int choice = Integer.parseInt(input); // convert input to int
+16
+      
+17
+      // create the panel with the user's input
+18
+      Shapes panel = new Shapes(choice);
+19
+      
+20
+      JFrame application = new JFrame(); // creates a new JFrame
+21
+22
+      application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+23
+      application.add(panel); 
+24
+      application.setSize(300, 300); 
+25
+      application.setVisible(true); 
+26
+   }
+27
+} // end class ShapesTest
+Fig. 5.28 | Obtaining user input and creating a JFrame to display Shapes. (Part 2 of 2.)
+\n
+
+
+PDF page 234
+190
+Chapter 5
+Control Statements: Part 2; Logical Operators
+5.2
+Modify Exercise 5.16 from the end-of-chapter exercises to read input using dialogs and to
+display the bar chart using rectangles of varying lengths.
+5.12 Wrap-Up
+In this chapter, we completed our introduction to control statements, which enable you to
+control the flow of execution in methods. Chapter 4 discussed if, if…else and while. This
+chapter demonstrated for, do…while and switch. We showed that any algorithm can be
+developed using combinations of the sequence structure, the three types of selection state-
+ments—if, if…else and switch—and the three types of repetition statements—while,
+do…while and for. In this chapter and Chapter 4, we discussed how you can combine these
+building blocks to utilize proven program-construction and problem-solving techniques.
+You used the break statement to exit a switch statement and to immediately terminate a
+loop, and used a continue statement to terminate a loop’s current iteration and proceed with
+the loop’s next iteration. This chapter also introduced Java’s logical operators, which enable
+you to use more complex conditional expressions in control statements. In Chapter 6, we ex-
+amine methods in greater depth.
+Fig. 5.29 | Drawing concentric circles.
+Summary
+Section 5.2 Essentials of Counter-Controlled Repetition
+• Counter-controlled repetition (p. 153) requires a control variable, the initial value of the control
+variable, the increment by which the control variable is modified each time through the loop (al-
+so known as each iteration of the loop) and the loop-continuation condition that determines
+whether looping should continue.
+• You can declare a variable and initialize it in the same statement. 
+Section 5.3 for Repetition Statement
+• The while statement can be used to implement any counter-controlled loop. 
+• The for statement (p. 155) specifies all the details of counter-controlled repetition in its header 
+• When the for statement begins executing, its control variable is declared and initialized. If the
+loop-continuation condition is initially true, the body executes. After executing the loop’s body,
+the increment expression executes. Then the loop-continuation test is performed again to deter-
+mine whether the program should continue with the next iteration of the loop. 

@@ -1,0 +1,134 @@
+PDF page 582
+Fig. 12.45: PanelFrame.java
+2
+// Using a JPanel to help lay out components.
+3
+import java.awt.GridLayout;
+4
+import java.awt.BorderLayout;
+5
+import javax.swing.JFrame;
+6
+import javax.swing.JPanel;
+7
+import javax.swing.JButton;
+8
+9
+public class PanelFrame extends JFrame 
+10
+{
+11
+   
+12
+   private final JButton[] buttons;
+13
+14
+   // no-argument constructor
+15
+   public PanelFrame()
+16
+   {
+17
+      super("Panel Demo");
+18
+      buttons = new JButton[5];
+19
+      
+20
+      
+21
+22
+      // create and add buttons
+23
+      for (int count = 0; count < buttons.length; count++) 
+24
+      {
+25
+         buttons[count] = new JButton("Button " + (count + 1));
+26
+         
+27
+      }
+28
+29
+      
+30
+   }
+31
+} // end class PanelFrame
+Fig. 12.45 | JPanel with five JButtons in a GridLayout attached to the SOUTH region of a 
+BorderLayout.
+1
+// Fig. 12.46: PanelDemo.java
+2
+// Testing PanelFrame.
+3
+import javax.swing.JFrame;
+4
+Fig. 12.46 | Testing PanelFrame. (Part 1 of 2.)
+private final JPanel buttonJPanel; // panel to hold buttons
+buttonJPanel = new JPanel();                              
+buttonJPanel.setLayout(new GridLayout(1, buttons.length));
+buttonJPanel.add(buttons[count]); // add button to panel
+add(buttonJPanel, BorderLayout.SOUTH); // add panel to JFrame
+
+
+PDF page 583
+12.20  JTextArea
+539
+After JPanel buttonJPanel is declared (line 11 of Fig. 12.45) and created (line 19),
+line 20 sets buttonJPanel’s layout to a GridLayout of one row and five columns (there
+are five JButtons in array buttons). Lines 23–27 add the JButtons in the array to the
+JPanel. Line 26 adds the buttons directly to the JPanel—class JPanel does not have a
+content pane, unlike a JFrame. Line 29 uses the JFrame’s default BorderLayout to add
+buttonJPanel to the SOUTH region. The SOUTH region is as tall as the buttons on button-
+JPanel. A JPanel is sized to the components it contains. As more components are added,
+the JPanel grows (according to the restrictions of its layout manager) to accommodate
+the components. Resize the window to see how the layout manager affects the size of the
+JButtons.
+12.20 JTextArea 
+A JTextArea provides an area for manipulating multiple lines of text. Like class JTextField,
+JTextArea is a subclass of JTextComponent, which declares common methods for JText-
+Fields, JTextAreas and several other text-based GUI components. 
+The application in Figs. 12.47–12.48 demonstrates JTextAreas. One JTextArea dis-
+plays text that the user can select. The other is uneditable by the user and is used to display
+the text the user selected in the first JTextArea. Unlike JTextFields, JTextAreas do not
+have action events—when you press Enter while typing in a JTextArea, the cursor simply
+moves to the next line. As with multiple-selection JLists (Section 12.13), an external
+event from another GUI component indicates when to process the text in a JTextArea.
+For example, when typing an e-mail message, you normally click a Send button to send
+the text of the message to the recipient. Similarly, when editing a document in a word pro-
+cessor, you normally save the file by selecting a Save or Save As… menu item. In this pro-
+gram, the button Copy >>> generates the external event that copies the selected text in the
+left JTextArea and displays it in the right JTextArea. 
+5
+public class PanelDemo extends JFrame 
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      PanelFrame panelFrame = new PanelFrame(); 
+10
+      panelFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      panelFrame.setSize(450, 200); 
+12
+      panelFrame.setVisible(true); 
+13
+   } 
+14
+} // end class PanelDemo
+Fig. 12.46 | Testing PanelFrame. (Part 2 of 2.)
+
+
+PDF page 584
+540
+Chapter 12
+GUI Components: Part 1
+In the constructor (lines 18–48), line 21 creates a Box container (package
+javax.swing) to organize the GUI components. Box is a subclass of Container that uses
+1
+// 

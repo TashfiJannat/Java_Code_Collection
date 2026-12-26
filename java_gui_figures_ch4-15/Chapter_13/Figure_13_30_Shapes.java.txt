@@ -1,0 +1,162 @@
+PDF page 627
+Fig. 13.30: Shapes.java
+2
+// Testing ShapesJPanel.
+3
+import javax.swing.JFrame;
+4
+5
+public class Shapes
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+10
+      // create frame for ShapesJPanel
+11
+      JFrame frame = new JFrame("Drawing 2D shapes");
+12
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+14
+      // create ShapesJPanel
+15
+      ShapesJPanel shapesJPanel = new ShapesJPanel();
+16
+17
+      frame.add(shapesJPanel); 
+18
+      frame.setSize(425, 200); 
+19
+      frame.setVisible(true); 
+20
+   } 
+21
+} // end class Shapes
+Fig. 13.30 | Testing ShapesJPanel. (Part 1 of 2.)
+Fig. 13.29 | Demonstrating some Java 2D shapes. (Part 2 of 2.)
+// paint buffImage onto the JFrame                        
+g2d.setPaint(new TexturePaint(buffImage,                  
+   new Rectangle(10, 10)));                               
+g2d.fill(                                                 
+   new RoundRectangle2D.Double(155, 30, 75, 100, 50, 50));
+// draw 2D pie-shaped arc in white                        
+g2d.setPaint(Color.WHITE);                                
+g2d.setStroke(new BasicStroke(6.0f));                     
+g2d.draw(                                                 
+   new Arc2D.Double(240, 30, 75, 100, 0, 270, Arc2D.PIE));
+// draw 2D lines in green and yellow           
+g2d.setPaint(Color.GREEN);                     
+g2d.draw(new Line2D.Double(395, 30, 320, 150));
+
+
+PDF page 628
+584
+Chapter 13
+Graphics and Java 2D
+Ovals, Gradient Fills and Paint Objects
+The first shape we draw is an oval filled with gradually changing colors. Lines 28–29 invoke
+Graphics2D method setPaint to set the Paint object that determines the color for the
+shape to display. A Paint object implements interface java.awt.Paint. It can be some-
+thing as simple as one of the predeclared Color objects introduced in Section 13.3 (class
+Color implements Paint), or it can be an instance of the Java 2D API’s GradientPaint,
+SystemColor, TexturePaint, LinearGradientPaint or RadialGradientPaint classes. In
+this case, we use a GradientPaint object.
+Class GradientPaint helps draw a shape in gradually changing colors—called a gra-
+dient. The GradientPaint constructor used here requires seven arguments. The first two
+specify the starting coordinates for the gradient. The third specifies the starting Color for
+the gradient. The fourth and fifth specify the ending coordinates for the gradient. The
+sixth specifies the ending Color for the gradient. The last argument specifies whether the
+gradient is cyclic (true) or acyclic (false). The two sets of coordinates determine the
+direction of the gradient. Because the second coordinate (35, 100) is down and to the right
+of the first coordinate (5, 30), the gradient goes down and to the right at an angle. Because
+this gradient is cyclic (true), the color starts with blue, gradually becomes yellow, then
+gradually returns to blue. If the gradient is acyclic, the color transitions from the first color
+specified (e.g., blue) to the second color (e.g., yellow).
+Line 30 uses Graphics2D method fill to draw a filled Shape object—an object that
+implements interface Shape (package java.awt). In this case, we display an
+Ellipse2D.Double object. The Ellipse2D.Double constructor receives four arguments
+specifying the bounding rectangle for the ellipse to display.
+Rectangles, Strokes
+Next we draw a red rectangle with a thick border. Line 33 invokes setPaint to set the
+Paint object to Color.RED. Line 34 uses Graphics2D method setStroke to set the char-
+acteristics of the rectangle’s border (or the lines for any other shape). Method setStroke
+requires as its argument an object that implements interface Stroke (package java.awt).
+In this case, we use an instance of class BasicStroke. Class BasicStroke provides several
+constructors to specify the width of the line, how the line ends (called the end caps), how
+lines join together (called line joins) and the dash attributes of the line (if it’s a dashed
+line). The constructor here specifies that the line should be 10 pixels wide.
+Line 35 uses Graphics2D method draw to draw a Shape object—in this case, a
+Rectangle2D.Double. The Rectangle2D.Double constructor receives arguments speci-
+fying the rectangle’s upper-left x-coordinate, upper-left y-coordinate, width and height.
+Fig. 13.30 | Testing ShapesJPanel. (Part 2 of 2.)
+
+
+PDF page 629
+13.8  Java 2D API
+585
+Rounded Rectangles, BufferedImages and TexturePaint Objects
+Next we draw a rounded rectangle filled with a pattern created in a BufferedImage (pack-
+age java.awt.image) object. Lines 38–39 create the BufferedImage object. Class Buff-
+eredImage can be used to produce images in color and grayscale. This particular
+BufferedImage is 10 pixels wide and 10 pixels tall (as specified by the first two arguments
+of the constructor). The third argument BufferedImage.TYPE_INT_RGB indicates that the
+image is stored in color using the RGB color scheme.
+To create the rounded rectangle’s fill pattern, we must first draw into the Buffered-
+Image. Line 42 creates a Graphics2D object (by calling BufferedImage method create-
+Graphics) that can be used to draw into the BufferedImage. Lines 43–50 use methods
+setColor, fillRect and drawRect to create the pattern.
+Lines 53–54 set the Paint object to a new TexturePaint (package java.awt) object.
+A TexturePaint object uses the image stored in its associated BufferedImage (the first
+constructor argument) as the fill texture for a filled-in shape. The second argument spec-
+ifies the Rectangle area from the BufferedImage that will be replicated through the tex-
+ture. In this case, the Rectangle is the same size as the BufferedImage. However, a smaller
+portion of the BufferedImage can be used.
+Lines 55–56 use Graphics2D method fill to draw a filled Shape object—in this case,
+a RoundRectangle2D.Double. The constructor for class RoundRectangle2D.Double
+receives six arguments specifying the rectangle dimensions and the arc width and arc
+height used to determine the rounding of the corners.
+Arcs
+Next we draw a pie-shaped arc with a thick white line. Line 59 sets the Paint object to
+Color.WHITE. Line 60 sets the Stroke object to a new BasicStroke for a line 6 pixels wide.
+Lines 61–62 use Graphics2D method draw to draw a Shape object—in this case, an
+Arc2D.Double. The Arc2D.Double constructor’s first four arguments specify the upper-
+left x-coordinate, upper-left y-coordinate, width and height of the bounding rectangle for
+the arc. The fifth argument specifies the start angle. The sixth argument specifies the arc
+angle. The last argument specifies how the arc is closed. Constant Arc2D.PIE indicates that
+the arc is closed by drawing two lines—one line from the arc’s starting point to the center
+of the bounding rectangle and one line from the center of the bounding rectangle to the
+ending point. Class Arc2D provides two other static constants for specifying how the arc is
+closed. Constant Arc2D.CHORD draws a line from the starting point to the ending point.
+Constant Arc2D.OPEN specifies that the arc should not be closed.
+Lines
+Finally, we draw two lines using Line2D objects—one solid and one dashed. Line 65 sets
+the Paint object to Color.GREEN. Line 66 uses Graphics2D method draw to draw a Shape
+object—in this case, an instance of class Line2D.Double. The Line2D.Double construc-
+tor’s arguments specify the starting coordinates and ending coordinates of the line.
+Line 69 declares a one-element float array containing the value 10. This array
+describes the dashes in the dashed line. In this case, each dash will be 10 pixels long. To
+create dashes of different lengths in a pattern, simply provide the length of each dash as an
+element in the array. Line 70 sets the Paint object to Color.YELLOW. Lines 71–72 set the
+Stroke object to a new BasicStroke. The line will be 4 pixels wide and will have rounded
+ends (BasicStroke.CAP_ROUND). If lines join together (as in a rectangle at the corners),
+
+
+PDF page 630
+586
+Chapter 13
+Graphics and Java 2D
+their joining will be rounded (BasicStroke.JOIN_ROUND). The dashes argument specifies
+the dash lengths for the line. The last argument indicates the starting index in the dashes
+array for the first dash in the pattern. Line 73 then draws a line with the current Stroke.
+Creating Your Own Shapes with General Paths
+Next we present a general path—a shape constructed from straight lines and complex
+curves. A general path is represented with an object of class GeneralPath (package ja-
+va.awt.geom). The application of Figs. 13.31 and 13.32 demonstrates drawing a general
+path in the shape of a five-pointed star.
+1
+// 

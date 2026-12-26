@@ -1,0 +1,159 @@
+PDF page 608
+Fig. 13.8: ShowColors2.java
+2
+// Choosing colors with JColorChooser.
+3
+import javax.swing.JFrame;
+4
+5
+public class ShowColors2
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+10
+      ShowColors2JFrame application = new ShowColors2JFrame();
+11
+      application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+12
+   } 
+13
+} // end class ShowColors2
+Fig. 13.8 | Choosing colors with JColorChooser.
+Fig. 13.7 | Choosing colors with JColorChooser. (Part 2 of 2.)
+Select a color from
+one of the color
+swatches
+(a) Initial application window
+(b) JColorChooser window
+(c) Application window after changing JPanel’s 
+background color
+
+
+PDF page 609
+13.3  Color Control
+565
+invoke this method to display the color-chooser dialog. Method showDialog returns the
+selected Color object, or null if the user presses Cancel or closes the dialog without
+pressing OK. The method takes three arguments—a reference to its parent Component, a
+String to display in the title bar of the dialog and the initial selected Color for the dialog.
+The parent component is a reference to the window from which the dialog is displayed (in
+this case the JFrame, with the reference name frame). The dialog will be centered on the
+parent. If the parent is null, the dialog is centered on the screen. While the color-chooser
+dialog is on the screen, the user cannot interact with the parent component until the dialog
+is dismissed. This type of dialog is called a modal dialog.
+After the user selects a color, lines 40–41 determine whether color is null, and, if so,
+set color to Color.LIGHT_GRAY. Line 44 invokes method setBackground to change the
+background color of the JPanel. Method setBackground is one of the many Component
+methods that can be used on most GUI components. The user can continue to use the
+Change Color button to change the background color of the application. Figure 13.8 con-
+tains method main, which executes the program.
+Figure 13.8(b) shows the default JColorChooser dialog that allows the user to select a
+color from a variety of color swatches. There are three tabs across the top of the dialog—
+Swatches, HSB and RGB. These represent three different ways to select a color. The HSB tab
+allows you to select a color based on hue, saturation and brightness—values that are used to
+define the amount of light in a color. Visit http://en.wikipedia.org/wiki/HSL_and_HSV
+for more information on HSB. The RGB tab allows you to select a color by using sliders to
+select the red, green and blue components. The HSB and RGB tabs are shown in Fig. 13.9.
+Fig. 13.9 | HSB and RGB tabs of the JColorChooser dialog. (Part 1 of 2.)
+
+
+PDF page 610
+566
+Chapter 13
+Graphics and Java 2D
+13.4 Manipulating Fonts
+This section introduces methods and constants for manipulating fonts. Most font meth-
+ods and font constants are part of class Font. Some constructors, methods and constants
+of class Font and class Graphics are summarized in Fig. 13.10.
+Method or constant
+Description
+Font constants, constructors and methods
+public static final int PLAIN 
+A constant representing a plain font style.
+public static final int BOLD 
+A constant representing a bold font style.
+public static final int ITALIC 
+A constant representing an italic font style.
+public Font(String name, 
+   int style, int size) 
+Creates a Font object with the specified font name, 
+style and size.
+public int getStyle() 
+Returns an int indicating the current font style.
+public int getSize() 
+Returns an int indicating the current font size.
+public String getName() 
+Returns the current font name as a string.
+public String getFamily() 
+Returns the font’s family name as a string.
+public boolean isPlain() 
+Returns true if the font is plain, else false.
+public boolean isBold() 
+Returns true if the font is bold, else false.
+public boolean isItalic() 
+Returns true if the font is italic, else false.
+Fig. 13.10 | Font-related methods and constants. (Part 1 of 2.)
+Fig. 13.9 | HSB and RGB tabs of the JColorChooser dialog. (Part 2 of 2.)
+Sliders to select
+the red, green
+and blue color
+components
+
+
+PDF page 611
+13.4  Manipulating Fonts
+567
+Class Font’s constructor takes three arguments—the font name, font style and font
+size. The font name is any font currently supported by the system on which the program
+is running, such as standard Java fonts Monospaced, SansSerif and Serif. The font style
+is Font.PLAIN, Font.ITALIC or Font.BOLD (each is a static field of class Font). Font
+styles can be used in combination (e.g., Font.ITALIC + Font.BOLD). The font size is mea-
+sured in points. A point is 1/72 of an inch. Graphics method setFont sets the current
+drawing font—the font in which text will be displayed—to its Font argument.
+The application of Figs. 13.11–13.12 displays text in four different fonts, with each
+font in a different size. Figure 13.11 uses the Font constructor to initialize Font objects (in
+lines 17, 21, 25 and 30) that are each passed to Graphics method setFont to change the
+drawing font. Each call to the Font constructor passes a font name (Serif, Monospaced or
+SansSerif) as a string, a font style (Font.PLAIN, Font.ITALIC or Font.BOLD) and a font
+size. Once Graphics method setFont is invoked, all text displayed following the call will
+appear in the new font until the font is changed. Each font’s information is displayed in
+lines 18, 22, 26 and 31–32 using method drawString. The coordinates passed to draw-
+String correspond to the lower-left corner of the baseline of the font. Line 29 changes the
+drawing color to red, so the next string displayed appears in red. Lines 31–32 display infor-
+mation about the final Font object. Method getFont of class Graphics returns a Font
+object representing the current font. Method getName returns the current font name as a
+string. Method getSize returns the font size in points.
+Figure 13.12 contains the main method, which creates a JFrame to display a Font-
+JPanel. We add a FontJPanel object to this JFrame (line 15), which displays the graphics
+created in Fig. 13.11. 
+Graphics methods for manipulating Fonts
+public Font getFont() 
+Returns a Font object reference representing the 
+current font.
+public void setFont(Font f) 
+Sets the current font to the font, style and size 
+specified by the Font object reference f.
+Portability Tip 13.2
+The number of fonts varies across systems. Java provides five font names—Serif, Mono-
+spaced, SansSerif, Dialog and DialogInput—that can be used on all Java platforms.
+The Java runtime environment (JRE) on each platform maps these logical font names to
+actual fonts installed on the platform. The actual fonts used may vary by platform.
+Software Engineering Observation 13.2
+To change the font, you must create a new Font object. Font objects are immutable—class
+Font has no set methods to change the characteristics of the current font.
+Method or constant
+Description
+Fig. 13.10 | Font-related methods and constants. (Part 2 of 2.)
+
+
+PDF page 612
+568
+Chapter 13
+Graphics and Java 2D
+1
+// 

@@ -1,0 +1,74 @@
+PDF page 617
+Fig. 13.18: LinesRectsOvalsJPanel.java
+2
+// Drawing lines, rectangles and ovals.
+3
+import java.awt.Color;
+4
+import java.awt.Graphics;
+5
+import javax.swing.JPanel;
+6
+7
+public class LinesRectsOvalsJPanel extends JPanel 
+8
+{
+9
+   // display various lines, rectangles and ovals
+10
+   @Override
+11
+   public void paintComponent(Graphics g)
+12
+   {
+13
+      super.paintComponent(g); 
+14
+      this.setBackground(Color.WHITE);
+15
+16
+      g.setColor(Color.RED);
+17
+      
+18
+19
+      g.setColor(Color.BLUE);
+20
+      
+21
+      
+22
+23
+      g.setColor(Color.CYAN);
+24
+      
+25
+      
+26
+27
+      g.setColor(Color.GREEN);   
+28
+      
+29
+      
+30
+31
+      g.setColor(Color.MAGENTA);
+32
+      
+33
+      
+34
+   } 
+35
+} // end class LinesRectsOvalsJPanel
+Fig. 13.18 | Drawing lines, rectangles and ovals.
+g.drawLine(5, 30, 380, 30);
+g.drawRect(5, 40, 90, 55);  
+g.fillRect(100, 40, 90, 55);
+g.fillRoundRect(195, 40, 90, 55, 50, 50);
+g.drawRoundRect(290, 40, 90, 55, 20, 20);
+g.draw3DRect(5, 100, 90, 55, true);   
+g.fill3DRect(100, 100, 90, 55, false);
+g.drawOval(195, 100, 90, 55);
+g.fillOval(290, 100, 90, 55);

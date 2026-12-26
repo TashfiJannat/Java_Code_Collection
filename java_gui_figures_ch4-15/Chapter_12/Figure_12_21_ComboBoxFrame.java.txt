@@ -1,0 +1,134 @@
+PDF page 549
+Fig. 12.21: ComboBoxFrame.java
+2
+// JComboBox that displays a list of image names.
+3
+import java.awt.FlowLayout;
+4
+import java.awt.event.ItemListener;
+5
+import java.awt.event.ItemEvent;
+6
+import javax.swing.JFrame;
+7
+import javax.swing.JLabel;
+8
+import javax.swing.JComboBox;
+9
+import javax.swing.Icon;
+10
+import javax.swing.ImageIcon;
+11
+12
+public class ComboBoxFrame extends JFrame 
+13
+{
+14
+   
+15
+   private final JLabel label; // displays selected icon
+16
+17
+   private static final String[] names = 
+18
+      {"bug1.gif", "bug2.gif",  "travelbug.gif", "buganim.gif"};
+19
+   private final Icon[] icons = { 
+20
+      new ImageIcon(getClass().getResource(names[0])),
+21
+      new ImageIcon(getClass().getResource(names[1])), 
+22
+      new ImageIcon(getClass().getResource(names[2])),
+23
+      new ImageIcon(getClass().getResource(names[3]))};
+24
+25
+   // ComboBoxFrame constructor adds JComboBox to JFrame
+26
+   public ComboBoxFrame()
+27
+   {
+28
+      super("Testing JComboBox");
+29
+      setLayout(new FlowLayout()); // set frame layout
+30
+31
+      
+32
+      
+33
+34
+      
+35
+      
+36
+      
+37
+      
+38
+      
+39
+      
+40
+      
+41
+      
+42
+      
+43
+      
+44
+      
+45
+      
+46
+      
+47
+      
+48
+Fig. 12.21 | JComboBox that displays a list of image names. (Part 1 of 2.)
+private final JComboBox<String> imagesJComboBox; // holds icon names
+imagesJComboBox = new JComboBox<String>(names); // set up JComboBox
+imagesJComboBox.setMaximumRowCount(3); // display three rows       
+imagesJComboBox.addItemListener(                          
+   new ItemListener() // anonymous inner class            
+   {                                                      
+      // handle JComboBox event                           
+      @Override                                           
+      public void itemStateChanged(ItemEvent event)       
+      {                                                   
+         // determine whether item selected               
+         if (event.getStateChange() == ItemEvent.SELECTED)
+            label.setIcon(icons[                         
+               imagesJComboBox.getSelectedIndex()]);      
+      }                                                   
+   } // end anonymous inner class                         
+); // end call to addItemListener                         
+
+
+PDF page 550
+506
+Chapter 12
+GUI Components: Part 1
+JComboBoxes generate ItemEvents just as JCheckBoxes and JRadioButtons do. This
+example also demonstrates a special form of inner class that’s used frequently in event han-
+dling. The application (Figs. 12.21–12.22) uses a JComboBox to provide a list of four image
+filenames from which the user can select one image to display. When the user selects a
+name, the application displays the corresponding image as an Icon on a JLabel. Class Com-
+boBoxTest (Fig. 12.22) contains the main method that executes this application. The
+screen captures for this application show the JComboBox list after the selection was made
+to illustrate which image filename was selected.
+49
+      add(imagesJComboBox); // add combo box to JFrame
+50
+      label = new JLabel(icons[0]); // display first icon
+51
+      add(label); // add label to JFrame
+52
+   } 
+53
+} // end class ComboBoxFrame
+1
+// 

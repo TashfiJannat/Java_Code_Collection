@@ -1,0 +1,46 @@
+PDF page 581
+Fig. 12.44: GridLayoutDemo.java
+2
+// Testing GridLayoutFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class GridLayoutDemo 
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      GridLayoutFrame gridLayoutFrame = new GridLayoutFrame(); 
+10
+      gridLayoutFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      gridLayoutFrame.setSize(300, 200); 
+12
+      gridLayoutFrame.setVisible(true); 
+13
+   } 
+14
+} // end class GridLayoutDemo
+Fig. 12.44 | Testing GridLayoutFrame.
+Fig. 12.43 | GridLayout containing six buttons. (Part 2 of 2.)
+container.validate(); // re-lay out container
+
+
+PDF page 582
+538
+Chapter 12
+GUI Components: Part 1
+12.19 Using Panels to Manage More Complex Layouts
+Complex GUIs (like Fig. 12.1) often require that each component be placed in an exact
+location. They often consist of multiple panels, with each panel’s components arranged in
+a specific layout. Class JPanel extends JComponent and JComponent extends class Con-
+tainer, so every JPanel is a Container. Thus, every JPanel may have components, in-
+cluding other panels, attached to it with Container method add. The application of
+Figs. 12.45–12.46 demonstrates how a JPanel can be used to create a more complex lay-
+out in which several JButtons are placed in the SOUTH region of a BorderLayout.
+1
+// 

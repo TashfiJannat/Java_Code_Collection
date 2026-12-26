@@ -1,0 +1,198 @@
+PDF page 526
+Fig. 12.7: LabelTest.java
+2
+// Testing LabelFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class LabelTest
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      LabelFrame labelFrame = new LabelFrame(); 
+10
+      labelFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      labelFrame.setSize(260, 180); 
+12
+      labelFrame.setVisible(true); 
+13
+   } 
+14
+} // end class LabelTest
+Fig. 12.7 | Testing LabelFrame.
+Fig. 12.6 | JLabels with text and icons. (Part 2 of 2.)
+// JLabel constructor with a string argument
+label1 = new JLabel("Label with text");   
+label1.setToolTipText("This is label1");  
+// JLabel constructor with string, Icon and alignment arguments
+Icon bug = new ImageIcon(getClass().getResource( "bug1.png")); 
+label2 = new JLabel("Label with text and icon", bug,           
+   SwingConstants.LEFT);                                       
+label2.setToolTipText("This is label2");                       
+label3 = new JLabel(); // JLabel constructor no arguments
+label3.setText("Label with icon and text at bottom");    
+label3.setIcon(bug); // add icon to JLabel               
+label3.setHorizontalTextPosition(SwingConstants.CENTER); 
+label3.setVerticalTextPosition(SwingConstants.BOTTOM);   
+label3.setToolTipText("This is label3");                 
+
+
+PDF page 527
+12.5  Displaying Text and Images in a Window
+483
+Class LabelFrame (Fig. 12.6) extends JFrame to inherit the features of a window.
+We’ll use an instance of class LabelFrame to display a window containing three JLabels.
+Lines 12–14 declare the three JLabel instance variables that are instantiated in the Label-
+Frame constructor (lines 17–41). Typically, the JFrame subclass’s constructor builds the
+GUI that’s displayed in the window when the application executes. Line 19 invokes super-
+class JFrame’s constructor with the argument "Testing JLabel". JFrame’s constructor
+uses this String as the text in the window’s title bar. 
+Specifying the Layout
+When building a GUI, you must attach each GUI component to a container, such as a
+window created with a JFrame. Also, you typically must decide where to position each GUI
+component—known as specifying the layout. Java provides several layout managers that
+can help you position components, as you’ll learn later in this chapter and in Chapter 22.
+Many IDEs provide GUI design tools in which you can specify components’ exact
+sizes and locations in a visual manner by using the mouse; then the IDE will generate the
+GUI code for you. Such IDEs can greatly simplify GUI creation. 
+To ensure that our GUIs can be used with any IDE, we did not use an IDE to create
+the GUI code. We use Java’s layout managers to size and position components. With the
+FlowLayout layout manager, components are placed in a container from left to right in the
+order in which they’re added. When no more components can fit on the current line, they
+continue to display left to right on the next line. If the container is resized, a FlowLayout
+reflows the components, possibly with fewer or more rows based on the new container
+width. Every container has a default layout, which we’re changing for LabelFrame to a
+FlowLayout (line 20). Method setLayout is inherited into class LabelFrame indirectly
+from class Container. The argument to the method must be an object of a class that imple-
+ments the LayoutManager interface (e.g., FlowLayout). Line 20 creates a new FlowLayout
+object and passes its reference as the argument to setLayout. 
+Creating and Attaching label1
+Now that we’ve specified the window’s layout, we can begin creating and attaching GUI
+components to the window. Line 23 creates a JLabel object and passes "Label with text"
+to the constructor. The JLabel displays this text on the screen. Line 24 uses method set-
+ToolTipText (inherited by JLabel from JComponent) to specify the tool tip that’s dis-
+played when the user positions the mouse cursor over the JLabel in the GUI. You can see
+a sample tool tip in the second screen capture of Fig. 12.7. When you execute this appli-
+cation, hover the mouse pointer over each JLabel to see its tool tip. Line 25 (Fig. 12.6)
+attaches label1 to the LabelFrame by passing label1 to the add method, which is inher-
+ited indirectly from class Container.
+Common Programming Error 12.1
+If you do not explicitly add a GUI component to a container, the GUI component will
+not be displayed when the container appears on the screen.
+Look-and-Feel Observation 12.7
+Use tool tips to add descriptive text to your GUI components. This text helps the user de-
+termine the GUI component’s purpose in the user interface.
+
+
+PDF page 528
+484
+Chapter 12
+GUI Components: Part 1
+The Icon Interface and Class ImageIcon
+Icons are a popular way to enhance the look-and-feel of an application and are also com-
+monly used to indicate functionality. For example, the same icon is used to play most of
+today’s media on devices like DVD players and MP3 players. Several Swing components
+can display images. An icon is normally specified with an Icon (package javax.swing) ar-
+gument to a constructor or to the component’s setIcon method. Class ImageIcon sup-
+ports several image formats, including Graphics Interchange Format (GIF), Portable
+Network Graphics (PNG) and Joint Photographic Experts Group (JPEG). 
+Line 28 declares an ImageIcon. The file bug1.png contains the image to load and store
+in the ImageIcon object. This image is included in the directory for this example. The
+ImageIcon object is assigned to Icon reference bug. 
+Loading an Image Resource
+In line 28, the expression getClass().getResource("bug1.png") invokes method get-
+Class (inherited indirectly from class Object) to retrieve a reference to the Class object
+that represents the LabelFrame class declaration. That reference is then used to invoke
+Class method getResource, which returns the location of the image as a URL. The Im-
+ageIcon constructor uses the URL to locate the image, then loads it into memory. As we
+discussed in Chapter 1, the JVM loads class declarations into memory, using a class loader.
+The class loader knows where each class it loads is located on disk. Method getResource
+uses the Class object’s class loader to determine the location of a resource, such as an image
+file. In this example, the image file is stored in the same location as the LabelFrame.class
+file. The techniques described here enable an application to load image files from locations
+that are relative to the class file’s location.
+Creating and Attaching label2
+Lines 29–30 use another JLabel constructor to create a JLabel that displays the text "La-
+bel with text and icon" and the Icon bug created in line 28. The last constructor argu-
+ment indicates that the label’s contents are left justified, or left aligned (i.e., the icon and
+text are at the left side of the label’s area on the screen). Interface SwingConstants (package
+javax.swing) declares a set of common integer constants (such as SwingConstants.LEFT,
+SwingConstants.CENTER and SwingConstants.RIGHT) that are used with many Swing
+components. By default, the text appears to the right of the image when a label contains
+both text and an image. The horizontal and vertical alignments of a JLabel can be set with
+methods setHorizontalAlignment and setVerticalAlignment, respectively. Line 31
+specifies the tool-tip text for label2, and line 32 adds label2 to the JFrame.
+Creating and Attaching label3
+Class JLabel provides methods to change a JLabel’s appearance after it’s been instantiated.
+Line 34 creates an empty JLabel with the no-argument constructor. Line 35 uses JLabel
+method setText to set the text displayed on the label. Method getText can be used to
+retrieve the JLabel’s current text. Line 36 uses JLabel method setIcon to specify the Icon
+to display. Method getIcon can be used to retrieve the current Icon displayed on a label.
+Lines 37–38 use JLabel methods setHorizontalTextPosition and setVerticalTextPo-
+sition to specify the text position in the label. In this case, the text will be centered horizon-
+tally and will appear at the bottom of the label. Thus, the Icon will appear above the text. The
+horizontal-position constants in SwingConstants are LEFT, CENTER and RIGHT (Fig. 12.8).
+
+
+PDF page 529
+12.6  Text Fields and an Introduction to Event Handling with Nested Classes
+485
+The vertical-position constants in SwingConstants are TOP, CENTER and BOTTOM (Fig. 12.8).
+Line 39 (Fig. 12.6) sets the tool-tip text for label3. Line 40 adds label3 to the JFrame.
+Creating and Displaying a LabelFrame Window
+Class LabelTest (Fig. 12.7) creates an object of class LabelFrame (line 9), then specifies
+the default close operation for the window. By default, closing a window simply hides the
+window. However, when the user closes the LabelFrame window, we would like the ap-
+plication to terminate. Line 10 invokes LabelFrame’s setDefaultCloseOperation meth-
+od (inherited from class JFrame) with constant JFrame.EXIT_ON_CLOSE as the argument
+to indicate that the program should terminate when the window is closed by the user. This
+line is important. Without it the application will not terminate when the user closes the
+window. Next, line 11 invokes LabelFrame’s setSize method to specify the width and
+height of the window in pixels. Finally, line 12 invokes LabelFrame’s setVisible method
+with the argument true to display the window on the screen. Try resizing the window to
+see how the FlowLayout changes the JLabel positions as the window width changes.
+12.6 Text Fields and an Introduction to Event Handling 
+with Nested Classes
+Normally, a user interacts with an application’s GUI to indicate the tasks that the appli-
+cation should perform. For example, when you write an e-mail in an e-mail application,
+clicking the Send button tells the application to send the e-mail to the specified e-mail ad-
+dresses. GUIs are event driven. When the user interacts with a GUI component, the in-
+teraction—known as an event—drives the program to perform a task. Some common user
+interactions that cause an application to perform a task include clicking a button, typing in
+a text field, selecting an item from a menu, closing a window and moving the mouse. The
+code that performs a task in response to an event is called an event handler, and the process
+of responding to events is known as event handling. 
+Let’s consider two other GUI components that can generate events—JTextFields
+and JPasswordFields (package javax.swing). Class JTextField extends class JTextCom-
+ponent (package javax.swing.text), which provides many features common to Swing’s
+text-based components. Class JPasswordField extends JTextField and adds methods
+that are specific to processing passwords. Each of these components is a single-line area in
+which the user can enter text via the keyboard. Applications can also display text in a
+JTextField (see the output of Fig. 12.10). A JPasswordField shows that characters are
+being typed as the user enters them, but hides the actual characters with an echo character,
+assuming that they represent a password that should remain known only to the user. 
+Constant
+Description
+Constant
+Description
+Horizontal-position constants
+Vertical-position constants
+LEFT 
+Place text on the left
+TOP 
+Place text at the top
+CENTER 
+Place text in the center
+CENTER 
+Place text in the center
+RIGHT 
+Place text on the right
+BOTTOM 
+Place text at the bottom
+Fig. 12.8 | Positioning constants (static members of interface SwingConstants).

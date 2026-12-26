@@ -1,0 +1,562 @@
+PDF page 336
+Fig. 7.26: DrawRainbowTest.java
+2
+// Test application to display a rainbow.
+3
+import javax.swing.JFrame;
+4
+5
+public class DrawRainbowTest
+6
+{
+Fig. 7.26 | Test application to display a rainbow. (Part 1 of 2.)
+Fig. 7.25 | Drawing a rainbow using arcs and an array of colors. (Part 2 of 2.)
+
+
+PDF page 337
+7.17  (Optional) GUI and Graphics Case Study: Drawing Arcs
+293
+GUI and Graphics Case Study Exercise
+7.1
+(Drawing Spirals) In this exercise, you’ll draw spirals with methods drawLine and drawArc.
+a) Draw a square-shaped spiral (as in the left screen capture of Fig. 7.27), centered on the
+panel, using method drawLine. One technique is to use a loop that increases the line
+length after drawing every second line. The direction in which to draw the next line
+should follow a distinct pattern, such as down, left, up, right.
+b) Draw a circular spiral (as in the right screen capture of Fig. 7.27), using method
+drawArc to draw one semicircle at a time. Each successive semicircle should have a larger
+radius (as specified by the bounding rectangle’s width) and should continue drawing
+where the previous semicircle finished.
+7
+   public static void main(String[] args)
+8
+   {
+9
+      DrawRainbow panel = new DrawRainbow();      
+10
+      JFrame application = new JFrame();
+11
+      
+12
+      application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+      application.add(panel);
+14
+      application.setSize(400, 250);
+15
+      application.setVisible(true);
+16
+   } 
+17
+} // end class DrawRainbowTest
+Fig. 7.27 | Drawing a spiral using drawLine (left) and drawArc (right).
+Fig. 7.26 | Test application to display a rainbow. (Part 2 of 2.)
+
+
+PDF page 338
+294
+Chapter 7
+Arrays and ArrayLists
+7.18 Wrap-Up
+This chapter began our introduction to data structures, exploring the use of arrays to store
+data in and retrieve data from lists and tables of values. The chapter examples demonstrated
+how to declare an array, initialize an array and refer to individual elements of an array. The
+chapter introduced the enhanced for statement to iterate through arrays. We used excep-
+tion handling to test for ArrayIndexOutOfBoundsExceptions that occur when a program
+attempts to access an array element outside the bounds of an array. We also illustrated how
+to pass arrays to methods and how to declare and manipulate multidimensional arrays. Fi-
+nally, the chapter showed how to write methods that use variable-length argument lists and
+how to read arguments passed to a program from the command line.
+We introduced the ArrayList<T> generic collection, which provides all the function-
+ality and performance of arrays, along with other useful capabilities such as dynamic
+resizing. We used the add methods to add new items to the end of an ArrayList and to
+insert items in an ArrayList. The remove method was used to remove the first occurrence
+of a specified item, and an overloaded version of remove was used to remove an item at a
+specified index. We used the size method to obtain number of items in the ArrayList. 
+We continue our coverage of data structures in Chapter 16, Generic Collections.
+Chapter 16 introduces the Java Collections Framework, which uses generics to allow you
+to specify the exact types of objects that a particular data structure will store. Chapter 16
+also introduces Java’s other predefined data structures. Chapter 16 covers additional
+methods of class Arrays. You’ll be able to use some of the Arrays methods discussed in
+Chapter 16 after reading the current chapter, but some of the Arrays methods require
+knowledge of concepts presented later in the book. Chapter 20 discusses generics, which
+enable you to create general models of methods and classes that can be declared once, but
+used with many different data types. Chapter 21, Custom Generic Data Structures, shows
+how to build dynamic data structures, such as lists, queues, stacks and trees, that can grow
+and shrink as programs execute. 
+We’ve now introduced the basic concepts of classes, objects, control statements,
+methods, arrays and collections. In Chapter 8, we take a deeper look at classes and objects.
+Summary
+Section 7.1 Introduction
+• Arrays (p. 244) are fixed-length data structures consisting of related data items of the same type. 
+Section 7.2 Arrays
+• An array is a group of variables (called elements or components; p. 245) containing values that
+all have the same type. Arrays are objects, so they’re considered reference types. 
+• A program refers to any one of an array’s elements with an array-access expression (p. 245) that
+includes the name of the array followed by the index of the particular element in square brackets
+([]; p. 245).
+• The first element in every array has index zero (p. 245) and is sometimes called the zeroth element.
+• An index must be a nonnegative integer. A program can use an expression as an index.
+• An array object knows its own length and stores this information in a length instance variable
+(p. 246). 
+
+
+PDF page 339
+ Summary
+295
+Section 7.3 Declaring and Creating Arrays
+• To create an array object, specify the array’s element type and the number of elements as part of
+an array-creation expression (p. 246) that uses keyword new. 
+• When an array is created, each element receives a default value—zero for numeric primitive-type
+elements, false for boolean elements and null for references.
+• In an array declaration, the type and the square brackets can be combined at the beginning of the
+declaration to indicate that all the identifiers in the declaration are array variables.
+• Every element of a primitive-type array contains a variable of the array’s declared type. Every el-
+ement of a reference-type array is a reference to an object of the array’s declared type.
+Section 7.4 Examples Using Arrays
+• A program can create an array and initialize its elements with an array initializer (p. 248).
+• Constant variables (p. 250) are declared with keyword final, must be initialized before they’re
+used and cannot be modified thereafter.
+Section 7.5 Exception Handling: Processing the Incorrect Response
+• An exception indicates a problem that occurs while a program executes. The name “exception”
+suggests that the problem occurs infrequently—if the “rule” is that a statement normally executes
+correctly, then the problem represents the “exception to the rule.”
+• Exception handling (p. 256) enables you to create fault-tolerant programs. 
+• When a Java program executes, the JVM checks array indices to ensure that they’re greater than
+or equal to 0 and less than the array’s length. If a program uses an invalid index, Java generates
+an exception (p. 256) to indicate that an error occurred in the program at execution time.
+• To handle an exception, place any code that might throw an exception (p. 256) in a try state-
+ment. 
+• The try block (p. 256) contains the code that might throw an exception, and the catch block
+(p. 256) contains the code that handles the exception if one occurs. 
+• You can have many catch blocks to handle different types of exceptions that might be thrown in
+the corresponding try block. 
+• When a try block terminates, any variables declared in the try block go out of scope. 
+• A catch block declares a type and an exception parameter. Inside the catch block, you can use
+the parameter’s identifier to interact with a caught exception object. 
+• When a program is executed, array element indices are checked for validity—all indices must be
+greater than or equal to 0 and less than the length of the array. If an attempt is made to use an in-
+valid index to access an element, an ArrayIndexOutOfRangeException (p. 257) exception occurs. 
+• An exception object’s toString method returns the exception’s error message.
+Section 7.6 Case Study: Card Shuffling and Dealing Simulation
+• The toString method of an object is called implicitly when the object is used where a String is
+expected (e.g., when printf outputs the object as a String using the %s format specifier or when
+the object is concatenated to a String using the + operator). 
+Section 7.7 Enhanced for Statement
+• The enhanced for statement (p. 262) allows you to iterate through the elements of an array or a
+collection without using a counter. The syntax of an enhanced for statement is:
+for (parameter : arrayName)
+   statement
+
+
+PDF page 340
+296
+Chapter 7
+Arrays and ArrayLists
+where parameter has a type and an identifier (e.g., int number), and arrayName is the array
+through which to iterate.
+• The enhanced for statement cannot be used to modify elements in an array. If a program needs
+to modify elements, use the traditional counter-controlled for statement.
+Section 7.8 Passing Arrays to Methods
+• When an argument is passed by value, a copy of the argument’s value is made and passed to the
+called method. The called method works exclusively with the copy.
+Section 7.9 Pass-By-Value vs. Pass-By-Reference
+• When an argument is passed by reference (p. 265), the called method can access the argument’s
+value in the caller directly and possibly modify it.
+• All arguments in Java are passed by value. A method call can pass two types of values to a meth-
+od—copies of primitive values and copies of references to objects. Although an object’s reference
+is passed by value (p. 265), a method can still interact with the referenced object by calling its
+public methods using the copy of the object’s reference.
+• To pass an object reference to a method, simply specify in the method call the name of the vari-
+able that refers to the object.
+• When you pass an array or an individual array element of a reference type to a method, the called
+method receives a copy of the array or element’s reference. When you pass an individual element
+of a primitive type, the called method receives a copy of the element’s value.
+• To pass an individual array element to a method, use the indexed name of the array. 
+Section 7.11 Multidimensional Arrays
+• Multidimensional arrays with two dimensions are often used to represent tables of values con-
+sisting of information arranged in rows and columns.
+• A two-dimensional array (p. 272) with m rows and n columns is called an m-by-n array. Such an
+array can be initialized with an array initializer of the form
+arrayType[][] arrayName = {{row1 initializer}, {row2 initializer}, …};
+• Multidimensional arrays are maintained as arrays of separate one-dimensional arrays. As a result,
+the lengths of the rows in a two-dimensional array are not required to be the same.
+• A multidimensional array with the same number of columns in every row can be created with an
+array-creation expression of the form
+arrayType[][] arrayName = new arrayType[numRows][numColumns];
+Section 7.13 Variable-Length Argument Lists
+• An argument type followed by an ellipsis (...; p. 281) in a method’s parameter list indicates that
+the method receives a variable number of arguments of that particular type. The ellipsis can occur
+only once in a method’s parameter list. It must be at the end of the parameter list.
+• A variable-length argument list (p. 281) is treated as an array within the method body. The num-
+ber of arguments in the array can be obtained using the array’s length field.
+Section 7.14 Using Command-Line Arguments
+• Passing arguments to main (p. 283) from the command line is achieved by including a parameter
+of type String[] in the parameter list of main. By convention, main’s parameter is named args. 
+• Java passes command-line arguments that appear after the class name in the java command to
+the application’s main method as Strings in the array args. 
+
+
+PDF page 341
+ Self-Review Exercises
+297
+Section 7.15 Class Arrays
+• Class Arrays (p. 285) provides static methods that peform common array manipulations, in-
+cluding sort to sort an array, binarySearch to search a sorted array, equals to compare arrays
+and fill to place items in an array.
+• Class System’s arraycopy method (p. 285) enables you to copy the elements of one array into
+another.
+Section 7.16 Introduction to Collections and Class ArrayList
+• The Java API’s collection classes provide efficient methods that organize, store and retrieve data
+without requiring knowledge of how the data is being stored.
+• An ArrayList<T> (p. 288) is similar to an array but can be dynamically resized.
+• The add method (p. 290) with one argument appends an element to the end of an ArrayList. 
+• The add method with two arguments inserts a new element at a specified position in an ArrayList. 
+• The size method (p. 290) returns the number of elements currently in an ArrayList.
+• The remove method with a reference to an object as an argument removes the first element that
+matches the argument’s value. 
+• The remove method with an integer argument removes the element at the specified index, and
+all elements above that index are shifted down by one.
+• The contains method returns true if the element is found in the ArrayList, and false otherwise.
+Self-Review Exercises
+7.1
+Fill in the blank(s) in each of the following statements:
+a) Lists and tables of values can be stored in 
+ and 
+.
+b) An array is a group of 
+ (called elements or components) containing values that
+all have the same 
+.
+c) The 
+ allows you to iterate through an array’s elements without using a counter.
+d) The number used to refer to a particular array element is called the element’s 
+.
+e) An array that uses two indices is referred to as a(n) 
+ array.
+f)
+Use the enhanced for statement 
+ to walk through double array numbers.
+g) Command-line arguments are stored in 
+.
+h) Use the expression 
+ to receive the total number of arguments in a command
+line. Assume that command-line arguments are stored in String[] args.
+i)
+Given the command java MyClass test, the first command-line argument is 
+.
+j)
+A(n) 
+ in the parameter list of a method indicates that the method can receive
+a variable number of arguments.
+7.2
+Determine whether each of the following is true or false. If false, explain why.
+a) An array can store many different types of values.
+b) An array index should normally be of type float.
+c) An individual array element that’s passed to a method and modified in that method will
+contain the modified value when the called method completes execution.
+d) Command-line arguments are separated by commas.
+7.3
+Perform the following tasks for an array called fractions:
+a) Declare a constant ARRAY_SIZE that’s initialized to 10. 
+b) Declare an array with ARRAY_SIZE elements of type double, and initialize the elements to 0. 
+c) Refer to array element 4.
+d) Assign the value 1.667 to array element 9.
+e) Assign the value 3.333 to array element 6.
+
+
+PDF page 342
+298
+Chapter 7
+Arrays and ArrayLists
+f)
+Sum all the elements of the array, using a for statement. Declare the integer variable x
+as a control variable for the loop.
+7.4
+Perform the following tasks for an array called table:
+a) Declare and create the array as an integer array that has three rows and three columns.
+Assume that the constant ARRAY_SIZE has been declared to be 3.
+b) How many elements does the array contain?
+c) Use a for statement to initialize each element of the array to the sum of its indices. As-
+sume that the integer variables x and y are declared as control variables.
+7.5
+Find and correct the error in each of the following program segments:
+a)
+final int ARRAY_SIZE = 5;
+ARRAY_SIZE = 10; 
+b) Assume int[] b = new int[10];
+for (int i = 0; i <= b.length; i++)
+   b[i] = 1; 
+c) Assume int[][] a = {{1, 2}, {3, 4}};
+   a[1, 1] = 5; 
+Answers to Self-Review Exercises
+7.1
+a) arrays, collections. b) variables, type. c) enhanced for statement. d) index (or subscript
+or position number). e) two-dimensional. f) for (double d : numbers). g) an array of Strings, called
+args by convention. h) args.length. i) test. j) ellipsis (...).
+7.2
+a) False. An array can store only values of the same type.
+b) False. An array index must be an integer or an integer expression.
+c) For individual primitive-type elements of an array: False. A called method receives and
+manipulates a copy of the value of such an element, so modifications do not affect the
+original value. If the reference of an array is passed to a method, however, modifications
+to the array elements made in the called method are indeed reflected in the original. For
+individual elements of a reference type: True. A called method receives a copy of the
+reference of such an element, and changes to the referenced object will be reflected in
+the original array element.
+d) False. Command-line arguments are separated by white space.
+7.3
+a)
+final int ARRAY_SIZE = 10; 
+b)
+double[] fractions = new double[ARRAY_SIZE]; 
+c)
+fractions[4] 
+d)
+fractions[9] = 1.667; 
+e)
+fractions[6] = 3.333; 
+f)
+double total = 0.0;
+for (int x = 0; x < fractions.length; x++)
+   total += fractions[x]; 
+7.4
+a)
+int[][] table = new int[ARRAY_SIZE][ARRAY_SIZE]; 
+b) Nine. 
+c)
+for (int x = 0; x < table.length; x++)
+   for (int y = 0; y < table[x].length; y++)
+      table[x][y] = x + y; 
+7.5
+a) Error: Assigning a value to a constant after it has been initialized.
+Correction: Assign the correct value to the constant in a final int ARRAY_SIZE 
+declaration or declare another variable.
+
+
+PDF page 343
+ Exercises
+299
+b) Error: Referencing an array element outside the bounds of the array (b[10]).
+Correction: Change the <= operator to <.
+c) Error: Array indexing is performed incorrectly.
+Correction: Change the statement to a[1][1] = 5;.
+Exercises
+7.6
+Fill in the blanks in each of the following statements:
+a) One-dimensional array p contains four elements. The names of those elements are
+, 
+, 
+ and 
+.
+b) Naming an array, stating its type and specifying the number of dimensions in the array
+is called 
+ the array.
+c) In a two-dimensional array, the first index identifies the 
+ of an element and the
+second index identifies the 
+ of an element.
+d) An m-by-n array contains 
+ rows, 
+ columns and 
+ elements.
+e) The name of the element in row 3 and column 5 of array d is 
+.
+7.7
+Determine whether each of the following is true or false. If false, explain why. 
+a) To refer to a particular location or element within an array, we specify the name of the
+array and the value of the particular element.
+b) An array declaration reserves space for the array.
+c) To indicate that 100 locations should be reserved for integer array p, you write the dec-
+laration
+   p[100]; 
+d) An application that initializes the elements of a 15-element array to zero must contain
+at least one for statement.
+e) An application that totals the elements of a two-dimensional array must contain nested
+for statements.
+7.8
+Write Java statements to accomplish each of the following tasks:
+a) Display the value of element 6 of array f.
+b) Initialize each of the five elements of one-dimensional integer array g to 8. 
+c) Total the 100 elements of floating-point array c.
+d) Copy 11-element array a into the first portion of array b, which contains 34 elements. 
+e) Determine and display the smallest and largest values contained in 99-element floating-
+point array w.
+7.9
+Consider a two-by-three integer array t.
+a) Write a statement that declares and creates t.
+b) How many rows does t have?
+c) How many columns does t have?
+d) How many elements does t have?
+e) Write access expressions for all the elements in row 1 of t.
+f)
+Write access expressions for all the elements in column 2 of t.
+g) Write a single statement that sets the element of t in row 0 and column 1 to zero.
+h) Write individual statements to initialize each element of t to zero. 
+i)
+Write a nested for statement that initializes each element of t to zero. 
+j)
+Write a nested for statement that inputs the values for the elements of t from the user.
+k) Write a series of statements that determines and displays the smallest value in t.
+l)
+Write a single printf statement that displays the elements of the first row of t. 
+m) Write a statement that totals the elements of the third column of t. Do not use repetition.
+n) Write a series of statements that displays the contents of t in tabular format. List the
+column indices as headings across the top, and list the row indices at the left of each row.
+
+
+PDF page 344
+300
+Chapter 7
+Arrays and ArrayLists
+7.10
+(Sales Commissions) Use a one-dimensional array to solve the following problem: A com-
+pany pays its salespeople on a commission basis. The salespeople receive $200 per week plus 9% of
+their gross sales for that week. For example, a salesperson who grosses $5,000 in sales in a week re-
+ceives $200 plus 9% of $5,000, or a total of $650. Write an application (using an array of counters)
+that determines how many of the salespeople earned salaries in each of the following ranges (assume
+that each salesperson’s salary is truncated to an integer amount):
+a) $200–299
+b) $300–399
+c) $400–499
+d) $500–599
+e) $600–699
+f)
+$700–799
+g) $800–899
+h) $900–999
+i)
+$1,000 and over
+Summarize the results in tabular format.
+7.11
+Write statements that perform the following one-dimensional-array operations:
+a) Set the 10 elements of integer array counts to zero.
+b) Add one to each of the 15 elements of integer array bonus.
+c) Display the five values of integer array bestScores in column format.
+7.12
+(Duplicate Elimination) Use a one-dimensional array to solve the following problem:
+Write an application that inputs five numbers, each between 10 and 100, inclusive. As each number
+is read, display it only if it’s not a duplicate of a number already read. Provide for the “worst case,”
+in which all five numbers are different. Use the smallest possible array to solve this problem. Display
+the complete set of unique values input after the user enters each new value.
+7.13
+Label the elements of three-by-five two-dimensional array sales to indicate the order in
+which they’re set to zero by the following program segment:
+for (int row = 0; row < sales.length; row++) 
+{
+   for (int col = 0; col < sales[row].length; col++)
+   {
+      sales[row][col] = 0;
+   }
+}
+7.14
+(Variable-Length Argument List) Write an application that calculates the product of a series
+of integers that are passed to method product using a variable-length argument list. Test your meth-
+od with several calls, each with a different number of arguments.
+7.15
+(Command-Line Arguments) Rewrite Fig. 7.2 so that the size of the array is specified by the
+first command-line argument. If no command-line argument is supplied, use 10 as the default size
+of the array.
+7.16
+(Using the Enhanced for Statement) Write an application that uses an enhanced for state-
+ment to sum the double values passed by the command-line arguments. [Hint: Use the static
+method parseDouble of class Double to convert a String to a double value.]
+7.17
+(Dice Rolling) Write an application to simulate the rolling of two dice. The application
+should use an object of class Random once to roll the first die and again to roll the second die. The
+sum of the two values should then be calculated. Each die can show an integer value from 1 to 6, so
+the sum of the values will vary from 2 to 12, with 7 being the most frequent sum, and 2 and 12 the
+least frequent. Figure 7.28 shows the 36 possible combinations of the two dice. Your application
+
+
+PDF page 345
+ Exercises
+301
+should roll the dice 36,000,000 times. Use a one-dimensional array to tally the number of times
+each possible sum appears. Display the results in tabular format.
+7.18
+(Game of Craps) Write an application that runs 1,000,000 games of craps (Fig. 6.8) and
+answers the following questions:
+a) How many games are won on the first roll, second roll, …, twentieth roll and after the
+twentieth roll?
+b) How many games are lost on the first roll, second roll, …, twentieth roll and after the
+twentieth roll? 
+c) What are the chances of winning at craps? [Note: You should discover that craps is one
+of the fairest casino games. What do you suppose this means?]
+d) What is the average length of a game of craps?
+e) Do the chances of winning improve with the length of the game?
+7.19
+(Airline Reservations System) A small airline has just purchased a computer for its new au-
+tomated reservations system. You’ve been asked to develop the new system. You’re to write an ap-
+plication to assign seats on each flight of the airline’s only plane (capacity: 10 seats).
+Your application should display the following alternatives: Please type 1 for First Class and
+Please type 2 for Economy. If the user types 1, your application should assign a seat in the first-
+class section (seats 1–5). If the user types 2, your application should assign a seat in the economy
+section (seats 6–10). Your application should then display a boarding pass indicating the person’s
+seat number and whether it’s in the first-class or economy section of the plane.
+Use a one-dimensional array of primitive type boolean to represent the seating chart of the
+plane. Initialize all the elements of the array to false to indicate that all the seats are empty. As
+each seat is assigned, set the corresponding element of the array to true to indicate that the seat is
+no longer available.
+Your application should never assign a seat that has already been assigned. When the economy
+section is full, your application should ask the person if it’s acceptable to be placed in the first-class
+section (and vice versa). If yes, make the appropriate seat assignment. If no, display the message
+"Next flight leaves in 3 hours."
+7.20
+(Total Sales) Use a two-dimensional array to solve the following problem: A company has
+four salespeople (1 to 4) who sell five different products (1 to 5). Once a day, each salesperson passes
+in a slip for each type of product sold. Each slip contains the following:
+a) The salesperson number
+b) The product number
+c) The total dollar value of that product sold that day
+Thus, each salesperson passes in between 0 and 5 sales slips per day. Assume that the information
+from all the slips for last month is available. Write an application that will read all this information for
+Fig. 7.28 | The 36 possible sums of two dice.
+2
+1
+3
+4
+5
+6
+3
+2
+4
+5
+6
+7
+4
+3
+5
+6
+7
+8
+5
+4
+6
+7
+8
+9
+6
+5
+7
+8
+9
+10
+7
+6
+8
+9
+10
+11
+8
+7
+9
+10
+11
+12
+3
+2
+1
+6
+5
+4

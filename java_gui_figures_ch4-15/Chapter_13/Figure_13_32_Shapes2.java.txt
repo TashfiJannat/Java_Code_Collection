@@ -1,0 +1,421 @@
+PDF page 631
+Fig. 13.32: Shapes2.java
+2
+// Demonstrating a general path.
+3
+import java.awt.Color;
+4
+import javax.swing.JFrame;
+5
+6
+public class Shapes2
+7
+{
+8
+   // execute application
+9
+   public static void main(String[] args)
+10
+   {
+11
+      // create frame for Shapes2JPanel
+12
+      JFrame frame = new JFrame("Drawing 2D Shapes");
+13
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+14
+15
+      Shapes2JPanel shapes2JPanel = new Shapes2JPanel(); 
+16
+      frame.add(shapes2JPanel); 
+17
+      frame.setBackground(Color.WHITE); 
+18
+      frame.setSize(315, 330); 
+19
+      frame.setVisible(true); 
+20
+   } 
+21
+} // end class Shapes2
+Fig. 13.32 | Demonstrating a general path.
+Fig. 13.31 | Java 2D general paths. (Part 2 of 2.)
+g2d.fill(star); // draw filled star
+
+
+PDF page 632
+588
+Chapter 13
+Graphics and Java 2D
+30 uses GeneralPath method lineTo to draw a line to the next point in the star. Each
+new call to lineTo draws a line from the previous point to the current point. Line 32 uses
+GeneralPath method closePath to draw a line from the last point to the point specified
+in the last call to moveTo. This completes the general path.
+Line 34 uses Graphics2D method translate to move the drawing origin to location
+(150, 150). All drawing operations now use location (150, 150) as (0, 0).
+The for statement in lines 37–46 draws the star 20 times by rotating it around the
+new origin point. Line 39 uses Graphics2D method rotate to rotate the next displayed
+shape. The argument specifies the rotation angle in radians (with 360° = 2π radians). Line
+45 uses Graphics2D method fill to draw a filled version of the star.
+13.9 Wrap-Up
+In this chapter, you learned how to use Java’s graphics capabilities to produce colorful
+drawings. You learned how to specify the location of an object using Java’s coordinate sys-
+tem, and how to draw on a window using the paintComponent method. You were intro-
+duced to class Color, and you learned how to use this class to specify different colors using
+their RGB components. You used the JColorChooser dialog to allow users to select colors
+in a program. You then learned how to work with fonts when drawing text on a window.
+You learned how to create a Font object from a font name, style and size, as well as how
+to access the metrics of a font. From there, you learned how to draw various shapes on a
+window, such as rectangles (regular, rounded and 3D), ovals and polygons, as well as lines
+and arcs. You then used the Java 2D API to create more complex shapes and to fill them
+with gradients or patterns. The chapter concluded with a discussion of general paths, used
+to construct shapes from straight lines and complex curves. In the next chapter, we discuss
+class String and its methods. We introduce regular expressions for pattern matching in
+strings and demonstrate how to validate user input with regular expressions.
+Summary
+Section 13.1 Introduction
+• Java’s coordinate system (p. 556) is a scheme for identifying every point (p. 567) on the screen.
+• A coordinate pair (p. 556) has an x-coordinate (horizontal) and a y-coordinate (vertical).
+• Coordinates are used to indicate where graphics should be displayed on a screen.
+• Coordinate units are measured in pixels (p. 556). A pixel is a display monitor’s smallest unit of
+resolution.
+Section 13.2 Graphics Contexts and Graphics Objects
+• A Java graphics context (p. 558) enables drawing on the screen.
+• Class Graphics (p. 558) contains methods for drawing strings, lines, rectangles and other shapes.
+Methods are also included for font manipulation and color manipulation.
+• A Graphics object manages a graphics context and draws pixels on the screen that represent text
+and other graphical objects, e.g., lines, ellipses, rectangles and other polygons (p. 558).
+• Class Graphics is an abstract class. Each Java implementation has a Graphics subclass that pro-
+vides drawing capabilities. This implementation is hidden from us by class Graphics, which sup-
+plies the interface that enables us to use graphics in a platform-independent manner.
+
+
+PDF page 633
+ Summary
+589
+• Method paintComponent can be used to draw graphics in any JComponent component.
+• Method paintComponent receives a Graphics object that is passed to the method by the system
+when a lightweight Swing component needs to be repainted.
+• When an application executes, the application container calls method paintComponent. For
+paintComponent to be called again, an event must occur.
+• When a JComponent is displayed, its paintComponent method is called.
+• Calling method repaint (p. 559) on a component updates the graphics drawn on that component.
+Section 13.3 Color Control
+• Class Color (p. 559) declares methods and constants for manipulating colors in a Java program.
+• Every color is created from a red, a green and a blue component. Together these components are
+called RGB values (p. 560). The RGB components specify the amount of red, green and blue in
+a color, respectively. The larger the value, the greater the amount of that particular color.
+• Color methods getRed, getGreen and getBlue (p. 560) return int values from 0 to 255 repre-
+senting the amount of red, green and blue, respectively.
+• Graphics method getColor (p. 560) returns a Color object with the current drawing color.
+• Graphics method setColor (p. 560) sets the current drawing color.
+• Graphics method fillRect (p. 560) draws a rectangle filled by the Graphics object’s current color.
+• Graphics method drawString (p. 562) draws a String in the current color.
+• The JColorChooser GUI component (p. 563) enables application users to select colors.
+• JColorChooser static method showDialog (p. 564) displays a modal JColorChooser dialog.
+Section 13.4 Manipulating Fonts
+• Class Font (p. 566) contains methods and constants for manipulating fonts.
+• Class Font’s constructor takes three arguments—the font name (p. 567), font style and font size.
+• A Font’s font style can be Font.PLAIN, Font.ITALIC or Font.BOLD (each is a static field of class
+Font). Font styles can be used in combination (e.g., Font.ITALIC + Font.BOLD).
+• The font size is measured in points. A point is 1/72 of an inch.
+• Graphics method setFont (p. 567) sets the drawing font in which text will be displayed.
+• Font method getSize (p. 567) returns the font size in points.
+• Font method getName (p. 567) returns the current font name as a string.
+• Font method getStyle (p. 569) returns an integer value representing the current Font’s style.
+• Font method getFamily (p. 569) returns the name of the font family to which the current font
+belongs. The name of the font family is platform specific.
+• Class FontMetrics (p. 569) contains methods for obtaining font information.
+• Font metrics (p. 569) include height, descent and leading.
+Section 13.5 Drawing Lines, Rectangles and Ovals
+• Graphics methods fillRoundRect (p. 573) and drawRoundRect (p. 573) draw rectangles with
+rounded corners.
+• Graphics methods draw3DRect (p. 575) and fill3DRect (p. 575) draw three-dimensional rect-
+angles.
+• Graphics methods drawOval (p. 575) and fillOval (p. 575) draw ovals.
+
+
+PDF page 634
+590
+Chapter 13
+Graphics and Java 2D
+Section 13.6 Drawing Arcs
+• An arc (p. 575) is drawn as a portion of an oval.
+• Arcs sweep from a starting angle by the number of degrees specified by their arc angle (p. 575).
+• Graphics methods drawArc (p. 575) and fillArc (p. 575) are used for drawing arcs.
+Section 13.7 Drawing Polygons and Polylines
+• Class Polygon contains methods for creating polygons.
+• Polygons are closed multisided shapes composed of straight-line segments.
+• Polylines (p. 578) are sequences of connected points.
+• Graphics method drawPolyline (p. 580) displays a series of connected lines.
+• Graphics methods drawPolygon (p. 580) and fillPolygon (p. 581) are used to draw polygons.
+• Polygon method addPoint (p. 581) adds pairs of x- and y-coordinates to the Polygon.
+Section 13.8 Java 2D API
+• The Java 2D API (p. 581) provides advanced two-dimensional graphics capabilities.
+• Class Graphics2D (p. 581)—a subclass of Graphics—is used for drawing with the Java 2D API.
+• The Java 2D API’s classes for drawing shapes include Line2D.Double, Rectangle2D.Double,
+RoundRectangle2D.Double, Arc2D.Double and Ellipse2D.Double (p. 581).
+• Class GradientPaint (p. 584) helps draw a shape in gradually changing colors—called a gradient
+(p. 584).
+• Graphics2D method fill (p. 584) draws a filled object of any type that implements interface
+Shape (p. 584).
+• Class BasicStroke (p. 584) helps specify the drawing characteristics of lines.
+• Graphics2D method draw (p. 584) is used to draw a Shape object.
+• Classes GradientPaint (p. 584) and TexturePaint (p. 585) help specify the characteristics for
+filling shapes with colors or patterns.
+• A general path (p. 586) is a shape constructed from straight lines and complex curves and is rep-
+resented with an object of class GeneralPath (p. 586).
+• GeneralPath method moveTo (p. 587) specifies the first point in a general path.
+• GeneralPath method lineTo (p. 588) draws a line to the next point in the path. Each new call
+to lineTo draws a line from the previous point to the current point.
+• GeneralPath method closePath (p. 588) draws a line from the last point to the point specified
+in the last call to moveTo. This completes the general path.
+• Graphics2D method translate (p. 588) is used to move the drawing origin to a new location.
+• Graphics2D method rotate (p. 588) is used to rotate the next displayed shape.
+Self-Review Exercises
+13.1
+Fill in the blanks in each of the following statements:
+a) In Java 2D, method 
+ of class 
+ sets the characteristics of a stroke used
+to draw a shape.
+b) Class 
+ helps specify the fill for a shape such that the fill gradually changes from
+one color to another.
+c) The 
+ method of class Graphics draws a line between two points.
+d) RGB is short for 
+, 
+ and 
+.
+
+
+PDF page 635
+ Answers to Self-Review Exercises
+591
+e) Font sizes are measured in units called 
+.
+f)
+Class 
+ helps specify the fill for a shape using a pattern drawn in a BufferedImage.
+13.2
+State whether each of the following is true or false. If false, explain why.
+a) The first two arguments of Graphics method drawOval specify the center coordinate of
+the oval.
+b) In the Java coordinate system, x-coordinates increase from left to right and y-coordi-
+nates from top to bottom.
+c)
+Graphics method fillPolygon draws a filled polygon in the current color.
+d)
+Graphics method drawArc allows negative angles.
+e)
+Graphics method getSize returns the size of the current font in centimeters.
+f)
+Pixel coordinate (0, 0) is located at the exact center of the monitor.
+13.3
+Find the error(s) in each of the following and explain how to correct them. Assume that g
+is a Graphics object.
+a)
+g.setFont("SansSerif");  
+b)
+g.erase(x, y, w, h);    // clear rectangle at (x, y) 
+c)
+Font f = new Font("Serif", Font.BOLDITALIC, 12); 
+d)
+g.setColor(255, 255, 0);  // change color to yellow  
+Answers to Self-Review Exercises
+13.1
+a) setStroke, Graphics2D. b) GradientPaint. c) drawLine. d) red, green, blue. e) points.
+f) TexturePaint.
+13.2
+a) False. The first two arguments specify the upper-left corner of the bounding rectangle.
+b) True.
+c) True.
+d) True.
+e) False. Font sizes are measured in points.
+f)
+False. The coordinate (0,0) corresponds to the upper-left corner of a GUI component
+on which drawing occurs.
+13.3
+a) The setFont method takes a Font object as an argument—not a String.
+b) The Graphics class does not have an erase method. The clearRect method should be
+used.
+c)
+Font.BOLDITALIC is not a valid font style. To get a bold italic font, use Font.BOLD +
+Font.ITALIC.
+d) Method setColor takes a Color object as an argument, not three integers.
+Exercises
+13.4
+Fill in the blanks in each of the following statements:
+a) Class 
+ of the Java 2D API is used to draw ovals. 
+b) Methods draw and fill of class Graphics2D require an object of type 
+ as their
+argument.
+c) The three constants that specify font style are 
+, 
+ and 
+.
+d)
+Graphics2D method 
+ sets the painting color for Java 2D shapes.
+13.5
+State whether each of the following is true or false. If false, explain why.
+a)
+Graphics method drawPolygon automatically connects the endpoints of the polygon.
+b)
+Graphics method drawLine draws a line between two points.
+c)
+Graphics method fillArc uses degrees to specify the angle.
+d) In the Java coordinate system, values on the y-axis increase from left to right.
+e)
+Graphics inherits directly from class Object.
+
+
+PDF page 636
+592
+Chapter 13
+Graphics and Java 2D
+f)
+Graphics is an abstract class.
+g) The Font class inherits directly from class Graphics.
+13.6
+(Concentric Circles Using Method drawArc) Write an application that draws a series of eight
+concentric circles. The circles should be separated by 10 pixels. Use Graphics method drawArc.
+13.7
+(Concentric Circles Using Class Ellipse2D.Double) Modify your solution to Exercise 13.6
+to draw the ovals by using class Ellipse2D.Double and method draw of class Graphics2D.
+13.8
+(Random Lines Using Class Line2D.Double) Modify your solution to Exercise 13.7 to
+draw random lines in random colors and random thicknesses. Use class Line2D.Double and method
+draw of class Graphics2D to draw the lines.
+13.9
+(Random Triangles) Write an application that displays randomly generated triangles in dif-
+ferent colors. Each triangle should be filled with a different color. Use class GeneralPath and meth-
+od fill of class Graphics2D to draw the triangles. 
+13.10 (Random Characters) Write an application that randomly draws characters in different
+fonts, sizes and colors.
+13.11 (Grid Using Method drawLine) Write an application that draws an 8-by-8 grid. Use
+Graphics method drawLine.
+13.12 (Grid Using Class Line2D.Double) Modify your solution to Exercise 13.11 to draw the
+grid using instances of class Line2D.Double and method draw of class Graphics2D.
+13.13 (Grid Using Method drawRect) Write an application that draws a 10-by-10 grid. Use the
+Graphics method drawRect.
+13.14 (Grid Using Class Rectangle2D.Double) Modify your solution to Exercise 13.13 to draw
+the grid by using class Rectangle2D.Double and method draw of class Graphics2D.
+13.15 (Drawing Tetrahedrons) Write an application that draws a tetrahedron (a three-dimension-
+al shape with four triangular faces). Use class GeneralPath and method draw of class Graphics2D.
+13.16 (Drawing Cubes) Write an application that draws a cube. Use class GeneralPath and meth-
+od draw of class Graphics2D.
+13.17 (Circles Using Class Ellipse2D.Double) Write an application that asks the user to input
+the radius of a circle as a floating-point number and draws the circle, as well as the values of the
+circle’s diameter, circumference and area. Use the value 3.14159 for π. [Note: You may also use the
+predefined constant Math.PI for the value of π. This constant is more precise than the value
+3.14159. Class Math is declared in the java.lang package, so you need not import it.] Use the fol-
+lowing formulas (r is the radius):
+diameter = 2r
+circumference = 2πr
+area = πr2
+The user should also be prompted for a set of coordinates in addition to the radius. Then draw the
+circle and display its diameter, circumference and area, using an Ellipse2D.Double object to repre-
+sent the circle and method draw of class Graphics2D to display it.
+13.18 (Screen Saver) Write an application that simulates a screen saver. The application should
+randomly draw lines using method drawLine of class Graphics. After drawing 100 lines, the appli-
+cation should clear itself and start drawing lines again. To allow the program to draw continuously,
+place a call to repaint as the last line in method paintComponent. Do you notice any problems with
+this on your system?
+13.19 (Screen Saver Using Timer) Package javax.swing contains a class called Timer that is capa-
+ble of calling method actionPerformed of interface ActionListener at a fixed time interval (speci-
+
+
+PDF page 637
+ Exercises
+593
+fied in milliseconds). Modify your solution to Exercise 13.18 to remove the call to repaint from
+method paintComponent. Declare your class to implement ActionListener. (The actionPerformed
+method should simply call repaint.) Declare an instance variable of type Timer called timer in your
+class. In the constructor for your class, write the following statements:
+timer = new Timer(1000, this);
+timer.start();
+This creates an instance of class Timer that will call this object’s actionPerformed method every
+1000 milliseconds (i.e., every second).
+13.20 (Screen Saver for a Random Number of Lines) Modify your solution to Exercise 13.19 to
+enable the user to enter the number of random lines that should be drawn before the application
+clears itself and starts drawing lines again. Use a JTextField to obtain the value. The user should be
+able to type a new number into the JTextField at any time during the program’s execution. Use an
+inner class to perform event handling for the JTextField.
+13.21 (Screen Saver with Shapes) Modify your solution to Exercise 13.20 such that it uses ran-
+dom-number generation to choose different shapes to display. Use methods of class Graphics.
+13.22 (Screen Saver Using the Java 2D API) Modify your solution to Exercise 13.21 to use classes
+and drawing capabilities of the Java 2D API. Draw shapes like rectangles and ellipses, with randomly
+generated gradients. Use class GradientPaint to generate the gradient.
+13.23 (Turtle Graphics) Modify your solution to Exercise 7.21—Turtle Graphics—to add a
+graphical user interface using JTextFields and JButtons. Draw lines rather than asterisks (*). When
+the turtle graphics program specifies a move, translate the number of positions into a number of
+pixels on the screen by multiplying the number of positions by 10 (or any value you choose). Im-
+plement the drawing with Java 2D API features. 
+13.24 (Knight’s Tour) Produce a graphical version of the Knight’s Tour problem (Exercise 7.22,
+Exercise 7.23 and Exercise 7.26). As each move is made, the appropriate cell of the chessboard
+should be updated with the proper move number. If the result of the program is a full tour or a closed
+tour, the program should display an appropriate message. If you like, use class Timer (see
+Exercise 13.19) to help animate the Knight’s Tour.
+13.25 (Tortoise and Hare) Produce a graphical version of the Tortoise and Hare simulation
+(Exercise 7.28). Simulate the mountain by drawing an arc that extends from the bottom-left corner
+of the window to the top-right corner. The tortoise and the hare should race up the mountain. Im-
+plement the graphical output to actually print the tortoise and the hare on the arc for every move.
+[Hint: Extend the length of the race from 70 to 300 to allow yourself a larger graphics area.]
+13.26 (Drawing Spirals) Write an application that uses Graphics method drawPolyline to draw
+a spiral similar to the one shown in Fig. 13.33.
+13.27 (Pie Chart) Write a program that inputs four numbers and graphs them as a pie chart. Use
+class Arc2D.Double and method fill of class Graphics2D to perform the drawing. Draw each piece
+of the pie in a separate color.
+13.28 (Selecting Shapes) Write an application that allows the user to select a shape from a JCombo-
+Box and draws it 20 times with random locations and dimensions in method paintComponent. The
+first item in the JComboBox should be the default shape that is displayed the first time paintCompo-
+nent is called.
+13.29 (Random Colors) Modify Exercise 13.28 to draw each of the 20 randomly sized shapes in a
+randomly selected color. Use all 13 predefined Color objects in an array of Colors.
+13.30 (JColorChooser Dialog) Modify Exercise 13.28 to allow the user to select the color in
+which shapes should be drawn from a JColorChooser dialog.
+
+
+PDF page 638
+594
+Chapter 13
+Graphics and Java 2D
+(Optional) GUI and Graphics Case Study Exercise: Adding Java 2D
+13.31 Java 2D introduces many new capabilities for creating unique and impressive graphics.
+We’ll add a small subset of these features to the drawing application you created in Exercise 12.17.
+In this version, you’ll enable the user to specify gradients for filling shapes and to change stroke char-
+acteristics for drawing lines and outlines of shapes. The user will be able to choose which colors com-
+pose the gradient and set the width and dash length of the stroke.
+First, you must update the MyShape hierarchy to support Java 2D functionality. Make the fol-
+lowing changes in class MyShape:
+a) Change abstract method draw’s parameter type from Graphics to Graphics2D.
+b) Change all variables of type Color to type Paint to enable support for gradients. [Note:
+Recall that class Color implements interface Paint.]
+c) Add an instance variable of type Stroke in class MyShape and a Stroke parameter in the
+constructor to initialize the new instance variable. The default stroke should be an in-
+stance of class BasicStroke.
+Classes MyLine, MyBoundedShape, MyOval and MyRectangle should each add a Stroke parameter
+to their constructors. In the draw methods, each shape should set the Paint and the Stroke before
+drawing or filling a shape. Since Graphics2D is a subclass of Graphics, we can continue to use Graph-
+ics methods drawLine, drawOval, fillOval, and so on to draw the shapes. When these methods are
+called, they’ll draw the appropriate shape using the specified Paint and Stroke settings.
+Next, you’ll update the DrawPanel to handle the Java 2D features. Change all Color variables
+to Paint variables. Declare an instance variable currentStroke of type Stroke and provide a set
+method for it. Update the calls to the individual shape constructors to include the Paint and
+Stroke arguments. In method paintComponent, cast the Graphics reference to type Graphics2D and
+use the Graphics2D reference in each call to MyShape method draw.
+Next, make the new Java 2D features accessible from the GUI. Create a JPanel of GUI com-
+ponents for setting the Java 2D options. Add these components at the top of the DrawFrame below
+the panel that currently contains the standard shape controls (see Fig. 13.34). These GUI compo-
+nents should include:
+a) A checkbox to specify whether to paint using a gradient.
+b) Two JButtons that each show a JColorChooser dialog to allow the user to choose the
+first and second color in the gradient. (These will replace the JComboBox used for choos-
+ing the color in Exercise 12.17.)
+c) A text field for entering the Stroke width.
+d) A text field for entering the Stroke dash length.
+e) A checkbox for selecting whether to draw a dashed or solid line.
+Fig. 13.33 | Spiral drawn using method drawPolyline.

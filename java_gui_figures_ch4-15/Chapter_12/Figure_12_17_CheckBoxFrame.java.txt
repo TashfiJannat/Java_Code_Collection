@@ -1,0 +1,137 @@
+PDF page 543
+Fig. 12.17: CheckBoxFrame.java
+2
+// JCheckBoxes and item events.
+3
+import java.awt.FlowLayout;
+4
+import java.awt.Font;
+5
+import java.awt.event.ItemListener;
+6
+import java.awt.event.ItemEvent;
+7
+import javax.swing.JFrame;
+8
+import javax.swing.JTextField;
+9
+import javax.swing.JCheckBox;
+10
+11
+public class CheckBoxFrame extends JFrame 
+12
+{
+13
+   private final JTextField textField; // displays text in changing fonts
+14
+   
+15
+   
+16
+17
+   // CheckBoxFrame constructor adds JCheckBoxes to JFrame
+18
+   public CheckBoxFrame()
+19
+   {
+20
+      super("JCheckBox Test");
+21
+      setLayout(new FlowLayout()); 
+22
+23
+      // set up JTextField and set its font
+24
+      textField = new JTextField("Watch the font style change", 20);
+25
+      
+26
+      add(textField); // add textField to JFrame
+27
+28
+      boldJCheckBox = new JCheckBox("Bold"); 
+29
+      italicJCheckBox = new JCheckBox("Italic"); 
+30
+      add(boldJCheckBox); // add bold checkbox to JFrame
+31
+      add(italicJCheckBox); // add italic checkbox to JFrame
+32
+33
+      
+34
+      
+35
+      
+36
+      
+37
+   } 
+38
+39
+   // private inner class for ItemListener event handling
+40
+   
+41
+   {
+Fig. 12.17 | JCheckBoxes and item events. (Part 1 of 2.)
+private final JCheckBox boldJCheckBox; // to select/deselect bold    
+private final JCheckBox italicJCheckBox; // to select/deselect italic
+textField.setFont(new Font("Serif", Font.PLAIN, 14));
+// register listeners for JCheckBoxes           
+CheckBoxHandler handler = new CheckBoxHandler();
+boldJCheckBox.addItemListener(handler);       
+italicJCheckBox.addItemListener(handler);     
+private class CheckBoxHandler implements ItemListener
+
+
+PDF page 544
+500
+Chapter 12
+GUI Components: Part 1
+After the JTextField is created and initialized (Fig. 12.17, line 24), line 25 uses
+method setFont (inherited by JTextField indirectly from class Component) to set the font
+of the JTextField to a new object of class Font (package java.awt). The new Font is ini-
+42
+      // respond to checkbox events
+43
+      @Override
+44
+      
+45
+      {
+46
+         Font font = null; // stores the new Font
+47
+48
+         // determine which CheckBoxes are checked and create Font
+49
+         if (
+)
+50
+            font = new Font("Serif", Font.BOLD + Font.ITALIC, 14);
+51
+         else if (
+)
+52
+            font = new Font("Serif", Font.BOLD, 14);
+53
+         else if (
+)
+54
+            font = new Font("Serif", Font.ITALIC, 14);
+55
+         else
+56
+            font = new Font("Serif", Font.PLAIN, 14);
+57
+58
+         textField.setFont(font); 
+59
+      } 
+60
+   } 
+61
+} // end class CheckBoxFrame
+1
+// 

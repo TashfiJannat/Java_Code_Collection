@@ -1,0 +1,160 @@
+PDF page 569
+Fig. 12.36: KeyDemoFrame.java
+2
+// Key event handling.
+3
+import java.awt.Color;
+Fig. 12.36 | Key event handling. (Part 1 of 3.)
+Fig. 12.35 | Testing PaintPanel. (Part 2 of 2.)
+PaintPanel paintPanel = new PaintPanel();
+
+
+PDF page 570
+526
+Chapter 12
+GUI Components: Part 1
+4
+import java.awt.event.KeyListener;
+5
+import java.awt.event.KeyEvent;
+6
+import javax.swing.JFrame;
+7
+import javax.swing.JTextArea;
+8
+9
+public class KeyDemoFrame extends JFrame 
+ 
+10
+{
+11
+   private final String line1 = ""; // first line of text area
+12
+   private final String line2 = ""; // second line of text area
+13
+   private final String line3 = ""; // third line of text area
+14
+   private final JTextArea textArea; // text area to display output
+15
+16
+   // KeyDemoFrame constructor
+17
+   public KeyDemoFrame()
+18
+   {
+19
+      super("Demonstrating Keystroke Events");
+20
+21
+      textArea = new JTextArea(10, 15); // set up JTextArea
+22
+      textArea.setText("Press any key on the keyboard...");
+23
+      textArea.setEnabled(false);
+24
+      
+25
+      add(textArea); // add text area to JFrame
+26
+27
+      
+28
+   } 
+29
+30
+   // handle press of any key
+31
+   @Override
+32
+   
+33
+   {
+34
+      line1 = String.format("Key pressed: %s", 
+35
+         
+); // show pressed key
+36
+      setLines2and3(event); // set output lines two and three
+37
+   }
+38
+39
+   // handle release of any key
+40
+   @Override
+41
+   
+42
+   {
+43
+      line1 = String.format("Key released: %s",
+44
+         
+); // show released key
+45
+      setLines2and3(event); // set output lines two and three
+46
+   } 
+47
+48
+   // handle press of an action key
+49
+   @Override
+50
+   
+51
+   {
+52
+      line1 = String.format("Key typed: %s", 
+);
+53
+      setLines2and3(event); // set output lines two and three
+54
+   }
+55
+Fig. 12.36 | Key event handling. (Part 2 of 3.)
+implements KeyListener
+textArea.setDisabledTextColor(Color.BLACK);
+addKeyListener(this); // allow frame to process key events
+public void keyPressed(KeyEvent event)
+KeyEvent.getKeyText(event.getKeyCode())
+public void keyReleased(KeyEvent event)
+KeyEvent.getKeyText(event.getKeyCode())
+public void keyTyped(KeyEvent event)
+event.getKeyChar()
+
+
+PDF page 571
+12.17  Key Event Handling
+527
+56
+   // set second and third lines of output
+57
+   private void setLines2and3(KeyEvent event)
+58
+   {
+59
+      line2 = String.format("This key is %san action key", 
+60
+         (
+ ? "" : "not "));
+61
+62
+      
+63
+64
+      line3 = String.format("Modifier keys pressed: %s", 
+65
+         (temp.equals("") ? "none" : temp)); // output modifiers
+66
+67
+      textArea.setText(String.format("%s\n%s\n%s\n", 
+68
+         line1, line2, line3)); // output three lines of text
+69
+   } 
+70
+} // end class KeyDemoFrame
+1
+// 

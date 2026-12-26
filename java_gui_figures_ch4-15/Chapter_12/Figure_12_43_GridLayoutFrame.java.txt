@@ -1,0 +1,123 @@
+PDF page 580
+Fig. 12.43: GridLayoutFrame.java
+2
+// GridLayout containing six buttons.
+3
+import java.awt.GridLayout;
+4
+import java.awt.Container;
+5
+import java.awt.event.ActionListener;
+6
+import java.awt.event.ActionEvent;
+7
+import javax.swing.JFrame;
+8
+import javax.swing.JButton;
+9
+10
+public class GridLayoutFrame extends JFrame implements ActionListener 
+11
+{
+12
+   private final JButton[] buttons; // array of buttons
+13
+   private static final String[] names = 
+14
+      { "one", "two", "three", "four", "five", "six" };
+15
+   private boolean toggle = true; // toggle between two layouts
+16
+   private final Container container; // frame container
+17
+   
+18
+   
+19
+20
+   // no-argument constructor
+21
+   public GridLayoutFrame()
+22
+   {
+23
+      super("GridLayout Demo");
+24
+      
+25
+      
+26
+      container = getContentPane();
+27
+      
+28
+      buttons = new JButton[names.length]; 
+29
+30
+      for (int count = 0; count < names.length; count++)
+31
+      {
+32
+         buttons[count] = new JButton(names[count]);
+33
+         buttons[count].addActionListener(this); // register listener
+34
+         
+35
+      } 
+36
+   }
+37
+38
+   // handle button events by toggling between layouts
+39
+   @Override
+40
+   public void actionPerformed(ActionEvent event)
+41
+   { 
+Fig. 12.43 | GridLayout containing six buttons. (Part 1 of 2.)
+private final GridLayout gridLayout1; // first gridlayout 
+private final GridLayout gridLayout2; // second gridlayout
+gridLayout1 = new GridLayout(2, 3, 5, 5); // 2 by 3; gaps of 5
+gridLayout2 = new GridLayout(3, 2); // 3 by 2; no gaps        
+setLayout(gridLayout1);
+add(buttons[count]); // add button to JFrame
+
+
+PDF page 581
+12.18  Introduction to Layout Managers
+537
+Lines 24–25 (Fig. 12.43) create two GridLayout objects. The GridLayout con-
+structor used at line 24 specifies a GridLayout with 2 rows, 3 columns, 5 pixels of hori-
+zontal-gap space between Components in the grid and 5 pixels of vertical-gap space between
+Components in the grid. The GridLayout constructor used at line 25 specifies a GridLayout
+with 3 rows and 2 columns that uses the default gap space (1 pixel). 
+The JButton objects in this example initially are arranged using gridLayout1 (set for
+the content pane at line 27 with method setLayout). The first component is added to the
+first column of the first row. The next component is added to the second column of the
+first row, and so on. When a JButton is pressed, method actionPerformed (lines 39–49)
+is called. Every call to actionPerformed toggles the layout between gridLayout2 and
+gridLayout1, using boolean variable toggle to determine the next layout to set.
+Line 48 shows another way to reformat a container for which the layout has changed.
+Container method validate recomputes the container’s layout based on the current
+layout manager for the Container and the current set of displayed GUI components.
+42
+      if (toggle) // set layout based on toggle
+43
+         container.setLayout(gridLayout2);
+44
+      else
+45
+         container.setLayout(gridLayout1);  
+46
+47
+      toggle = !toggle;
+48
+      
+49
+   } 
+50
+} // end class GridLayoutFrame
+1
+// 

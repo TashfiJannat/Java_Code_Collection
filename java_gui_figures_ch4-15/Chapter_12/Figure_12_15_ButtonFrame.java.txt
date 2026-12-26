@@ -1,0 +1,110 @@
+PDF page 540
+Fig. 12.15: ButtonFrame.java
+2
+// Command buttons and action events.
+3
+import java.awt.FlowLayout;
+4
+import java.awt.event.ActionListener;
+5
+import java.awt.event.ActionEvent;
+6
+import javax.swing.JFrame;
+7
+import javax.swing.JButton;
+8
+import javax.swing.Icon;
+9
+import javax.swing.ImageIcon;
+10
+import javax.swing.JOptionPane;
+11
+12
+public class ButtonFrame extends JFrame 
+13
+{
+14
+   
+15
+   
+16
+17
+   // ButtonFrame adds JButtons to JFrame
+18
+   public ButtonFrame()
+19
+   {
+20
+      super("Testing Buttons");
+21
+      setLayout(new FlowLayout()); 
+22
+23
+      
+24
+      add(plainJButton); // add plainJButton to JFrame
+25
+26
+      
+27
+      
+28
+      
+29
+      
+30
+      add(fancyJButton); // add fancyJButton to JFrame
+31
+32
+      
+33
+      
+34
+      
+35
+      
+36
+   } 
+37
+38
+   // inner class for button event handling
+39
+   
+ 
+40
+   {
+41
+      // handle button event
+42
+      @Override
+43
+      public void actionPerformed(ActionEvent event)
+44
+      {
+45
+         JOptionPane.showMessageDialog(
+, String.format(
+46
+            "You pressed: %s", 
+));
+47
+      }
+48
+   } 
+49
+} // end class ButtonFrame
+Fig. 12.15 | Command buttons and action events.
+private final JButton plainJButton; // button with just text
+private final JButton fancyJButton; // button with icons    
+plainJButton = new JButton("Plain Button"); // button with text
+Icon bug1 = new ImageIcon(getClass().getResource("bug1.gif"));
+Icon bug2 = new ImageIcon(getClass().getResource("bug2.gif"));
+fancyJButton = new JButton("Fancy Button", bug1); // set image
+fancyJButton.setRolloverIcon(bug2); // set rollover image     
+// create new ButtonHandler for button event handling
+ButtonHandler handler = new ButtonHandler();         
+fancyJButton.addActionListener(handler);           
+plainJButton.addActionListener(handler);           
+private class ButtonHandler implements ActionListener
+ButtonFrame.this
+event.getActionCommand()

@@ -1,0 +1,121 @@
+PDF page 555
+Fig. 12.25: MultipleSelectionFrame.java
+2
+// JList that allows multiple selections.
+3
+import java.awt.FlowLayout;
+4
+import java.awt.event.ActionListener;
+5
+import java.awt.event.ActionEvent;
+6
+import javax.swing.JFrame;
+7
+import javax.swing.JList;
+8
+import javax.swing.JButton;
+9
+import javax.swing.JScrollPane;
+10
+import javax.swing.ListSelectionModel;
+11
+12
+public class MultipleSelectionFrame extends JFrame 
+13
+{
+14
+   private final JList<String> colorJList; // list to hold color names
+15
+   private final JList<String> copyJList; // list to hold copied names
+16
+   private JButton copyJButton; // button to copy selected names
+17
+   private static final String[] colorNames = {"Black", "Blue", "Cyan",
+18
+      "Dark Gray", "Gray", "Green", "Light Gray", "Magenta", "Orange", 
+19
+      "Pink", "Red", "White", "Yellow"};
+20
+21
+   // MultipleSelectionFrame constructor
+22
+   public MultipleSelectionFrame()
+23
+   {
+24
+      super("Multiple Selection Lists");
+25
+      setLayout(new FlowLayout());
+26
+27
+      colorJList = new JList<String>(colorNames); // list of color names
+28
+      colorJList.setVisibleRowCount(5); // show five rows
+Fig. 12.25 | JList that allows multiple selections. (Part 1 of 2.)
+
+
+PDF page 556
+512
+Chapter 12
+GUI Components: Part 1
+29
+      
+30
+      
+31
+      add(new JScrollPane(colorJList)); // add list with scrollpane
+32
+33
+      copyJButton = new JButton("Copy >>>"); 
+34
+      copyJButton.addActionListener(
+35
+         new ActionListener() // anonymous inner class 
+36
+         {  
+37
+            // handle button event
+38
+            @Override
+39
+            public void actionPerformed(ActionEvent event)
+40
+            {
+41
+               // place selected values in copyJList
+42
+               
+43
+               
+44
+               
+45
+            }
+46
+         } 
+47
+      ); 
+48
+49
+      add(copyJButton); // add copy button to JFrame
+50
+51
+      copyJList = new JList<String>(); // list to hold copied color names
+52
+      copyJList.setVisibleRowCount(5); // show 5 rows  
+53
+      
+54
+      
+55
+      
+56
+      
+57
+      add(new JScrollPane(copyJList)); // add list with scrollpane
+58
+   } 
+59
+} // end class MultipleSelectionFrame
+1
+// 

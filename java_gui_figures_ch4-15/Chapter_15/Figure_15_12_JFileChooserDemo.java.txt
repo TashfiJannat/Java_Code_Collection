@@ -1,0 +1,175 @@
+PDF page 715
+Fig. 15.12: JFileChooserDemo.java
+2
+// Demonstrating JFileChooser.
+3
+import java.io.IOException;
+4
+import java.nio.file.DirectoryStream;
+5
+import java.nio.file.Files;
+6
+import java.nio.file.Path;
+7
+import java.nio.file.Paths;
+8
+9
+import javax.swing.JFrame;
+10
+import javax.swing.JOptionPane;
+11
+import javax.swing.JScrollPane;
+12
+import javax.swing.JTextArea;
+13
+14
+public class JFileChooserDemo extends JFrame
+15
+{
+16
+   private final JTextArea outputArea; // displays file contents
+17
+   
+18
+   // set up GUI
+19
+   public JFileChooserDemo() throws IOException
+20
+   {
+21
+      super("JFileChooser Demo");
+22
+      outputArea = new JTextArea();
+23
+      add(new JScrollPane(outputArea)); // outputArea is scrollable
+24
+      analyzePath(); // get Path from user and display info
+25
+   } 
+26
+27
+   // display information about file or directory user specifies
+28
+   public void analyzePath() throws IOException
+29
+   {
+30
+      // get Path to user-selected file or directory
+31
+      Path path = getFileOrDirectoryPath();
+32
+33
+      if (path != null && Files.exists(path)) // if exists, display info
+34
+      {
+35
+         // gather file (or directory) information
+36
+         StringBuilder builder = new StringBuilder();
+37
+         builder.append(String.format("%s:%n", path.getFileName()));
+38
+         builder.append(String.format("%s a directory%n", 
+39
+            Files.isDirectory(path) ? "Is" : "Is not"));
+40
+         builder.append(String.format("%s an absolute path%n", 
+41
+            path.isAbsolute() ? "Is" : "Is not"));
+42
+         builder.append(String.format("Last modified: %s%n", 
+43
+            Files.getLastModifiedTime(path)));
+44
+         builder.append(String.format("Size: %s%n", Files.size(path)));
+45
+         builder.append(String.format("Path: %s%n", path));
+Fig. 15.12 | Demonstrating JFileChooser. (Part 1 of 2.)
+import javax.swing.JFileChooser;
+
+
+PDF page 716
+672
+Chapter 15
+Files, Streams and Object Serialization
+46
+         builder.append(String.format("Absolute path: %s%n", 
+47
+            path.toAbsolutePath()));
+48
+49
+         if (Files.isDirectory(path)) // output directory listing
+50
+         {
+51
+            builder.append(String.format("%nDirectory contents:%n"));
+52
+            
+53
+            // object for iterating through a directory's contents
+54
+            DirectoryStream<Path> directoryStream = 
+55
+               Files.newDirectoryStream(path);
+56
+   
+57
+            for (Path p : directoryStream)
+58
+               builder.append(String.format("%s%n", p));
+59
+         }
+60
+61
+         outputArea.setText(builder.toString()); // display String content
+62
+      } 
+63
+      else // Path does not exist
+64
+      {
+65
+         JOptionPane.showMessageDialog(this, path.getFileName() +
+66
+            " does not exist.", "ERROR", JOptionPane.ERROR_MESSAGE);
+67
+      }   
+68
+   } // end method analyzePath
+69
+70
+   // allow user to specify file or directory name
+71
+   private Path getFileOrDirectoryPath()
+72
+   {
+73
+      
+74
+      
+75
+      
+76
+      
+77
+      
+78
+79
+      // if user clicked Cancel button on dialog, return
+80
+      if (result == 
+)
+81
+         System.exit(1);
+82
+83
+      // return Path representing the selected file
+84
+      return 
+;
+85
+   } 
+86
+} // end class JFileChooserDemo
+1
+// 

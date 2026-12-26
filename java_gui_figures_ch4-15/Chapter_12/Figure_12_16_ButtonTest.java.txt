@@ -1,0 +1,28 @@
+PDF page 541
+Fig. 12.16: ButtonTest.java
+2
+// Testing ButtonFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class ButtonTest 
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      ButtonFrame buttonFrame = new ButtonFrame(); 
+10
+      buttonFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      buttonFrame.setSize(275, 110); 
+12
+      buttonFrame.setVisible(true); 
+13
+   } 
+14
+} // end class ButtonTest
+Fig. 12.16 | Testing ButtonFrame.

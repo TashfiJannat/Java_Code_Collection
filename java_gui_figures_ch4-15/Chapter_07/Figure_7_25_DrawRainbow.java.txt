@@ -1,0 +1,124 @@
+PDF page 335
+Fig. 7.25: DrawRainbow.java
+2
+// Drawing a rainbow using arcs and an array of colors.
+3
+import java.awt.Color;
+4
+import java.awt.Graphics;
+5
+import javax.swing.JPanel;
+6
+7
+public class DrawRainbow extends JPanel
+8
+{
+9
+   // define indigo and violet
+10
+   private final static Color VIOLET = new Color(128, 0, 128);
+11
+   private final static Color INDIGO = new Color(75, 0, 130);
+12
+   
+13
+   // colors to use in the rainbow, starting from the innermost
+14
+   // The two white entries result in an empty arc in the center
+15
+   private Color[] colors =
+16
+      { Color.WHITE, Color.WHITE, VIOLET, INDIGO, Color.BLUE,
+17
+        Color.GREEN, Color.YELLOW, Color.ORANGE, Color.RED };
+18
+        
+19
+   // constructor
+20
+   public DrawRainbow()
+21
+   {
+22
+      setBackground(Color.WHITE); // set the background to white
+23
+   } 
+24
+        
+25
+   // draws a rainbow using concentric arcs
+26
+   public void paintComponent(Graphics g)
+27
+   {
+28
+      super.paintComponent(g);
+29
+      
+30
+      int radius = 20; // radius of an arc
+31
+      
+Fig. 7.25 | Drawing a rainbow using arcs and an array of colors. (Part 1 of 2.)
+
+
+PDF page 336
+292
+Chapter 7
+Arrays and ArrayLists
+Line 30 in paintComponent declares local variable radius, which determines the
+radius of each arc. Local variables centerX and centerY (lines 33–34) determine the loca-
+tion of the midpoint on the base of the rainbow. The loop at lines 37–46 uses control vari-
+able counter to count backward from the end of the array, drawing the largest arcs first
+and placing each successive smaller arc on top of the previous one. Line 40 sets the color
+to draw the current arc from the array. The reason we have Color.WHITE entries at the
+beginning of the array is to create the empty arc in the center. Otherwise, the center of the
+rainbow would just be a solid violet semicircle. You can change the individual colors and
+the number of entries in the array to create new designs.
+The fillArc method call at lines 43–45 draws a filled semicircle. Method fillArc
+requires six parameters. The first four represent the bounding rectangle in which the arc
+will be drawn. The first two of these specify the coordinates for the upper-left corner of the
+bounding rectangle, and the next two specify its width and height. The fifth parameter is
+the starting angle on the oval, and the sixth specifies the sweep, or the amount of arc to
+cover. The starting angle and sweep are measured in degrees, with zero degrees pointing
+right. A positive sweep draws the arc counterclockwise, while a negative sweep draws the arc
+clockwise. A method similar to fillArc is drawArc—it requires the same parameters as
+fillArc, but draws the edge of the arc rather than filling it.
+Class DrawRainbowTest (Fig. 7.26) creates and sets up a JFrame to display the
+rainbow. Once the program makes the JFrame visible, the system calls the paintCompo-
+nent method in class DrawRainbow to draw the rainbow on the screen.
+32
+      // draw the rainbow near the bottom-center
+33
+      int centerX = getWidth() / 2;
+34
+      int centerY = getHeight() - 10;
+35
+36
+      // draws filled arcs starting with the outermost
+37
+      for (int counter = colors.length; counter > 0; counter--)
+38
+      {
+39
+         // set the color for the current arc
+40
+         g.setColor(colors[counter - 1]);
+41
+         
+42
+         // fill the arc from 0 to 180 degrees
+43
+         g.fillArc(centerX - counter * radius,
+44
+            centerY - counter * radius, 
+45
+            counter * radius * 2, counter * radius * 2, 0, 180);
+46
+      } 
+47
+   } 
+48
+} // end class DrawRainbow
+1
+// 

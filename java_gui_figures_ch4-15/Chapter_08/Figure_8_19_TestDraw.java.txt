@@ -1,0 +1,595 @@
+PDF page 394
+Fig. 8.19: TestDraw.java
+2
+// Creating a JFrame to display a DrawPanel.
+3
+import javax.swing.JFrame;
+4
+5
+public class TestDraw
+6
+{
+Fig. 8.19 | Creating a JFrame to display a DrawPanel. (Part 1 of 2.)
+Fig. 8.18 | Program that uses class MyLine to draw random lines. (Part 2 of 2.)
+
+
+PDF page 395
+8.16  (Optional) GUI and Graphics Case Study: Using Objects with Graphics
+351
+GUI and Graphics Case Study Exercise
+8.1
+Extend the program in Figs. 8.17–8.19 to randomly draw rectangles and ovals. Create classes
+MyRectangle and MyOval. Both of these classes should include x1, y1, x2, y2 coordinates, a color and a
+boolean flag to determine whether the shape is filled. Declare a constructor in each class with argu-
+ments for initializing all the instance variables. To help draw rectangles and ovals, each class should
+provide methods getUpperLeftX, getUpperLeftY, getWidth and getHeight that calculate the upper-
+left x-coordinate, upper-left y-coordinate, width and height, respectively. The upper-left x-coordinate
+is the smaller of the two x-coordinate values, the upper-left y-coordinate is the smaller of the two y-
+coordinate values, the width is the absolute value of the difference between the two x-coordinate val-
+ues, and the height is the absolute value of the difference between the two y-coordinate values.
+Class DrawPanel, which extends JPanel and handles the creation of the shapes, should declare
+three arrays, one for each shape type. The length of each array should be a random number
+between 1 and 5. The constructor of class DrawPanel will fill each array with shapes of random
+position, size, color and fill.
+In addition, modify all three shape classes to include the following:
+a) A constructor with no arguments that sets the shape’s coordinates to 0, the color of the
+shape to Color.BLACK, and the filled property to false (MyRectangle and MyOval only).
+b) Set methods for the instance variables in each class. The methods that set a coordinate
+value should verify that the argument is greater than or equal to zero before setting the
+coordinate—if it’s not, they should set the coordinate to zero. The constructor should
+call the set methods rather than initialize the local variables directly.
+c) Get methods for the instance variables in each class. Method draw should reference the
+coordinates by the get methods rather than access them directly.
+7
+   public static void main(String[] args)
+8
+   {
+9
+      DrawPanel panel = new DrawPanel();      
+10
+      JFrame app = new JFrame();
+11
+      
+12
+      app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+      app.add(panel);
+14
+      app.setSize(300, 300);
+15
+      app.setVisible(true);
+16
+   } 
+17
+} // end class TestDraw
+Fig. 8.19 | Creating a JFrame to display a DrawPanel. (Part 2 of 2.)
+
+
+PDF page 396
+352
+Chapter 8
+Classes and Objects: A Deeper Look
+8.17 Wrap-Up
+In this chapter, we presented additional class concepts. The Time class case study showed
+a complete class declaration consisting of private data, overloaded public constructors
+for initialization flexibility, set and get methods for manipulating the class’s data, and
+methods that returned String representations of a Time object in two different formats.
+You also learned that every class can declare a toString method that returns a String rep-
+resentation of an object of the class and that method toString can be called implicitly
+whenever an object of a class appears in the code where a String is expected. We showed
+how to throw an exception to indicate that a problem has occurred. 
+You learned that the this reference is used implicitly in a class’s instance methods to
+access the class’s instance variables and other instance methods. You also saw explicit uses
+of the this reference to access the class’s members (including shadowed fields) and how
+to use keyword this in a constructor to call another constructor of the class. 
+We discussed the differences between default constructors provided by the compiler
+and no-argument constructors provided by the programmer. You learned that a class can
+have references to objects of other classes as members—a concept known as composition.
+You learned more about enum types and how they can be used to create a set of constants
+for use in a program. You learned about Java’s garbage-collection capability and how it
+(unpredictably) reclaims the memory of objects that are no longer used. The chapter
+explained the motivation for static fields in a class and demonstrated how to declare and
+use static fields and methods in your own classes. You also learned how to declare and
+initialize final variables.
+You learned that fields declared without an access modifier are given package access
+by default. You saw the relationship between classes in the same package that allows each
+class in a package to access the package-access members of other classes in the package.
+Finally, we demonstrated how to use class BigDecimal to perform precise monetary calcu-
+lations. 
+In the next chapter, you’ll learn about an important aspect of object-oriented pro-
+gramming in Java—inheritance. You’ll see that all classes in Java are related by inheritance,
+directly or indirectly, to the class called Object. You’ll also begin to understand how the
+relationships between classes enable you to build more powerful apps.
+Summary
+Section 8.2 Time Class Case Study
+• The public methods of a class are also known as the class’s public services or public interface
+(p. 316). They present to the class’s clients a view of the services the class provides. 
+• A class’s private members are not accessible to its clients. 
+• String class static method format (p. 318) is similar to method System.out.printf except that
+format returns a formatted String rather than displaying it in a command window. 
+• All objects in Java have a toString method that returns a String representation of the object.
+Method toString is called implicitly when an object appears in code where a String is needed.
+Section 8.3 Controlling Access to Members
+• The access modifiers public and private control access to a class’s variables and methods. 
+
+
+PDF page 397
+ Summary
+353
+• The primary purpose of public methods is to present to the class’s clients a view of the services
+the class provides. Clients need not be concerned with how the class accomplishes its tasks. 
+• A class’s private variables and private methods (i.e., its implementation details) are not acces-
+sible to its clients. 
+Section 8.4 Referring to the Current Object’s Members with the this Reference
+• An instance method of an object implicitly uses keyword this (p. 322) to refer to the object’s
+instance variables and other methods. Keyword this can also be used explicitly. 
+• The compiler produces a separate file with the .class extension for every compiled class. 
+• If a local variable has the same name as a class’s field, the local variable shadows the field. You
+can use the this reference in a method to refer to the shadowed field explicitly.
+Section 8.5 Time Class Case Study: Overloaded Constructors
+• Overloaded constructors enable objects of a class to be initialized in different ways. The compiler
+differentiates overloaded constructors (p. 324) by their signatures.
+• To call one constructor of a class from another of the same class, you can use the this keyword
+followed by parentheses containing the constructor arguments. If used, such a constructor call
+must appear as the first statement in the constructor’s body.  
+Section 8.6 Default and No-Argument Constructors
+• If no constructors are provided in a class, the compiler creates a default constructor.
+• If a class declares constructors, the compiler will not create a default constructor. In this case, you
+must declare a no-argument constructor (p. 327) if default initialization is required. 
+Section 8.7 Notes on Set and Get Methods
+• Set methods are commonly called mutator methods (p. 331) because they typically change a val-
+ue. Get methods are commonly called accessor methods (p. 331) or query methods. A predicate
+method (p. 332) tests whether a condition is true or false. 
+Section 8.8 Composition
+• A class can have references to objects of other classes as members. This is called composition
+(p. 332) and is sometimes referred to as a has-a relationship. 
+Section 8.9 enum Types
+• All enum types (p. 335) are reference types. An enum type is declared with an enum declaration,
+which is a comma-separated list of enum constants. The declaration may optionally include other
+components of traditional classes, such as constructors, fields and methods. 
+• enum constants are implicitly final, because they declare constants that should not be modified.
+• enum constants are implicitly static.
+• Any attempt to create an object of an enum type with operator new results in a compilation error. 
+• enum constants can be used anywhere constants can be used, such as in the case labels of switch
+statements and to control enhanced for statements. 
+• Each enum constant in an enum declaration is optionally followed by arguments which are passed
+to the enum constructor. 
+• For every enum, the compiler generates a static method called values (p. 336) that returns an
+array of the enum’s constants in the order in which they were declared. 
+• EnumSet static method range (p. 337) receives the first and last enum constants in a range and
+returns an EnumSet that contains all the constants between these two constants, inclusive.
+
+
+PDF page 398
+354
+Chapter 8
+Classes and Objects: A Deeper Look
+Section 8.10 Garbage Collection
+• The Java Virtual Machine (JVM) performs automatic garbage collection (p. 338) to reclaim the
+memory occupied by objects that are no longer in use. When there are no more references to an
+object, the object is eligible for garbage collection. The memory for such an object can be re-
+claimed when the JVM executes its garbage collector. 
+Section 8.11 static Class Members
+• A static variable (p. 338) represents classwide information that’s shared among the class’s objects. 
+• static variables have class scope. A class’s public static members can be accessed through a ref-
+erence to any object of the class, or they can be accessed by qualifying the member name with
+the class name and a dot (.). Client code can access a class’s private static class members only
+through methods of the class. 
+• static class members exist as soon as the class is loaded into memory. 
+• A method declared static cannot access a class’s instance variables and instance methods, be-
+cause a static method can be called even when no objects of the class have been instantiated. 
+• The this reference cannot be used in a static method.
+Section 8.12 static Import
+• A static import declaration (p. 342) enables you to refer to imported static members without
+the class name and a dot (.). A single static import declaration imports one static member,
+and a static import on demand imports all static members of a class. 
+Section 8.13 final Instance Variables
+• In the context of an app’s code, the principle of least privilege (p. 343) states that code should be
+granted only the amount of privilege and access that it needs to accomplish its designated task. 
+• Keyword final specifies that a variable is not modifiable. Such variables must be initialized when
+they’re declared or by each of a class’s constructors. 
+Section 8.14 Package Access
+• If no access modifier is specified for a method or variable when it’s declared in a class, the method
+or variable is considered to have package access (p. 344). 
+Section 8.15 Using BigDecimal for Precise Monetary Calculations
+• Any application that requires precise floating-point calculations without rounding errors—such as
+those in financial applications—should instead use class BigDecimal (package java.math; p. 346). 
+• BigDecimal static method valueOf (p. 347) with a double argument returns a BigDecimal that
+represents the exact value specified. 
+• BigDecimal method add (p. 347) adds its argument BigDecimal to the BigDecimal on which the
+method is called and returns the result. 
+• BigDecimal provides the constants ONE (1), ZERO (0) and TEN (10).
+• BigDecimal method pow (p. 347) raises its first argument to the power specified in its second ar-
+gument.
+• BigDecimal method multiply (p. 347) multiplies its argument BigDecimal with the BigDecimal
+on which the method is called and returns the result. 
+• Class NumberFormat (package java.text; p. 347) provides capabilities for formatting numeric
+values as locale-specific Strings. The class’s static method getCurrencyInstance returns a pre-
+configured NumberFormat for local-specific currency values. NumberFormat method format per-
+forms the formatting. 
+
+
+PDF page 399
+ Self-Review Exercise
+355
+• Locale-specific formatting is an important part of internationalization—the process of custom-
+izing your applications for users’ various locales and spoken languages.  
+• BigDecimal gives you control over how values are rounded—by default all calculations are exact
+and no rounding occurs. If you do not specify how to round BigDecimal values and a given value
+cannot be represented exactly an ArithmeticException occurs. 
+• You can specify the rounding mode for BigDecimal by supplying a MathContext object (package
+java.math) to class BigDecimal’s constructor when you create a BigDecimal. You may also pro-
+vide a MathContext to various BigDecimal methods that perform calculations. By default, each
+pre-configured MathContext uses so called “bankers rounding.” 
+• A BigDecimal’s scale is the number of digits to the right of its decimal point. If you need a Big-
+Decimal rounded to a specific digit, you can call BigDecimal method setScale. 
+Self-Review Exercise
+8.1
+Fill in the blanks in each of the following statements:
+a) A(n) 
+ imports all static members of a class. 
+b)
+String class static method 
+ is similar to method System.out.printf, but re-
+turns a formatted String rather than displaying a String in a command window. 
+c) If a method contains a local variable with the same name as one of its class’s fields, the
+local variable 
+ the field in that method’s scope. 
+d) The public methods of a class are also known as the class’s 
+ or 
+. 
+e) A(n) 
+ declaration specifies one class to import. 
+f)
+If a class declares constructors, the compiler will not create a(n) 
+.  
+g) An object’s 
+ method is called implicitly when an object appears in code where
+a String is needed. 
+h) Get methods are commonly called 
+ or 
+. 
+i)
+A(n) 
+ method tests whether a condition is true or false. 
+j)
+For every enum, the compiler generates a static method called 
+ that returns an
+array of the enum’s constants in the order in which they were declared. 
+k) Composition is sometimes referred to as a(n) 
+ relationship. 
+l)
+A(n) 
+ declaration contains a comma-separated list of constants. 
+m) A(n) 
+ variable represents classwide information that’s shared by all the objects
+of the class. 
+n) A(n) 
+ declaration imports one static member.
+o) The 
+ states that code should be granted only the amount of privilege and access
+that it needs to accomplish its designated task. 
+p) Keyword 
+ specifies that a variable is not modifiable after initialiation in a dec-
+laration or constructor. 
+q) A(n) 
+ declaration imports only the classes that the program uses from a partic-
+ular package.
+r)
+Set methods are commonly called 
+ because they typically change a value.
+s)
+Use class 
+ to perform precise monetary calculations. 
+t)
+Use the 
+ statement to indicate that a problem has occurred.
+Answers to Self-Review Exercise
+8.1
+a) static import on demand. b) format. c) shadows. d) public services, public interface.
+e) single-type-import. f) default constructor. g) toString. h) accessor methods, query methods.
+i) predicate. j) values. k) has-a. l) enum. m) static. n) single static import. o) principle of least
+privilege. p) final. q) type-import-on-demand. r) mutator methods. s) BigDecimal. t) throw.
+
+
+PDF page 400
+356
+Chapter 8
+Classes and Objects: A Deeper Look
+Exercises 
+8.2
+(Based on Section 8.14) Explain the notion of package access in Java. Explain the negative
+aspects of package access.
+8.3
+What happens when a return type, even void, is specified for a constructor?
+8.4
+(Rectangle Class) Create a class Rectangle with attributes length and width, each of which
+defaults to 1. Provide methods that calculate the rectangle’s perimeter and area. It has set and get
+methods for both length and width. The set methods should verify that length and width are each
+floating-point numbers larger than 0.0 and less than 20.0. Write a program to test class Rectangle.
+8.5
+(Modifying the Internal Data Representation of a Class) It would be perfectly reasonable
+for the Time2 class of Fig. 8.5 to represent the time internally as the number of seconds since mid-
+night rather than the three integer values hour, minute and second. Clients could use the same pub-
+lic methods and get the same results. Modify the Time2 class of Fig. 8.5 to implement the time as
+the number of seconds since midnight and show that no change is visible to the clients of the class.
+8.6
+(Savings Account Class) Create class SavingsAccount. Use a static variable annualInter-
+estRate to store the annual interest rate for all account holders. Each object of the class contains a
+private instance variable savingsBalance indicating the amount the saver currently has on deposit.
+Provide method calculateMonthlyInterest to calculate the monthly interest by multiplying the
+savingsBalance by annualInterestRate divided by 12—this interest should be added to savings-
+Balance. Provide a static method modifyInterestRate that sets the annualInterestRate to a new
+value. Write a program to test class SavingsAccount. Instantiate two savingsAccount objects,
+saver1 and saver2, with balances of $2000.00 and $3000.00, respectively. Set annualInterestRate
+to 4%, then calculate the monthly interest for each of 12 months and print the new balances for
+both savers. Next, set the annualInterestRate to 5%, calculate the next month’s interest and print
+the new balances for both savers.
+8.7
+(Enhancing Class Time2) Modify class Time2 of Fig. 8.5 to include a tick method that in-
+crements the time stored in a Time2 object by one second. Provide method incrementMinute to in-
+crement the minute by one and method incrementHour to increment the hour by one. Write a
+program that tests the tick method, the incrementMinute method and the incrementHour method
+to ensure that they work correctly. Be sure to test the following cases:
+a) incrementing into the next minute,
+b) incrementing into the next hour and
+c) incrementing into the next day (i.e., 11:59:59 PM to 12:00:00 AM).
+8.8
+(Enhancing Class Date) Modify class Date of Fig. 8.7 to perform error checking on the ini-
+tializer values for instance variables month, day and year (currently it validates only the month and
+day). Provide a method nextDay to increment the day by one. Write a program that tests method
+nextDay in a loop that prints the date during each iteration to illustrate that the method works cor-
+rectly. Test the following cases:
+a) incrementing into the next month and
+b) incrementing into the next year.
+8.9
+Rewrite the code in Fig. 8.14 to use a separate import declaration for each static member
+of class Math that’s used in the example.
+8.10
+Write an enum type TrafficLight, whose constants (RED, GREEN, YELLOW) take one parame-
+ter—the duration of the light. Write a program to test the TrafficLight enum so that it displays the
+enum constants and their durations.
+8.11
+(Complex Numbers) Create a class called Complex for performing arithmetic with complex
+numbers. Complex numbers have the form
+realPart + imaginaryPart * i
+
+
+PDF page 401
+ Exercises
+357
+where i is 
+Write a program to test your class. Use floating-point variables to represent the private data of the
+class. Provide a constructor that enables an object of this class to be initialized when it’s declared.
+Provide a no-argument constructor with default values in case no initializers are provided. Provide
+public methods that perform the following operations:
+a) Add two Complex numbers: The real parts are added together and the imaginary parts
+are added together.
+b) Subtract two Complex numbers: The real part of the right operand is subtracted from
+the real part of the left operand, and the imaginary part of the right operand is sub-
+tracted from the imaginary part of the left operand.
+c) Print Complex numbers in the form (realPart, imaginaryPart).
+8.12
+(Date and Time Class) Create class DateAndTime that combines the modified Time2 class of
+Exercise 8.7 and the modified Date class of Exercise 8.8. Modify method incrementHour to call
+method nextDay if the time is incremented into the next day. Modify methods toString and toUni-
+versalString to output the date in addition to the time. Write a program to test the new class Da-
+teAndTime. Specifically, test incrementing the time to the next day.
+8.13
+(Set of Integers) Create class IntegerSet. Each IntegerSet object can hold integers in the
+range 0–100. The set is represented by an array of booleans. Array element a[i] is true if integer i
+is in the set. Array element a[j] is false if integer j is not in the set. The no-argument constructor
+initializes the array to the “empty set” (i.e., all false values). 
+Provide the following methods: The static method union creates a set that’s the set-theoretic
+union of two existing sets (i.e., an element of the new set’s array is set to true if that element is true
+in either or both of the existing sets—otherwise, the new set’s element is set to false). The static
+method intersection creates a set which is the set-theoretic intersection of two existing sets (i.e.,
+an element of the new set’s array is set to false if that element is false in either or both of the
+existing sets—otherwise, the new set’s element is set to true). Method insertElement inserts a new
+integer k into a set (by setting a[k] to true). Method deleteElement deletes integer m (by setting
+a[m] to false). Method toString returns a String containing a set as a list of numbers separated
+by spaces. Include only those elements that are present in the set. Use --- to represent an empty
+set. Method isEqualTo determines whether two sets are equal. Write a program to test class Inte-
+gerSet. Instantiate several IntegerSet objects. Test that all your methods work properly. 
+8.14
+(Date Class) Create class Date with the following capabilities:
+a) Output the date in multiple formats, such as 
+MM/DD/YYYY
+June 14, 1992
+DDD YYYY
+b) Use overloaded constructors to create Date objects initialized with dates of the formats
+in part (a). In the first case the constructor should receive three integer values. In the
+second case it should receive a String and two integer values. In the third case it should
+receive two integer values, the first of which represents the day number in the year.
+[Hint: To convert the String representation of the month to a numeric value, compare
+Strings using the equals method. For example, if s1 and s2 are Strings, the method
+call s1.equals(s2) returns true if the Strings are identical and otherwise returns
+false.]
+8.15
+(Rational Numbers) Create a class called Rational for performing arithmetic with fractions.
+Write a program to test your class. Use integer variables to represent the private instance variables
+of the class—the numerator and the denominator. Provide a constructor that enables an object of
+1
+–
+
+
+PDF page 402
+358
+Chapter 8
+Classes and Objects: A Deeper Look
+this class to be initialized when it’s declared. The constructor should store the fraction in reduced
+form. The fraction
+2/4
+is equivalent to 1/2 and would be stored in the object as 1 in the numerator and 2 in the denomina-
+tor. Provide a no-argument constructor with default values in case no initializers are provided. Pro-
+vide public methods that perform each of the following operations:
+a) Add two Rational numbers: The result of the addition should be stored in reduced
+form. Implement this as a static method.
+b) Subtract two Rational numbers: The result of the subtraction should be stored in re-
+duced form. Implement this as a static method.
+c) Multiply two Rational numbers: The result of the multiplication should be stored in
+reduced form. Implement this as a static method.
+d) Divide two Rational numbers: The result of the division should be stored in reduced
+form. Implement this as a static method.
+e) Return a String representation of a Rational number in the form a/b, where a is the
+numerator and b is the denominator.
+f)
+Return a String representation of a Rational number in floating-point format. (Con-
+sider providing formatting capabilities that enable the user of the class to specify the
+number of digits of precision to the right of the decimal point.)
+8.16
+(Huge Integer Class) Create a class HugeInteger which uses a 40-element array of digits to
+store integers as large as 40 digits each. Provide methods parse, toString, add and subtract. Meth-
+od parse should receive a String, extract each digit using method charAt and place the integer
+equivalent of each digit into the integer array. For comparing HugeInteger objects, provide the fol-
+lowing methods: isEqualTo, isNotEqualTo, isGreaterThan, isLessThan, isGreaterThanOrEqualTo
+and isLessThanOrEqualTo. Each of these is a predicate method that returns true if the relationship
+holds between the two HugeInteger objects and returns false if the relationship does not hold. Pro-
+vide a predicate method isZero. If you feel ambitious, also provide methods multiply, divide and
+remainder. [Note: Primitive boolean values can be output as the word “true” or the word “false” with
+format specifier %b.]
+8.17
+(Tic-Tac-Toe) Create a class TicTacToe that will enable you to write a program to play Tic-
+Tac-Toe. The class contains a private 3-by-3 two-dimensional array. Use an enum type to represent
+the value in each cell of the array. The enum’s constants should be named X, O and EMPTY (for a po-
+sition that does not contain an X or an O). The constructor should initialize the board elements to
+EMPTY. Allow two human players. Wherever the first player moves, place an X in the specified square,
+and place an O wherever the second player moves. Each move must be to an empty square. After
+each move, determine whether the game has been won and whether it’s a draw. If you feel ambi-
+tious, modify your program so that the computer makes the moves for one of the players. Also, allow
+the player to specify whether he or she wants to go first or second. If you feel exceptionally ambi-
+tious, develop a program that will play three-dimensional Tic-Tac-Toe on a 4-by-4-by-4 board
+[Note: This is an extremely challenging project!].
+8.18
+(Account Class with BigDecimal balance) Rewrite the Account class of Section 3.5 to store
+the balance as a BigDecimal object and to perform all calculations using BigDecimals.
+Making a Difference
+8.19
+(Project: Emergency Response Class) The North American emergency response service, 9-1-1,
+connects callers to a local Public Service Answering Point (PSAP). Traditionally, the PSAP would ask
+the caller for identification information—including the caller’s address, phone number and the nature
+of the emergency, then dispatch the appropriate emergency responders (such as the police, an ambu-
+
+
+PDF page 403
+ Making a Difference
+359
+lance or the fire department). Enhanced 9-1-1 (or E9-1-1) uses computers and databases to determine
+the caller’s physical address, directs the call to the nearest PSAP, and displays the caller’s phone num-
+ber and address to the call taker. Wireless Enhanced 9-1-1 provides call takers with identification in-
+formation for wireless calls. Rolled out in two phases, the first phase required carriers to provide the
+wireless phone number and the location of the cell site or base station transmitting the call. The sec-
+ond phase required carriers to provide the location of the caller (using technologies such as GPS). To
+learn more about 9-1-1, visit http://www.fcc.gov/pshs/services/911-services/Welcome.html and
+http://people.howstuffworks.com/9-1-1.htm.
+An important part of creating a class is determining the class’s attributes (instance variables).
+For this class design exercise, research 9-1-1 services on the Internet. Then, design a class called
+Emergency that might be used in an object-oriented 9-1-1 emergency response system. List the
+attributes that an object of this class might use to represent the emergency. For example, the class
+might include information on who reported the emergency (including their phone number), the
+location of the emergency, the time of the report, the nature of the emergency, the type of response
+and the status of the response. The class attributes should completely describe the nature of the
+problem and what’s happening to resolve that problem. 
+
+
+PDF page 404
+9
+Object-Oriented 
+Programming: Inheritance
+Say not you know another 
+entirely, 
+till you have divided an 
+inheritance with him.
+—Johann Kasper Lavater
+This method is to define as the 
+number of a class the class of all 
+classes similar to the given class.
+—Bertrand Russell
+O b j e c t i v e s
+In this chapter you’ll:
+■Understand inheritance and 
+how to use it to develop new 
+classes based on existing 
+classes.
+■Learn the notions of 
+superclasses and subclasses 
+and the relationship between 
+them.
+■Use keyword extends to 
+create a class that inherits 
+attributes and behaviors from 
+another class.
+■Use access modifier 
+protected in a superclass 
+to give subclass methods 
+access to these superclass 
+members.
+■Access superclass members 
+with super from a subclass.
+■Learn how constructors are 
+used in inheritance 
+hierarchies.
+■Learn about the methods of 
+class Object, the direct or 
+indirect superclass of all 
+classes.
+
+
+PDF page 405
+9.1  Introduction
+361
+9.1 Introduction
+This chapter continues our discussion of object-oriented programming (OOP) by intro-
+ducing inheritance, in which a new class is created by acquiring an existing class’s mem-
+bers and possibly embellishing them with new or modified capabilities. With inheritance,
+you can save time during program development by basing new classes on existing proven
+and debugged high-quality software. This also increases the likelihood that a system will
+be implemented and maintained effectively.
+When creating a class, rather than declaring completely new members, you can des-
+ignate that the new class should inherit the members of an existing class. The existing class
+is called the superclass, and the new class is the subclass. (The C++ programming language
+refers to the superclass as the base class and the subclass as the derived class.) A subclass
+can become a superclass for future subclasses. 
+A subclass can add its own fields and methods. Therefore, a subclass is more specific
+than its superclass and represents a more specialized group of objects. The subclass exhibits
+the behaviors of its superclass and can modify those behaviors so that they operate appro-
+priately for the subclass. This is why inheritance is sometimes referred to as specialization. 
+The direct superclass is the superclass from which the subclass explicitly inherits. An
+indirect superclass is any class above the direct superclass in the class hierarchy, which
+defines the inheritance relationships among classes—as you’ll see in Section 9.2, diagrams
+help you understand these relationships. In Java, the class hierarchy begins with class
+Object (in package java.lang), which every class in Java directly or indirectly extends (or
+“inherits from”). Section 9.6 lists the methods of class Object that are inherited by all
+other Java classes. Java supports only single inheritance, in which each class is derived
+from exactly one direct superclass. Unlike C++, Java does not support multiple inheritance
+(which occurs when a class is derived from more than one direct superclass). Chapter 10,
+Object-Oriented Programming: Polymorphism and Interfaces, explains how to use Java
+interfaces to realize many of the benefits of multiple inheritance while avoiding the associ-
+ated problems.
+9.1  Introduction 
+9.2  Superclasses and Subclasses 
+9.3  protected Members 
+9.4  Relationship Between Superclasses and 
+Subclasses 
+9.4.1  Creating and Using a 
+CommissionEmployee Class 
+9.4.2  Creating and Using a 
+BasePlusCommissionEmployee Class 
+9.4.3  Creating a CommissionEmployee–
+BasePlusCommissionEmployee 
+Inheritance Hierarchy 
+9.4.4  CommissionEmployee–
+BasePlusCommissionEmployee 
+Inheritance Hierarchy Using protected 
+Instance Variables 
+9.4.5  CommissionEmployee–
+BasePlusCommissionEmployee 
+Inheritance Hierarchy Using 
+private Instance Variables 
+9.5  Constructors in Subclasses 
+9.6  Class Object  
+9.7  (Optional) GUI and Graphics 
+Case Study: Displaying Text and 
+Images Using Labels 
+9.8  Wrap-Up 
+Summary | Self-Review Exercises | Answers to Self-Review Exercises | Exercises 

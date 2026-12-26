@@ -1,0 +1,37 @@
+PDF page 615
+Fig. 13.16: Metrics.java
+2
+// Displaying font metrics.
+3
+import javax.swing.JFrame;
+4
+5
+public class Metrics 
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+10
+      // create frame for MetricsJPanel
+11
+      JFrame frame = new JFrame("Demonstrating FontMetrics");
+12
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+14
+      MetricsJPanel metricsJPanel = new MetricsJPanel(); 
+15
+      frame.add(metricsJPanel); 
+16
+      frame.setSize(510, 240); 
+17
+      frame.setVisible(true); 
+18
+   } 
+19
+} // end class Metrics
+Fig. 13.16 | Displaying font metrics.

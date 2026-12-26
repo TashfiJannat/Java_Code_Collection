@@ -1,0 +1,68 @@
+PDF page 272
+Fig. 6.11: DrawSmiley.java
+2
+// Drawing a smiley face using colors and filled shapes.
+3
+4
+import java.awt.Graphics;
+5
+import javax.swing.JPanel;
+6
+7
+public class DrawSmiley extends JPanel
+8
+{
+9
+   public void paintComponent(Graphics g)
+10
+   {
+11
+      super.paintComponent(g);
+12
+13
+      // draw the face
+14
+      
+15
+      
+16
+      
+17
+      // draw the eyes
+18
+      
+19
+      
+20
+      
+21
+      
+22
+      // draw the mouth
+23
+      
+24
+      
+25
+      // "touch up" the mouth into a smile
+26
+      
+27
+      
+28
+      
+29
+   }
+30
+} // end class DrawSmiley
+Fig. 6.11 | Drawing a smiley face using colors and filled shapes.
+import java.awt.Color;
+g.setColor(Color.YELLOW);    
+g.fillOval(10, 10, 200, 200);
+g.setColor(Color.BLACK);    
+g.fillOval(55, 65, 30, 30); 
+g.fillOval(135, 65, 30, 30);
+g.fillOval(50, 110, 120, 60);
+g.setColor(Color.YELLOW);    
+g.fillRect(50, 110, 120, 30);
+g.fillOval(50, 120, 120, 40);

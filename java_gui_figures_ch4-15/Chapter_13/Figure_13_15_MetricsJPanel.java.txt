@@ -1,0 +1,84 @@
+PDF page 614
+Fig. 13.15: MetricsJPanel.java
+2
+// FontMetrics and Graphics methods useful for obtaining font metrics.
+3
+import java.awt.Font;
+4
+5
+import java.awt.Graphics;
+6
+import javax.swing.JPanel;
+7
+8
+public class MetricsJPanel extends JPanel 
+9
+{
+10
+   // display font metrics
+11
+   @Override
+12
+   public void paintComponent(Graphics g)
+13
+   {
+14
+      super.paintComponent(g); 
+15
+16
+      g.setFont(new Font("SansSerif", Font.BOLD, 12));
+17
+      
+18
+      g.drawString("Current font: " + 
+, 10, 30);
+19
+      g.drawString("Ascent: " + 
+, 10, 45);
+20
+      g.drawString("Descent: " + 
+, 10, 60);
+21
+      g.drawString("Height: " + 
+, 10, 75);
+22
+      g.drawString("Leading: " + 
+, 10, 90);
+23
+24
+      Font font = new Font("Serif", Font.ITALIC, 14);
+25
+      
+26
+      g.setFont(font);
+27
+      g.drawString("Current font: " + font, 10, 120);
+28
+      g.drawString("Ascent: " + 
+, 10, 135);
+29
+      g.drawString("Descent: " + 
+, 10, 150);
+30
+      g.drawString("Height: " + 
+, 10, 165);
+31
+      g.drawString("Leading: " + 
+, 10, 180);
+32
+   } 
+33
+} // end class MetricsJPanel
+Fig. 13.15 | FontMetrics and Graphics methods useful for obtaining font metrics.
+import java.awt.FontMetrics;
+FontMetrics metrics = g.getFontMetrics();
+g.getFont()
+metrics.getAscent()
+metrics.getDescent()
+metrics.getHeight()
+metrics.getLeading()
+metrics = g.getFontMetrics(font);
+metrics.getAscent()
+metrics.getDescent()
+metrics.getHeight()
+metrics.getLeading()

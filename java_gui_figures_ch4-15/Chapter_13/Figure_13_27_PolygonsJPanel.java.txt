@@ -1,0 +1,113 @@
+PDF page 623
+Fig. 13.27: PolygonsJPanel.java
+2
+// Drawing polygons.
+3
+import java.awt.Graphics;
+4
+5
+import javax.swing.JPanel;
+6
+7
+public class PolygonsJPanel extends JPanel 
+8
+{
+9
+   // draw polygons and polylines
+10
+   @Override
+11
+   public void paintComponent(Graphics g)
+12
+   {
+13
+      super.paintComponent(g); 
+14
+15
+      
+16
+      
+17
+      
+18
+      
+19
+      
+20
+21
+      
+22
+      
+23
+      
+24
+      
+25
+26
+      
+27
+      
+28
+      
+29
+      
+30
+31
+      
+32
+      
+33
+      
+34
+      
+35
+      
+Fig. 13.27 | Polygons displayed with drawPolygon and fillPolygon. (Part 1 of 2.)
+Method
+Description
+Fig. 13.26 | Graphics methods for polygons and class Polygon methods. (Part 2 of 2.)
+import java.awt.Polygon;
+// draw polygon with Polygon object                 
+int[] xValues = {20, 40, 50, 30, 20, 15};           
+int[] yValues = {50, 50, 60, 80, 80, 60};           
+Polygon polygon1 = new Polygon(xValues, yValues, 6);
+g.drawPolygon(polygon1);                            
+// draw polylines with two arrays                   
+int[] xValues2 = {70, 90, 100, 80, 70, 65, 60};     
+int[] yValues2 = {100, 100, 110, 110, 130, 110, 90};
+g.drawPolyline(xValues2, yValues2, 7);              
+// fill polygon with two arrays       
+int[] xValues3 = {120, 140, 150, 190};
+int[] yValues3 = {40, 70, 80, 60};    
+g.fillPolygon(xValues3, yValues3, 4); 
+// draw filled polygon with Polygon object
+Polygon polygon2 = new Polygon();         
+polygon2.addPoint(165, 135);            
+polygon2.addPoint(175, 150);            
+polygon2.addPoint(270, 200);            
+
+
+PDF page 624
+580
+Chapter 13
+Graphics and Java 2D
+Lines 16–17 of Fig. 13.27 create two int arrays and use them to specify the points for
+Polygon polygon1. The Polygon constructor call in line 18 receives array xValues, which
+contains the x-coordinate of each point; array yValues, which contains the y-coordinate
+of each point; and 6 (the number of points in the polygon). Line 19 displays polygon1 by
+passing it as an argument to Graphics method drawPolygon.
+Lines 22–23 create two int arrays and use them to specify the points for a series of
+connected lines. Array xValues2 contains the x-coordinate of each point and array
+yValues2 the y-coordinate of each point. Line 24 uses Graphics method drawPolyline to
+36
+      
+37
+      
+38
+      
+39
+   } 
+40
+} // end class PolygonsJPanel
+1
+// 

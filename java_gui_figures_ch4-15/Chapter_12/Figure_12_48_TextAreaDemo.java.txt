@@ -1,0 +1,28 @@
+PDF page 585
+Fig. 12.48: TextAreaDemo.java
+2
+// Testing TextAreaFrame. 
+3
+import javax.swing.JFrame;
+4
+5
+public class TextAreaDemo
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      TextAreaFrame textAreaFrame = new TextAreaFrame(); 
+10
+      textAreaFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      textAreaFrame.setSize(425, 200); 
+12
+      textAreaFrame.setVisible(true); 
+13
+   } 
+14
+} // end class TextAreaDemo
+Fig. 12.48 | Testing TextAreaFrame.

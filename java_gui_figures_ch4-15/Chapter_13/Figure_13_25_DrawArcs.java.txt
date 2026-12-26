@@ -1,0 +1,98 @@
+PDF page 621
+Fig. 13.25: DrawArcs.java
+2
+// Drawing arcs.
+3
+import javax.swing.JFrame;
+4
+5
+public class DrawArcs 
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+10
+      // create frame for ArcsJPanel
+11
+      JFrame frame = new JFrame("Drawing Arcs");
+12
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+14
+      ArcsJPanel arcsJPanel = new ArcsJPanel(); 
+15
+      frame.add(arcsJPanel); 
+16
+      frame.setSize(300, 210); 
+17
+      frame.setVisible(true); 
+18
+   } 
+19
+} // end class DrawArcs
+Fig. 13.25 | Drawing arcs. (Part 1 of 2.)
+Fig. 13.24 | Arcs displayed with drawArc and fillArc. (Part 2 of 2.)
+g.drawArc(15, 35, 80, 80, 0, 360);
+g.drawArc(100, 35, 80, 80, 0, 110);
+g.drawArc(185, 35, 80, 80, 0, -270);
+g.fillArc(15, 120, 80, 40, 0, 360);
+g.fillArc(100, 120, 80, 40, 270, -90);
+g.fillArc(185, 120, 80, 40, 0, -270);
+
+
+PDF page 622
+578
+Chapter 13
+Graphics and Java 2D
+13.7 Drawing Polygons and Polylines
+Polygons are closed multisided shapes composed of straight-line segments. Polylines are se-
+quences of connected points. Figure 13.26 discusses methods for drawing polygons and
+polylines. Some methods require a Polygon object (package java.awt). Class Polygon’s
+constructors are also described in Fig. 13.26. The application of Figs. 13.27–13.28 draws
+polygons and polylines.   
+Method
+Description
+Graphics methods for drawing polygons
+public void drawPolygon(int[] xPoints, int[] yPoints, int points) 
+Draws a polygon. The x-coordinate of each point is specified in the xPoints 
+array and the y-coordinate of each point in the yPoints array. The last argu-
+ment specifies the number of points. This method draws a closed polygon. If 
+the last point is different from the first, the polygon is closed by a line that 
+connects the last point to the first. 
+public void drawPolyline(int[] xPoints, int[] yPoints, int points) 
+Draws a sequence of connected lines. The x-coordinate of each point is spec-
+ified in the xPoints array and the y-coordinate of each point in the yPoints 
+array. The last argument specifies the number of points. If the last point is 
+different from the first, the polyline is not closed.
+public void drawPolygon(Polygon p) 
+Draws the specified polygon.
+public void fillPolygon(int[] xPoints, int[] yPoints, int points) 
+Draws a filled polygon. The x-coordinate of each point is specified in the 
+xPoints array and the y-coordinate of each point in the yPoints array. The 
+last argument specifies the number of points. This method draws a closed 
+polygon. If the last point is different from the first, the polygon is closed by a 
+line that connects the last point to the first.
+public void fillPolygon(Polygon p) 
+Draws the specified filled polygon. The polygon is closed.
+Fig. 13.26 | Graphics methods for polygons and class Polygon methods. (Part 1 of 2.)
+Fig. 13.25 | Drawing arcs. (Part 2 of 2.)
+
+
+PDF page 623
+13.7  Drawing Polygons and Polylines
+579
+Polygon constructors and methods
+public Polygon() 
+Constructs a new polygon object. The polygon does not contain any points.
+public Polygon(int[] xValues, int[] yValues, int numberOfPoints) 
+Constructs a new polygon object. The polygon has numberOfPoints sides, 
+with each point consisting of an x-coordinate from xValues and a y-coordi-
+nate from yValues.
+public void addPoint(int x, int y) 
+Adds pairs of x- and y-coordinates to the Polygon.
+1
+// 

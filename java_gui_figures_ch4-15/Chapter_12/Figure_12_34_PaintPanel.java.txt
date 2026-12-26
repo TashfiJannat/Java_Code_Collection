@@ -1,0 +1,152 @@
+PDF page 566
+Fig. 12.34: PaintPanel.java
+2
+// Adapter class used to implement event handlers.
+3
+import java.awt.Point;
+4
+import java.awt.Graphics;
+5
+import java.awt.event.MouseEvent;
+Fig. 12.34 | Adapter class used to implement event handlers. (Part 1 of 2.)
+
+
+PDF page 567
+12.16  JPanel Subclass for Drawing with the Mouse
+523
+Class PaintPanel (Fig. 12.34) extends JPanel to create the dedicated drawing area.
+Class Point (package java.awt) represents an x-y coordinate. We use objects of this class
+to store the coordinates of each mouse drag event. Class Graphics is used to draw. In this
+example, we use an ArrayList of Points (line 13) to store the location at which each mouse
+drag event occurs. As you’ll see, method paintComponent uses these Points to draw. 
+Lines 19–30 register a MouseMotionListener to listen for the PaintPanel’s mouse
+motion events. Lines 20–29 create an object of an anonymous inner class that extends the
+adapter class MouseMotionAdapter. Recall that MouseMotionAdapter implements Mouse-
+MotionListener, so the anonymous inner class object is a MouseMotionListener. The
+anonymous inner class inherits default mouseMoved and mouseDragged implementations,
+so it already implements all the interface’s methods. However, the default implementa-
+6
+import java.awt.event.MouseMotionAdapter;
+7
+import java.util.ArrayList;
+8
+import javax.swing.JPanel;
+9
+10
+public class PaintPanel extends JPanel 
+11
+{
+12
+   // list of Point references     
+13
+   
+14
+15
+   // set up GUI and register mouse event handler
+16
+   public PaintPanel()
+17
+   {
+18
+      // handle frame mouse motion event
+19
+      addMouseMotionListener(
+20
+         
+ // anonymous inner class
+21
+         {  
+22
+            // store drag coordinates and repaint                       
+23
+            @Override
+24
+            
+                
+25
+            {                                                           
+26
+               points.add(
+);
+27
+               
+                        
+28
+            }                                 
+29
+         } 
+30
+      ); 
+31
+   } 
+32
+33
+   // draw ovals in a 4-by-4 bounding box at specified locations on window
+34
+   @Override
+35
+   public void paintComponent(Graphics g)
+36
+   {
+37
+      super.paintComponent(g); // clears drawing area
+38
+39
+      // draw all points 
+40
+      for (Point point : points)
+41
+         g.fillOval(
+, 4, 4);
+42
+   }
+43
+} // end class PaintPanel
+Fig. 12.34 | Adapter class used to implement event handlers. (Part 2 of 2.)
+private final ArrayList<Point> points = new ArrayList<>();
+new MouseMotionAdapter()
+public void mouseDragged(MouseEvent event)
+event.getPoint()
+repaint(); // repaint JFrame
+point.x, point.y
+
+
+PDF page 568
+524
+Chapter 12
+GUI Components: Part 1
+tions do nothing when they’re called. So, we override method mouseDragged at lines 23–
+28 to capture the coordinates of a mouse drag event and store them as a Point object. Line
+26 invokes the MouseEvent’s getPoint method to obtain the Point where the event
+occurred and stores it in the ArrayList. Line 27 calls method repaint (inherited indi-
+rectly from class Component) to indicate that the PaintPanel should be refreshed on the
+screen as soon as possible with a call to the PaintPanel’s paintComponent method. 
+Method paintComponent (lines 34–42), which receives a Graphics parameter, is
+called automatically any time the PaintPanel needs to be displayed on the screen—such
+as when the GUI is first displayed—or refreshed on the screen—such as when method
+repaint is called or when the GUI component has been hidden by another window on the
+screen and subsequently becomes visible again. 
+Line 37 invokes the superclass version of paintComponent to clear the PaintPanel’s
+background (JPanels are opaque by default). Lines 40–41 draw an oval at the location
+specified by each Point in the ArrayList. Graphics method fillOval draws a solid oval.
+The method’s four parameters represent a rectangular area (called the bounding box) in
+which the oval is displayed. The first two parameters are the upper-left x-coordinate and
+the upper-left y-coordinate of the rectangular area. The last two coordinates represent the
+rectangular area’s width and height. Method fillOval draws the oval so it touches the
+middle of each side of the rectangular area. In line 41, the first two arguments are specified
+by using class Point’s two public instance variables—x and y. You’ll learn more Graphics
+features in Chapter 13.
+Using the Custom JPanel in an Application
+Class Painter (Fig. 12.35) contains the main method that executes this application. Line
+14 creates a PaintPanel object on which the user can drag the mouse to draw. Line 15
+attaches the PaintPanel to the JFrame. 
+Look-and-Feel Observation 12.13
+Calling repaint for a Swing GUI component indicates that the component should be re-
+freshed on the screen as soon as possible. The component’s background is cleared only if
+the component is opaque. JComponent method setOpaque can be passed a boolean argu-
+ment indicating whether the component is opaque (true) or transparent (false). 
+Look-and-Feel Observation 12.14
+Drawing on any GUI component is performed with coordinates that are measured from
+the upper-left corner (0, 0) of that GUI component, not the upper-left corner of the screen.
+1
+// 

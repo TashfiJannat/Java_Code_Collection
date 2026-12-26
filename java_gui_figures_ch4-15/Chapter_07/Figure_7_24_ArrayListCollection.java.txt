@@ -1,0 +1,169 @@
+PDF page 333
+Fig. 7.24: ArrayListCollection.java
+2
+// Generic ArrayList<T> collection demonstration.
+3
+import java.util.ArrayList;
+4
+5
+public class ArrayListCollection
+6
+{
+7
+   public static void main(String[] args)
+8
+   {
+9
+      // create a new ArrayList of Strings with an initial capacity of 10
+10
+      ArrayList<String> items = new ArrayList<String>(); 
+11
+12
+      items.add("red"); // append an item to the list          
+13
+      items.add(0, "yellow"); // insert "yellow" at index 0
+14
+15
+      // header
+16
+      System.out.print(
+17
+         "Display list contents with counter-controlled loop:"); 
+18
+19
+      // display the colors in the list
+20
+      for (int i = 0; i < items.size(); i++)
+21
+         System.out.printf(" %s", items.get(i));
+22
+23
+      // display colors using enhanced for in the display method
+24
+      display(items,
+25
+         "%nDisplay list contents with enhanced for statement:");
+26
+27
+      items.add("green"); // add "green" to the end of the list
+28
+      items.add("yellow"); // add "yellow" to the end of the list      
+29
+      display(items, "List with two new elements:"); 
+30
+31
+      items.remove("yellow"); // remove the first "yellow"
+32
+      display(items, "Remove first instance of yellow:"); 
+33
+34
+      items.remove(1); // remove item at index 1
+35
+      display(items, "Remove second list element (green):"); 
+36
+37
+      // check if a value is in the List
+38
+      System.out.printf("\"red\" is %sin the list%n",
+39
+         items.contains("red") ? "": "not ");
+40
+41
+      // display number of elements in the List
+42
+      System.out.printf("Size: %s%n", items.size());
+43
+   } 
+44
+45
+   // display the ArrayList's elements on the console
+46
+   public static void display(ArrayList<String> items, String header)
+47
+   {
+48
+      System.out.printf(header); // display header
+49
+50
+      // display each element in items
+51
+      for (String item : items)
+52
+         System.out.printf(" %s", item);
+53
+Fig. 7.24 | Generic ArrayList<T> collection demonstration. (Part 1 of 2.)
+
+
+PDF page 334
+290
+Chapter 7
+Arrays and ArrayLists
+The add method adds elements to the ArrayList (lines 12–13). The add method with
+one argument appends its argument to the end of the ArrayList. The add method with two
+arguments inserts a new element at the specified position. The first argument is an index.
+As with arrays, collection indices start at zero. The second argument is the value to insert
+at that index. The indices of all subsequent elements are incremented by one. Inserting an
+element is usually slower than adding an element to the end of the ArrayList
+Lines 20–21 display the items in the ArrayList. Method size returns the number of
+elements currently in the ArrayList. Method get (line 21) obtains the element at a specified
+index. Lines 24–25 display the elements again by invoking method display (defined at lines
+46–55). Lines 27–28 add two more elements to the ArrayList, then line 29 displays the ele-
+ments again to confirm that the two elements were added to the end of the collection.
+The remove method is used to remove an element with a specific value (line 31). It
+removes only the first such element. If no such element is in the ArrayList, remove does
+nothing. An overloaded version of the method removes the element at the specified index
+(line 34). When an element is removed, the indices of any elements after the removed ele-
+ment decrease by one.
+Line 39 uses the contains method to check if an item is in the ArrayList. The con-
+tains method returns true if the element is found in the ArrayList, and false otherwise.
+The method compares its argument to each element of the ArrayList in order, so using
+contains on a large ArrayList can be inefficient. Line 42 displays the ArrayList’s size.
+Java SE 7—Diamond (<>) Notation for Creating an Object of a Generic Class
+Consider line 10 of Fig. 7.24:
+Notice that ArrayList<String> appears in the variable declaration and in the class instance
+creation expression. Java SE 7 introduced the diamond (<>) notation to simplify statements
+like this. Using <> in a class instance creation expression for an object of a generic class tells
+the compiler to determine what belongs in the angle brackets. In Java SE 7 and higher, the
+preceding statement can be written as:
+When the compiler encounters the diamond (<>) in the class instance creation expression,
+it uses the declaration of variable items to determine the ArrayList’s element type
+(String)—this is known as inferring the element type. 
+54
+      System.out.println(); 
+55
+   } 
+56
+} // end class ArrayListCollection
+Display list contents with counter-controlled loop: yellow red
+Display list contents with enhanced for statement: yellow red
+List with two new elements: yellow red green yellow
+Remove first instance of yellow: red green yellow
+Remove second list element (green): red yellow
+"red" is in the list
+Size: 2
+ArrayList<String> items = new ArrayList<String>();
+ArrayList<String> items = new ArrayList<>();
+Fig. 7.24 | Generic ArrayList<T> collection demonstration. (Part 2 of 2.)
+
+
+PDF page 335
+7.17  (Optional) GUI and Graphics Case Study: Drawing Arcs
+291
+7.17 (Optional) GUI and Graphics Case Study: Drawing 
+Arcs
+Using Java’s graphics features, we can create complex drawings that would be more tedious
+to code line by line. In Figs. 7.25–7.26, we use arrays and repetition statements to draw a
+rainbow by using Graphics method fillArc. Drawing arcs in Java is similar to drawing
+ovals—an arc is simply a section of an oval.
+In Fig. 7.25, lines 10–11 declare and create two new color constants—VIOLET and
+INDIGO. As you may know, the colors of a rainbow are red, orange, yellow, green, blue,
+indigo and violet. Java has predefined constants only for the first five colors. Lines 15–17
+initialize an array with the colors of the rainbow, starting with the innermost arcs first. The
+array begins with two Color.WHITE elements, which, as you’ll soon see, are for drawing the
+empty arcs at the center of the rainbow. The instance variables can be initialized when
+they’re declared, as shown in lines 10–17. The constructor (lines 20–23) contains a single
+statement that calls method setBackground (which is inherited from class JPanel) with
+the parameter Color.WHITE. Method setBackground takes a single Color argument and
+sets the background of the component to that color.
+1
+// 

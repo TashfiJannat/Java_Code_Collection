@@ -1,0 +1,167 @@
+PDF page 605
+Fig. 13.5: ColorJPanel.java
+2
+// Changing drawing colors.
+3
+import java.awt.Graphics;
+4
+5
+import javax.swing.JPanel;
+6
+7
+public class ColorJPanel extends JPanel 
+8
+{
+9
+   // draw rectangles and Strings in different colors
+10
+   @Override
+11
+   public void paintComponent(Graphics g)
+12
+   {
+13
+      super.paintComponent(g); 
+14
+      this.setBackground(Color.WHITE);
+15
+16
+      // set new drawing color using integers
+17
+      
+18
+      
+19
+      g.drawString("Current RGB: " + 
+, 130, 40);
+20
+21
+      // set new drawing color using floats
+22
+      
+23
+      g.fillRect(15, 50, 100, 20);
+24
+      g.drawString("Current RGB: " + 
+, 130, 65);
+25
+26
+      // set new drawing color using static Color objects
+27
+      
+28
+      g.fillRect(15, 75, 100, 20);
+29
+      g.drawString("Current RGB: " + g.getColor(), 130, 90);
+30
+31
+      // display individual RGB values
+32
+      
+33
+      
+34
+      g.fillRect(15, 100, 100, 20);
+35
+      g.drawString("RGB values: " + 
+ + ", " +
+36
+         
+ + ", " + 
+, 130, 115);
+37
+   } 
+38
+} // end class ColorJPanel
+Fig. 13.5 | Changing drawing colors.
+1
+// Fig. 13.6: ShowColors.java
+2
+// Demonstrating Colors.
+3
+import javax.swing.JFrame;
+4
+5
+public class ShowColors
+6
+{
+7
+   // execute application
+8
+   public static void main(String[] args)
+9
+   {
+Fig. 13.6 | Demonstrating Colors. (Part 1 of 2.)
+import java.awt.Color;
+g.setColor(new Color(255, 0, 0));
+g.fillRect(15, 25, 100, 20);     
+g.getColor()
+g.setColor(new Color(0.50f, 0.75f, 0.0f));
+g.getColor()
+g.setColor(Color.BLUE);
+Color color = Color.MAGENTA;
+g.setColor(color);
+color.getRed()
+color.getGreen()
+color.getBlue()
+
+
+PDF page 606
+562
+Chapter 13
+Graphics and Java 2D
+Line 19 uses Graphics method drawString to draw a String in the current color.
+The expression g.getColor() retrieves the current color from the Graphics object. We
+then concatenate the Color with string "Current RGB: ", resulting in an implicit call to
+class Color’s toString method. The String representation of a Color contains the class
+name and package (java.awt.Color) and the red, green and blue values.
+Lines 22–24 and 27–29 perform the same tasks again. Line 22 uses the Color con-
+structor with three float arguments to create a dark green color (0.50f for red, 0.75f for
+green and 0.0f for blue). Note the syntax of the values. The letter f appended to a
+floating-point literal indicates that the literal should be treated as type float. Recall that
+by default, floating-point literals are treated as type double.
+Line 27 sets the current drawing color to one of the predeclared Color constants
+(Color.BLUE). The Color constants are static, so they’re created when class Color is
+loaded into memory at execution time.
+The statement in lines 35–36 makes calls to Color methods getRed, getGreen and
+getBlue on the predeclared Color.MAGENTA constant. Method main of class ShowColors
+(lines 8–18 of Fig. 13.6) creates the JFrame that will contain a ColorJPanel object where
+the colors will be displayed.
+10
+      // create frame for ColorJPanel
+11
+      JFrame frame = new JFrame("Using colors");
+12
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+14
+      ColorJPanel colorJPanel = new ColorJPanel(); 
+15
+      frame.add(colorJPanel); 
+16
+      frame.setSize(400, 180); 
+17
+      frame.setVisible(true); 
+18
+   } 
+19
+} // end class ShowColors
+Look-and-Feel Observation 13.1
+People perceive colors differently. Choose your colors carefully to ensure that your applica-
+tion is readable, both for people who can perceive color and for those who are color blind.
+Try to avoid using many different colors in close proximity. 
+Software Engineering Observation 13.1
+To change the color, you must create a new Color object (or use one of the predeclared
+Color constants). Like String objects, Color objects are immutable (not modifiable).
+Fig. 13.6 | Demonstrating Colors. (Part 2 of 2.)
+
+
+PDF page 607
+13.3  Color Control
+563
+The JColorChooser component (package javax.swing) enables application users to
+select colors. Figures 13.7–13.8 demonstrate a JColorChooser dialog. When you click the
+Change Color button, a JColorChooser dialog appears. When you select a color and press
+the dialog’s OK button, the background color of the application window changes.
+1
+// 

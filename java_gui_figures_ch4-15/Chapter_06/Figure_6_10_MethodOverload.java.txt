@@ -1,0 +1,161 @@
+PDF page 269
+Fig. 6.10: MethodOverload.java
+2
+// Overloaded method declarations.
+3
+4
+public class MethodOverload 
+5
+{
+Fig. 6.10 | Overloaded method declarations. (Part 1 of 2.)
+
+
+PDF page 270
+226
+Chapter 6
+Methods: A Deeper Look
+Line 9 invokes method square with the argument 7. Literal integer values are treated
+as type int, so the method call in line 9 invokes the version of square at lines 14–19 that
+specifies an int parameter. Similarly, line 10 invokes method square with the argument
+7.5. Literal floating-point values are treated as type double, so the method call in line 10
+invokes the version of square at lines 22–27 that specifies a double parameter. Each
+method first outputs a line of text to prove that the proper method was called in each case.
+The values in lines 10 and 24 are displayed with the format specifier %f. We did not specify
+a precision in either case. By default, floating-point values are displayed with six digits of
+precision if the precision is not specified in the format specifier.
+Distinguishing Between Overloaded Methods
+The compiler distinguishes overloaded methods by their signatures—a combination of the
+method’s name and the number, types and order of its parameters, but not its return type. If
+the compiler looked only at method names during compilation, the code in Fig. 6.10 would
+be ambiguous—the compiler would not know how to distinguish between the two square
+methods (lines 14–19 and 22–27). Internally, the compiler uses longer method names that
+include the original method name, the types of each parameter and the exact order of the
+parameters to determine whether the methods in a class are unique in that class.
+6
+   // test overloaded square methods
+7
+   public static void main(String[] args) 
+8
+   {
+9
+      System.out.printf("Square of integer 7 is %d%n", 
+);
+10
+      System.out.printf("Square of double 7.5 is %f%n", 
+);
+11
+   } 
+12
+   
+13
+   // square method with int argument                             
+14
+   
+                         
+15
+   {                                                              
+16
+      System.out.printf("%nCalled square with int argument: %d%n",
+17
+         intValue);                                               
+18
+      return intValue * intValue;                                 
+19
+   } 
+20
+ 
+21
+   // square method with double argument                             
+22
+   
+                   
+23
+   {                                                                 
+24
+      System.out.printf("%nCalled square with double argument: %f%n",
+25
+         doubleValue);                                               
+26
+      return doubleValue * doubleValue;                              
+27
+   } 
+28
+} // end class MethodOverload
+Called square with int argument: 7
+Square of integer 7 is 49
+Called square with double argument: 7.500000
+Square of double 7.5 is 56.250000
+Fig. 6.10 | Overloaded method declarations. (Part 2 of 2.)
+square(7)
+square(7.5)
+public static int square(int intValue)
+public static double square(double doubleValue)
+
+
+PDF page 271
+6.13  (Optional) GUI and Graphics Case Study: Colors and Filled Shapes
+227
+For example, in Fig. 6.10, the compiler might (internally) use the logical name
+“square of int” for the square method that specifies an int parameter and “square of
+double” for the square method that specifies a double parameter (the actual names the
+compiler uses are messier). If method1’s declaration begins as
+then the compiler might use the logical name “method1 of int and float.” If the param-
+eters are specified as
+then the compiler might use the logical name “method1 of float and int.” The order of
+the parameter types is important—the compiler considers the preceding two method1
+headers to be distinct.
+Return Types of Overloaded Methods
+In discussing the logical names of methods used by the compiler, we did not mention the
+return types of the methods. Method calls cannot be distinguished only by return type. If you
+had overloaded methods that differed only by their return types and you called one of the
+methods in a standalone statement as in:
+the compiler would not be able to determine the version of the method to call, because the
+return value is ignored. When two methods have the same signature and different return
+types, the compiler issues an error message indicating that the method is already defined in
+the class. Overloaded methods can have different return types if the methods have different
+parameter lists. Also, overloaded methods need not have the same number of parameters. 
+6.13 (Optional) GUI and Graphics Case Study: Colors 
+and Filled Shapes
+Although you can create many interesting designs with just lines and basic shapes, class
+Graphics provides many more capabilities. The next two features we introduce are colors
+and filled shapes. Adding color enriches the drawings a user sees on the computer screen.
+Shapes can be filled with solid colors.
+Colors displayed on computer screens are defined by their red, green, and blue com-
+ponents (called RGB values) that have integer values from 0 to 255. The higher the value
+of a component color, the richer that color’s shade will be. Java uses class Color (package
+java.awt) to represent colors using their RGB values. For convenience, class Color con-
+tains various predefined static Color objects—BLACK, BLUE, CYAN, DARK_GRAY, GRAY,
+GREEN, LIGHT_GRAY, MAGENTA, ORANGE, PINK, RED, WHITE and YELLOW. Each can be accessed
+via the class name and a dot (.) as in Color.RED. You can create custom colors by passing
+the red-, green- and blue-component values to class Color’s constructor:
+void method1(int a, float b)
+void method1(float a, int b)
+square(2);
+Common Programming Error 6.8
+Declaring overloaded methods with identical parameter lists is a compilation error re-
+gardless of whether the return types are different. 
+public Color(int r, int g, int b)
+
+
+PDF page 272
+228
+Chapter 6
+Methods: A Deeper Look
+Graphics methods fillRect and fillOval draw filled rectangles and ovals, respec-
+tively. These have the same parameters as drawRect and drawOval; the first two are the
+coordinates for the upper-left corner of the shape, while the next two determine the width
+and height. The example in Figs. 6.11–6.12 demonstrates colors and filled shapes by
+drawing and displaying a yellow smiley face on the screen.
+The import statements in lines 3–5 of Fig. 6.11 import classes Color, Graphics and
+JPanel. Class DrawSmiley (lines 7–30) uses class Color to specify drawing colors, and uses
+class Graphics to draw. 
+Class JPanel again provides the area in which we draw. Line 14 in method paint-
+Component uses Graphics method setColor to set the current drawing color to
+Color.YELLOW. Method setColor requires one argument, the Color to set as the drawing
+color. In this case, we use the predefined object Color.YELLOW. 
+Line 15 draws a circle with diameter 200 to represent the face—when the width and
+height arguments are identical, method fillOval draws a circle. Next, line 18 sets the
+color to Color.Black, and lines 19–20 draw the eyes. Line 23 draws the mouth as an oval,
+but this is not quite what we want. 
+1
+// 

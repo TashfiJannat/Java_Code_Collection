@@ -1,0 +1,127 @@
+PDF page 180
+Fig. 4.19: DrawPanelTest.java
+2
+// Creating JFrame to display DrawPanel.
+3
+4
+5
+public class DrawPanelTest
+6
+{
+7
+   public static void main(String[] args)
+8
+   {
+9
+      // create a panel that contains our drawing
+10
+      DrawPanel panel = new DrawPanel();
+11
+      
+12
+      // create a new frame to hold the panel
+13
+      
+14
+      
+15
+      // set the frame to exit when it is closed
+16
+      
+Fig. 4.19 | Creating JFrame to display DrawPanel. (Part 1 of 2.)
+import java.awt.Graphics; 
+import javax.swing.JPanel;
+public class DrawPanel extends JPanel
+public void paintComponent(Graphics g)
+super.paintComponent(g);
+int width = getWidth(); // total width   
+int height = getHeight(); // total height
+g.drawLine(0, 0, width, height);
+g.drawLine(0, height, width, 0);
+import javax.swing.JFrame;
+JFrame application = new JFrame();
+application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+
+PDF page 181
+4.15  (Optional) GUI and Graphics Case Study: Creating Simple Drawings
+137
+Line 6 uses the keyword extends to indicate that class DrawPanel is an enhanced type
+of JPanel. The keyword extends represents a so-called inheritance relationship in which
+our new class DrawPanel begins with the existing members (data and methods) from class
+JPanel. The class from which DrawPanel inherits, JPanel, appears to the right of keyword
+extends. In this inheritance relationship, JPanel is called the superclass and DrawPanel is
+called the subclass. This results in a DrawPanel class that has the attributes (data) and
+behaviors (methods) of class JPanel as well as the new features we’re adding in our Draw-
+Panel class declaration—specifically, the ability to draw two lines along the diagonals of
+the panel. Inheritance is explained in detail in Chapter 9. For now, you should mimic our
+DrawPanel class when creating your own graphics programs.
+Method paintComponent
+Every JPanel, including our DrawPanel, has a paintComponent method (lines 9–22),
+which the system automatically calls every time it needs to display the DrawPanel. Method
+paintComponent must be declared as shown in line 9—otherwise, the system will not call
+it. This method is called when a JPanel is first displayed on the screen, when it’s covered
+then uncovered by a window on the screen, and when the window in which it appears is
+resized. Method paintComponent requires one argument, a Graphics object, that’s provid-
+ed by the system when it calls paintComponent. This Graphics object is used to draw lines,
+rectangles, ovals and other graphics.
+The first statement in every paintComponent method you create should always be
+which ensures that the panel is properly rendered before we begin drawing on it. Next,
+lines 14–15 call methods that class DrawPanel inherits from JPanel. Because DrawPanel
+extends JPanel, DrawPanel can use any public methods of JPanel. Methods getWidth
+and getHeight return the JPanel’s width and height, respectively. Lines 14–15 store these
+values in the local variables width and height. Finally, lines 18 and 21 use the Graphics
+variable g to call method drawLine to draw the two lines. Method drawLine draws a line
+17
+18
+      
+19
+      
+20
+      
+21
+   } 
+22
+} // end class DrawPanelTest
+super.paintComponent(g);
+Fig. 4.19 | Creating JFrame to display DrawPanel. (Part 2 of 2.)
+application.add(panel); // add the panel to the frame      
+application.setSize(250, 250); // set the size of the frame
+application.setVisible(true); // make the frame visible    
+
+
+PDF page 182
+138
+Chapter 4
+Control Statements: Part 1; Assignment, ++ and -- Operators
+between two points represented by its four arguments. The first two arguments are the x-
+and y-coordinates for one endpoint, and the last two arguments are the coordinates for the
+other endpoint. If you resize the window, the lines will scale accordingly, because the argu-
+ments are based on the width and height of the panel. Resizing the window in this appli-
+cation causes the system to call paintComponent to redraw the DrawPanel’s contents.
+Class DrawPanelTest
+To display the DrawPanel on the screen, you must place it in a window. You create a win-
+dow with an object of class JFrame. In DrawPanelTest.java (Fig. 4.19), line 3 imports
+class JFrame from package javax.swing. Line 10 in main creates a DrawPanel object,
+which contains our drawing, and line 13 creates a new JFrame that can hold and display
+our panel. Line 16 calls JFrame method setDefaultCloseOperation with the argument
+JFrame.EXIT_ON_CLOSE to indicate that the application should terminate when the user
+closes the window. Line 18 uses class JFrame’s add method to attach the DrawPanel to the
+JFrame. Line 19 sets the size of the JFrame. Method setSize takes two parameters that
+represent the width and height of the JFrame, respectively. Finally, line 20 displays the
+JFrame by calling its setVisible method with the argument true. When the JFrame is
+displayed, the DrawPanel’s paintComponent method (lines 9–22 of Fig. 4.18) is implicitly
+called, and the two lines are drawn (see the sample outputs in Fig. 4.19). Try resizing the
+window to see that the lines always draw based on the window’s current width and height. 
+GUI and Graphics Case Study Exercises
+4.1
+Using loops and control statements to draw lines can lead to many interesting designs. 
+a) Create the design in the left screen capture of Fig. 4.20. This design draws lines from
+the top-left corner, fanning them out until they cover the upper-left half of the panel.
+One approach is to divide the width and height into an equal number of steps (we found
+15 steps worked well). The first endpoint of a line will always be in the top-left corner
+(0, 0). The second endpoint can be found by starting at the bottom-left corner and
+moving up one vertical step and right one horizontal step. Draw a line between the two
+endpoints. Continue moving up and to the right one step to find each successive end-
+point. The figure should scale accordingly as you resize the window.
+Fig. 4.20 | Lines fanning from a corner.

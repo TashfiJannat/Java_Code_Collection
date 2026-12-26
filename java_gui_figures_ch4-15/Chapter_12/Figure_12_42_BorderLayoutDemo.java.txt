@@ -1,0 +1,32 @@
+PDF page 579
+Fig. 12.42: BorderLayoutDemo.java
+2
+// Testing BorderLayoutFrame.
+3
+import javax.swing.JFrame;
+4
+5
+public class BorderLayoutDemo 
+6
+{
+7
+   public static void main(String[] args)
+8
+   { 
+9
+      BorderLayoutFrame borderLayoutFrame = new BorderLayoutFrame(); 
+10
+      borderLayoutFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+11
+      borderLayoutFrame.setSize(300, 200); 
+12
+      borderLayoutFrame.setVisible(true); 
+13
+   } 
+14
+} // end class BorderLayoutDemo
+Fig. 12.42 | Testing BorderLayoutFrame.
+horizontal
+gap
+vertical
+gap

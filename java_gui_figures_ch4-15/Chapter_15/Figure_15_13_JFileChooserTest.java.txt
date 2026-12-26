@@ -1,0 +1,493 @@
+PDF page 716
+Fig. 15.13: JFileChooserTest.java
+2
+// Tests class JFileChooserDemo.
+3
+import java.io.IOException;
+4
+import javax.swing.JFrame;
+5
+6
+public class JFileChooserTest
+7
+{
+Fig. 15.13 | Testing class FileDemonstration. (Part 1 of 2.)
+Fig. 15.12 | Demonstrating JFileChooser. (Part 2 of 2.)
+// configure dialog allowing selection of a file or directory
+JFileChooser fileChooser = new JFileChooser();               
+fileChooser.setFileSelectionMode(                            
+   JFileChooser.FILES_AND_DIRECTORIES);                      
+int result = fileChooser.showOpenDialog(this);               
+JFileChooser.CANCEL_OPTION
+fileChooser.getSelectedFile().toPath()
+
+
+PDF page 717
+15.7  (Optional) Additional java.io Classes
+673
+15.7 (Optional) Additional java.io Classes
+This section overviews additional interfaces and classes (from package java.io).
+15.7.1 Interfaces and Classes for Byte-Based Input and Output
+InputStream and OutputStream are abstract classes that declare methods for performing
+byte-based input and output, respectively. 
+Pipe Streams
+Pipes are synchronized communication channels between threads. We discuss threads in
+Chapter 23. Java provides PipedOutputStream (a subclass of OutputStream) and Piped-
+8
+   public static void main(String[] args) throws IOException
+9
+   {
+10
+      JFileChooserDemo application = new JFileChooserDemo();
+11
+      application.setSize(400, 400); 
+12
+      application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+13
+      application.setVisible(true); 
+14
+   } 
+15
+} // end class JFileChooserTest
+Fig. 15.13 | Testing class FileDemonstration. (Part 2 of 2.)
+Files and
+directories are
+displayed here
+a) Use this dialog
+to locate and
+select a file or
+directory
+Click Open to 
+submit file or 
+directory name
+to program
+b) Selected file’s or
+directory’s information;
+if it’s a directory, the
+contents of that
+directory are displayed
+
+
+PDF page 718
+674
+Chapter 15
+Files, Streams and Object Serialization
+InputStream (a subclass of InputStream) to establish pipes between two threads in a pro-
+gram. One thread sends data to another by writing to a PipedOutputStream. The target
+thread reads information from the pipe via a PipedInputStream. 
+Filter Streams
+A FilterInputStream filters an InputStream, and a FilterOutputStream filters an Out-
+putStream. Filtering means simply that the filter stream provides additional functionality,
+such as aggregating bytes into meaningful primitive-type units. FilterInputStream and
+FilterOutputStream are typically used as superclasses, so some of their filtering capabili-
+ties are provided by their subclasses.
+A PrintStream (a subclass of FilterOutputStream) performs text output to the spec-
+ified stream. Actually, we’ve been using PrintStream output throughout the text to this
+point—System.out and System.err are PrintStream objects. 
+Data Streams
+Reading data as raw bytes is fast, but crude. Usually, programs read data as aggregates of
+bytes that form ints, floats, doubles and so on. Java programs can use several classes to
+input and output data in aggregate form.
+Interface DataInput describes methods for reading primitive types from an input
+stream. Classes DataInputStream and RandomAccessFile each implement this interface
+to read sets of bytes and view them as primitive-type values. Interface DataInput includes
+methods such as readBoolean, readByte, readChar, readDouble, readFloat, readFully
+(for byte arrays), readInt, readLong, readShort, readUnsignedByte, readUnsigned-
+Short, readUTF (for reading Unicode characters encoded by Java—we discuss UTF
+encoding in Appendix H) and skipBytes.
+Interface DataOutput describes a set of methods for writing primitive types to an
+output stream. Classes DataOutputStream (a subclass of FilterOutputStream) and Ran-
+domAccessFile each implement this interface to write primitive-type values as bytes.
+Interface DataOutput includes overloaded versions of method write (for a byte or for a
+byte array) and methods writeBoolean, writeByte, writeBytes, writeChar, writeChars
+(for Unicode Strings), writeDouble, writeFloat, writeInt, writeLong, writeShort
+and writeUTF (to output text modified for Unicode).
+Buffered Streams
+Buffering is an I/O-performance-enhancement technique. With a BufferedOutput-
+Stream (a subclass of class FilterOutputStream), each output statement does not neces-
+sarily result in an actual physical transfer of data to the output device (which is a slow
+operation compared to processor and main memory speeds). Rather, each output opera-
+tion is directed to a region in memory called a buffer that’s large enough to hold the data
+of many output operations. Then, actual transfer to the output device is performed in one
+large physical output operation each time the buffer fills. The output operations directed
+to the output buffer in memory are often called logical output operations. With a Buff-
+eredOutputStream, a partially filled buffer can be forced out to the device at any time by
+invoking the stream object’s flush method.
+Using buffering can greatly increase the performance of an application. Typical I/O
+operations are extremely slow compared with the speed of accessing data in computer
+
+
+PDF page 719
+15.7  (Optional) Additional java.io Classes
+675
+memory. Buffering reduces the number of I/O operations by first combining smaller out-
+puts together in memory. The number of actual physical I/O operations is small compared
+with the number of I/O requests issued by the program. Thus, the program that’s using
+buffering is more efficient.
+With a BufferedInputStream (a subclass of class FilterInputStream), many “log-
+ical” chunks of data from a file are read as one large physical input operation into a
+memory buffer. As a program requests each new chunk of data, it’s taken from the buffer.
+(This procedure is sometimes referred to as a logical input operation.) When the buffer is
+empty, the next actual physical input operation from the input device is performed to read
+in the next group of “logical” chunks of data. Thus, the number of actual physical input
+operations is small compared with the number of read requests issued by the program.
+Memory-Based byte Array Steams
+Java stream I/O includes capabilities for inputting from byte arrays in memory and out-
+putting to byte arrays in memory. A ByteArrayInputStream (a subclass of InputStream)
+reads from a byte array in memory. A ByteArrayOutputStream (a subclass of Output-
+Stream) outputs to a byte array in memory. One use of byte-array I/O is data validation.
+A program can input an entire line at a time from the input stream into a byte array. Then
+a validation routine can scrutinize the contents of the byte array and correct the data if
+necessary. Finally, the program can proceed to input from the byte array, “knowing” that
+the input data is in the proper format. Outputting to a byte array is a nice way to take
+advantage of the powerful output-formatting capabilities of Java streams. For example,
+data can be stored in a byte array, using the same formatting that will be displayed at a
+later time, and the byte array can then be output to a file to preserve the formatting.
+Sequencing Input from Multiple Streams
+A SequenceInputStream (a subclass of InputStream) logically concatenates several Input-
+Streams—the program sees the group as one continuous InputStream. When the program
+reaches the end of one input stream, that stream closes, and the next stream in the se-
+quence opens.
+15.7.2 Interfaces and Classes for Character-Based Input and Output
+In addition to the byte-based streams, Java provides the Reader and Writer abstract
+classes, which are character-based streams like those you used for text-file processing in
+Section 15.4. Most of the byte-based streams have corresponding character-based concrete
+Reader or Writer classes.
+Character-Based Buffering Readers and Writers
+Classes BufferedReader (a subclass of abstract class Reader) and BufferedWriter (a
+subclass of abstract class Writer) enable buffering for character-based streams. Remem-
+ber that character-based streams use Unicode characters—such streams can process data
+in any language that the Unicode character set represents.
+Performance Tip 15.1
+Buffered I/O can yield significant performance improvements over unbuffered I/O.
+
+
+PDF page 720
+676
+Chapter 15
+Files, Streams and Object Serialization
+Memory-Based char Array Readers and Writers
+Classes CharArrayReader and CharArrayWriter read and write, respectively, a stream of
+characters to a char array. A LineNumberReader (a subclass of BufferedReader) is a buff-
+ered character stream that keeps track of the number of lines read—newlines, returns and
+carriage-return–line-feed combinations increment the line count. Keeping track of line
+numbers can be useful if the program needs to inform the reader of an error on a specific
+line.
+Character-Based File, Pipe and String Readers and Writers
+An InputStream can be converted to a Reader via class InputStreamReader. Similarly, an
+OutputStream can be converted to a Writer via class OutputStreamWriter. Class File-
+Reader (a subclass of InputStreamReader) and class FileWriter (a subclass of Output-
+StreamWriter) read characters from and write characters to a file, respectively. Class
+PipedReader and class PipedWriter implement piped-character streams for transferring
+data between threads. Class StringReader and StringWriter read characters from and
+write characters to Strings, respectively. A PrintWriter writes characters to a stream.
+15.8 Wrap-Up
+In this chapter, you learned how to manipulate persistent data. We compared byte-based
+and character-based streams, and introduced several classes from packages java.io and
+java.nio.file. You used classes Files and Paths and interfaces Path and Directo-
+ryStream to retrieve information about files and directories. You used sequential-access
+file processing to manipulate records that are stored in order by the record-key field. You
+learned the differences between text-file processing and object serialization, and used seri-
+alization to store and retrieve entire objects. The chapter concluded with a small example
+of using a JFileChooser dialog to allow users to easily select files from a GUI. The next
+chapter discusses Java’s classes for manipulating collections of data—such as class Array-
+List, which we introduced in Section 7.16.
+Summary 
+Section 15.1 Introduction
+• Computers use files for long-term retention of large amounts of persistent data (p. 645), even
+after the programs that created the data terminate.
+• Computers store files on secondary storage devices (p. 645) such as hard disks.
+Section 15.2 Files and Streams
+• Java views each file as a sequential stream of bytes (p. 645).
+• Every operating system provides a mechanism to determine the end of a file, such as an end-of-
+file marker (p. 645) or a count of the total bytes in the file.
+• Byte-based streams (p. 646) represent data in binary format.
+• Character-based streams (p. 646) represent data as sequences of characters.
+• Files created using byte-based streams are binary files (p. 646). Files created using character-
+based streams are text files (p. 646). Text files can be read by text editors, whereas binary files are
+read by a program that converts the data to a human-readable format.
+
+
+PDF page 721
+ Summary
+677
+• Java also can associate streams with different devices. Three stream objects are associated with
+devices when a Java program begins executing—System.in, System.out and System.err.
+Section 15.3 Using NIO Classes and Interfaces to Get File and Directory Information
+• A Path (p. 647) represents the location of a file or directory. Path objects do not open files or
+provide any file-processing capabilities. 
+• Class Paths (p. 647) is used to get a Path object representing a file or directory location. 
+• Class Files (p. 647) provides static methods for common file and directory manipulations, in-
+cluding methods for copying files; creating and deleting files and directories; getting information
+about files and directories; reading the contents of files; getting objects that allow you to manip-
+ulate the contents of files and directories; and more.
+• A DirectoryStream (p. 647) enables a program to iterate through the contents of a directory.
+• The static method get (p. 647) of class Paths converts a String representing a file’s or directo-
+ry’s location into a Path object. 
+• Character-based input and output can be performed with classes Scanner and Formatter.
+• Class Formatter (p. 647) enables formatted data to be output to the screen or to a file in a man-
+ner similar to System.out.printf.
+• An absolute path (p. 647) contains all the directories, starting with the root directory (p. 647),
+that lead to a specific file or directory. Every file or directory on a disk drive has the same root
+directory in its path.
+• A relative path (p. 647) starts from the directory in which the application began executing.
+• Files static method exists (p. 648) receives a Path and determines whether it exists (either as
+a file or as a directory) on disk.
+• Path method getFileName (p. 648) gets the String name of a file or directory without any loca-
+tion information. 
+• Files static method isDirectory (p. 648) receives a Path and returns a boolean indicating
+whether that Path represents a directory on disk. 
+• Path method isAbsolute (p. 648) returns a boolean indicating whether a Path represents an ab-
+solute path to a file or directory. 
+• Files static method getLastModifiedTime (p. 648) receives a Path and returns a FileTime
+(package java.nio.file.attribute) indicating when the file was last modified. 
+• Files static method size (p. 648) receives a Path and returns a long representing the number
+of bytes in the file or directory. For directories, the value returned is platform specific.  
+• Path method toString (p. 648) returns a String representation of the Path. 
+• Path method toAbsolutePath (p. 648) converts the Path on which it’s called to an absolute path. 
+• Files static method newDirectoryStream (p. 648) returns a DirectoryStream<Path> contain-
+ing Path objects for a directory’s contents. 
+• A separator character (p. 650) is used to separate directories and files in the path.
+Section 15.4 Sequential-Access Text Files
+• Java imposes no structure on a file. You must structure files to meet your application’s needs.
+• To retrieve data sequentially from a file, programs normally start from the beginning of the file
+and read all the data consecutively until the desired information is found.
+• Data in many sequential files cannot be modified without the risk of destroying other data in the
+file. Records in a sequential-access file are usually updated by rewriting the entire file.
+
+
+PDF page 722
+678
+Chapter 15
+Files, Streams and Object Serialization
+Section 15.5 Object Serialization
+• Java provides a mechanism called object serialization (p. 662) that enables entire objects to be
+written to or read from a stream.
+• A serialized object (p. 662) is represented as a sequence of bytes that includes the object’s data as
+well as information about the object’s type and the types of data it stores.
+• After a serialized object has been written into a file, it can be read from the file and deserialized
+(p. 662) to recreate the object in memory.
+• Classes ObjectInputStream (p. 662) and ObjectOutputStream (p. 662) enable entire objects to
+be read from or written to a stream (possibly a file).
+• Only classes that implement interface Serializable (p. 663) can be serialized and deserialized.
+• The ObjectOutput interface (p. 662) contains method writeObject (p. 663), which takes an Ob-
+ject as an argument and writes its information to an OutputStream. A class that implements this
+interface, such as ObjectOutputStream, would ensure that the Object is Serializable.
+• The ObjectInput interface (p. 662) contains method readObject (p. 663), which reads and re-
+turns a reference to an Object from an InputStream. After an object has been read, its reference
+can be cast to the object’s actual type.
+Section 15.6 Opening Files with JFileChooser
+• Class JFileChooser (p. 670) is used to display a dialog that enables users of a program to easily
+select files or directories from a GUI.
+Section 15.7 (Optional) Additional java.io Classes
+• InputStream and OutputStream are abstract classes for performing byte-based I/O. 
+• Pipes (p. 673) are synchronized communication channels between threads. One thread sends
+data via a PipedOutputStream (p. 673). The target thread reads information from the pipe via a
+PipedInputStream (p. 673). 
+• A filter stream (p. 674) provides additional functionality, such as aggregating data bytes into
+meaningful primitive-type units. FilterInputStream (p. 674) and FilterOutputStream are typ-
+ically extended, so some of their filtering capabilities are provided by their concrete subclasses.
+• A PrintStream (p. 674) performs text output. System.out and System.err are PrintStreams. 
+• Interface DataInput describes methods for reading primitive types from an input stream. Classes
+DataInputStream (p. 674) and RandomAccessFile each implement this interface.
+• Interface DataOutput describes methods for writing primitive types to an output stream. Classes
+DataOutputStream (p. 674) and RandomAccessFile each implement this interface. 
+• Buffering is an I/O-performance-enhancement technique. Buffering reduces the number of I/O
+operations by combining smaller outputs together in memory. The number of physical I/O op-
+erations is much smaller than the number of I/O requests issued by the program. 
+• With a BufferedOutputStream (p. 674) each output operation is directed to a buffer (p. 674) large
+enough to hold the data of many output operations. Transfer to the output device is performed in
+one large physical output operation (p. 674) when the buffer fills. A partially filled buffer can be
+forced out to the device at any time by invoking the stream object’s flush method (p. 674).
+• With a BufferedInputStream (p. 675), many “logical” chunks of data from a file are read as one
+large physical input operation (p. 675) into a memory buffer. As a program requests data, it’s taken
+from the buffer. When the buffer is empty, the next actual physical input operation is performed.
+• A ByteArrayInputStream reads from a byte array in memory. A ByteArrayOutputStream outputs
+to a byte array in memory. 
+
+
+PDF page 723
+ Self-Review Exercises
+679
+• A SequenceInputStream concatenates several InputStreams. When the program reaches the end
+of an input stream, that stream closes, and the next stream in the sequence opens.
+• The Reader (p. 675) and Writer (p. 675) abstract classes are Unicode character-based streams.
+Most byte-based streams have corresponding character-based concrete Reader or Writer classes.
+• Classes BufferedReader (p. 675) and BufferedWriter (p. 675) buffer character-based streams. 
+• Classes CharArrayReader (p. 676) and CharArrayWriter (p. 676) manipulate char arrays. 
+• A LineNumberReader (p. 676) is a buffered character stream that tracks the number of lines read.
+• Classes FileReader (p. 676) and FileWriter (p. 676) perform character-based file I/O. 
+• Class PipedReader (p. 676) and class PipedWriter (p. 676) implement piped-character streams
+for transferring data between threads. 
+• Class StringReader (p. 676) and StringWriter (p. 676) read characters from and write charac-
+ters to Strings, respectively. A PrintWriter (p. 654) writes characters to a stream.
+Self-Review Exercises 
+15.1
+Determine whether each of the following statements is true or false. If false, explain why.
+a) You must explicitly create the stream objects System.in, System.out and System.err.
+b) When reading data from a file using class Scanner, if you wish to read data in the file mul-
+tiple times, the file must be closed and reopened to read from the beginning of the file. 
+c)
+Files static method exists receives a Path and determines whether it exists (either as
+a file or as a directory) on disk
+d) Binary files are human readable in a text editor.
+e) An absolute path contains all the directories, starting with the root directory, that lead
+to a specific file or directory.
+f)
+Class Formatter contains method printf, which enables formatted data to be output
+to the screen or to a file.
+15.2
+Complete the following tasks, assuming that each applies to the same program:
+a) Write a statement that opens file "oldmast.txt" for input—use Scanner variable in-
+OldMaster.
+b) Write a statement that opens file "trans.txt" for input—use Scanner variable in-
+Transaction.
+c) Write a statement that opens file "newmast.txt" for output (and creation)—use for-
+matter variable outNewMaster.
+d) Write the statements needed to read a record from the file "oldmast.txt". Use the data
+to create an object of class Account—use Scanner variable inOldMaster. Assume that
+class Account is the same as the Account class in Fig. 15.9.
+e) Write the statements needed to read a record from the file "trans.txt". The record is
+an object of class TransactionRecord—use Scanner variable inTransaction. Assume
+that class TransactionRecord contains method setAccount (which takes an int) to set
+the account number and method setAmount (which takes a double) to set the amount
+of the transaction.
+f)
+Write a statement that outputs a record to the file "newmast.txt". The record is an ob-
+ject of type Account—use Formatter variable outNewMaster. 
+15.3
+Complete the following tasks, assuming that each applies to the same program:
+a) Write a statement that opens file "oldmast.ser" for input—use ObjectInputStream
+variable inOldMaster to wrap an InputStream object.
+b) Write a statement that opens file "trans.ser" for input—use ObjectInputStream vari-
+able inTransaction to wrap an InputStream object.
+
+
+PDF page 724
+680
+Chapter 15
+Files, Streams and Object Serialization
+c) Write a statement that opens file "newmast.ser" for output (and creation)—use
+ObjectOutputStream variable outNewMaster to wrap an OutputStream.
+d) Write a statement that reads a record from the file "oldmast.ser". The record is an
+object of class Account—use ObjectInputStream variable inOldMaster. Assume class
+Account is the same as the Account class in Fig. 15.9
+e) Write a statement that reads a record from the file "trans.ser". The record is an object
+of class TransactionRecord—use ObjectInputStream variable inTransaction.
+f)
+Write a statement that outputs a record of type Account to the file "newmast.ser"—use
+ObjectOutputStream variable outNewMaster. 
+Answers to Self-Review Exercises 
+15.1
+a) False. These three streams are created for you when a Java application begins executing.
+b) True. c) True. d) False. Text files are human readable in a text editor. Binary files might be hu-
+man readable, but only if the bytes in the file represent ASCII characters. e) True. f) False. Class
+Formatter contains method format, which enables formatted data to be output to the screen or to
+a file.
+15.2
+a)
+Scanner inOldMaster = new Scanner(Paths.get("oldmast.txt"));
+b)
+Scanner inTransaction = new Scanner(Paths.get("trans.txt")); 
+c)
+Formatter outNewMaster = new Formatter("newmast.txt"); 
+d)
+Account account = new Account();
+account.setAccount(inOldMaster.nextInt());
+account.setFirstName(inOldMaster.next());
+account.setLastName(inOldMaster.next());
+account.setBalance(inOldMaster.nextDouble()); 
+e)
+TransactionRecord transaction = new Transaction();
+transaction.setAccount(inTransaction.nextInt());
+transaction.setAmount(inTransaction.nextDouble()); 
+f)
+outNewMaster.format("%d %s %s %.2f%n",
+   account.getAccount(), account.getFirstName(),
+   account.getLastName(), account.getBalance()); 
+15.3
+a)
+ObjectInputStream inOldMaster = new ObjectInputStream(
+   Files.newInputStream(Paths.get("oldmast.ser"))); 
+b)
+ObjectInputStream inTransaction = new ObjectInputStream(
+   Files.newOutputStream(Paths.get("trans.ser"))); 
+c)
+ObjectOutputStream outNewMaster = new ObjectOutputStream(
+   Files.newOutputStream(Paths.get("newmast.ser"))); 
+d)
+Account = (Account) inOldMaster.readObject(); 
+e)
+transactionRecord = (TransactionRecord) inTransaction.readObject(); 
+f)
+outNewMaster.writeObject(newAccount); 
+Exercises
+15.4
+(File Matching) Self-Review Exercise 15.2 asked you to write a series of single statements.
+Actually, these statements form the core of an important type of file-processing program—namely,
+a file-matching program. In commercial data processing, it’s common to have several files in each
+application system. In an accounts receivable system, for example, there’s generally a master file con-
+taining detailed information about each customer, such as the customer’s name, address, telephone
+number, outstanding balance, credit limit, discount terms, contract arrangements and possibly a
+condensed history of recent purchases and cash payments.
+
+
+PDF page 725
+ Exercises
+681
+As transactions occur (i.e., sales are made and payments arrive in the mail), information about
+them is entered into a file. At the end of each business period (a month for some companies, a
+week for others, and a day in some cases), the file of transactions (called "trans.txt") is applied to
+the master file (called "oldmast.txt") to update each account’s purchase and payment record.
+During an update, the master file is rewritten as the file "newmast.txt", which is then used at the
+end of the next business period to begin the updating process again.
+File-matching programs must deal with certain problems that do not arise in single-file pro-
+grams. For example, a match does not always occur. If a customer on the master file has not made
+any purchases or cash payments in the current business period, no record for this customer will
+appear on the transaction file. Similarly, a customer who did make some purchases or cash pay-
+ments could have just moved to this community, and if so, the company may not have had a
+chance to create a master record for this customer.
+Write a complete file-matching accounts receivable program. Use the account number on
+each file as the record key for matching purposes. Assume that each file is a sequential text file with
+records stored in increasing account-number order.
+a) Define class TransactionRecord. Objects of this class contain an account number and
+amount for the transaction. Provide methods to modify and retrieve these values.
+b) Modify class Account in Fig. 15.9 to include method combine, which takes a Transac-
+tionRecord object and combines the balance of the Account object and the amount val-
+ue of the TransactionRecord object.
+c) Write a program to create data for testing the program. Use the sample account data in
+Figs. 15.14 and 15.15. Run the program to create the files trans.txt and oldmast.txt
+to be used by your file-matching program.
+d) Create class FileMatch to perform the file-matching functionality. The class should
+contain methods that read oldmast.txt and trans.txt. When a match occurs (i.e., re-
+cords with the same account number appear in both the master file and the transaction
+Master file
+account number
+Name
+Balance
+100
+Alan Jones
+348.17
+300
+Mary Smith
+27.19
+500
+Sam Sharp
+0.00
+700
+Suzy Green
+–14.22
+Fig. 15.14 | Sample data for master file.
+Transaction file
+account number
+Transaction 
+amount
+100
+27.14
+300
+62.11
+400
+100.56
+900
+82.17
+Fig. 15.15 | Sample data for transaction file.

@@ -1,0 +1,105 @@
+PDF page 630
+Fig. 13.31: Shapes2JPanel.java
+2
+// Demonstrating a general path.
+3
+import java.awt.Color;
+4
+import java.awt.Graphics;
+5
+import java.awt.Graphics2D;
+6
+import java.awt.geom.GeneralPath;
+7
+import java.security.SecureRandom;
+8
+import javax.swing.JPanel;
+9
+10
+public class Shapes2JPanel extends JPanel 
+11
+{
+12
+   // draw general paths
+13
+   @Override
+14
+   public void paintComponent(Graphics g)
+15
+   {
+16
+      super.paintComponent(g); 
+17
+      SecureRandom random = new SecureRandom(); 
+18
+19
+      int[] xPoints = {55, 67, 109, 73, 83, 55, 27, 37, 1, 43};
+20
+      int[] yPoints = {0, 36, 36, 54, 96, 72, 96, 54, 36, 36}; 
+21
+22
+      Graphics2D g2d = (Graphics2D) g;
+23
+      
+ 
+24
+25
+      
+26
+      
+27
+28
+      // create the star--this does not draw the star
+29
+      for (int count = 1; count < xPoints.length; count++)
+30
+         
+31
+32
+      
+33
+34
+      
+35
+36
+      // rotate around origin and draw stars in random colors
+37
+      for (int count = 1; count <= 20; count++) 
+38
+      {
+39
+         
+40
+Fig. 13.31 | Java 2D general paths. (Part 1 of 2.)
+GeneralPath star = new GeneralPath();
+// set the initial coordinate of the General Path
+star.moveTo(xPoints[0], yPoints[0]);       
+star.lineTo(xPoints[count], yPoints[count]);
+star.closePath(); // close the shape
+g2d.translate(150, 150); // translate the origin to (150, 150)
+g2d.rotate(Math.PI / 10.0); // rotate coordinate system
+
+
+PDF page 631
+13.8  Java 2D API
+587
+Lines 19–20 (Fig. 13.31) declare two int arrays representing the x- and y-coordinates
+of the points in the star. Line 23 creates GeneralPath object star. Line 26 uses General-
+Path method moveTo to specify the first point in the star. The for statement in lines 29–
+41
+         // set random drawing color
+42
+         g2d.setColor(new Color(random.nextInt(256),
+43
+            random.nextInt(256), random.nextInt(256)));
+44
+45
+         
+46
+      } 
+47
+   } 
+48
+} // end class Shapes2JPanel
+1
+// 

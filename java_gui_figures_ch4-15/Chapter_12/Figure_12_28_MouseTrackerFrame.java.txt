@@ -1,0 +1,246 @@
+PDF page 559
+Fig. 12.28: MouseTrackerFrame.java
+2
+// Mouse event handling.
+3
+import java.awt.Color;
+4
+import java.awt.BorderLayout;
+5
+import java.awt.event.MouseListener;
+6
+import java.awt.event.MouseMotionListener;
+7
+import java.awt.event.MouseEvent;
+8
+import javax.swing.JFrame;
+9
+import javax.swing.JLabel;
+10
+import javax.swing.JPanel;
+11
+12
+public class MouseTrackerFrame extends JFrame
+13
+{
+14
+   private final JPanel mousePanel; // panel in which mouse events occur
+15
+   private final JLabel statusBar; // displays event information
+16
+17
+   // MouseTrackerFrame constructor sets up GUI and 
+18
+   // registers mouse event handlers
+19
+   public MouseTrackerFrame()
+20
+   {
+21
+      super("Demonstrating Mouse Events");
+22
+23
+      
+24
+      
+25
+      
+26
+27
+      
+28
+      
+29
+30
+      
+31
+      
+32
+      
+33
+      
+34
+   } 
+35
+Fig. 12.28 | Mouse event handling. (Part 1 of 3.)
+mousePanel = new JPanel();                                  
+mousePanel.setBackground(Color.WHITE);                      
+add(mousePanel, BorderLayout.CENTER); // add panel to JFrame
+statusBar = new JLabel("Mouse outside JPanel");           
+add(statusBar, BorderLayout.SOUTH); // add label to JFrame
+// create and register listener for mouse and mouse motion events
+MouseHandler handler = new MouseHandler();                       
+mousePanel.addMouseListener(handler);                          
+mousePanel.addMouseMotionListener(handler);                    
+
+
+PDF page 560
+516
+Chapter 12
+GUI Components: Part 1
+36
+   
+37
+   
+38
+   {
+39
+      // MouseListener event handlers
+40
+      // handle event when mouse released immediately after press
+41
+      @Override
+42
+      
+43
+      {
+44
+         statusBar.setText(String.format("Clicked at [%d, %d]", 
+45
+            
+, 
+));
+46
+      } 
+47
+48
+      // handle event when mouse pressed
+49
+      @Override
+50
+      
+51
+      {
+52
+         statusBar.setText(String.format("Pressed at [%d, %d]", 
+53
+            
+, 
+));
+54
+      }
+55
+56
+      // handle event when mouse released
+57
+      @Override
+58
+      
+59
+      {
+60
+         statusBar.setText(String.format("Released at [%d, %d]", 
+61
+            
+, 
+));
+62
+      } 
+63
+64
+      // handle event when mouse enters area
+65
+      @Override
+66
+      
+67
+      {
+68
+         statusBar.setText(String.format("Mouse entered at [%d, %d]", 
+69
+            
+, 
+));
+70
+         
+71
+      } 
+72
+73
+      // handle event when mouse exits area
+74
+      @Override
+75
+      
+76
+      {
+77
+         statusBar.setText("Mouse outside JPanel");
+78
+         
+79
+      } 
+80
+81
+      // MouseMotionListener event handlers
+82
+      // handle event when user drags mouse with button pressed
+83
+      @Override
+84
+      
+85
+      {
+86
+         statusBar.setText(String.format("Dragged at [%d, %d]", 
+87
+            
+, 
+));
+88
+      }
+Fig. 12.28 | Mouse event handling. (Part 2 of 3.)
+private class MouseHandler implements MouseListener,
+   MouseMotionListener                              
+public void mouseClicked(MouseEvent event)’
+event.getX()
+event.getY()
+public void mousePressed(MouseEvent event)
+event.getX()
+event.getY()
+public void mouseReleased(MouseEvent event)
+event.getX()
+event.getY()
+public void mouseEntered(MouseEvent event)
+event.getX()
+event.getY()
+mousePanel.setBackground(Color.GREEN);
+public void mouseExited(MouseEvent event)
+mousePanel.setBackground(Color.WHITE);
+public void mouseDragged(MouseEvent event)
+event.getX()
+event.getY()
+
+
+PDF page 561
+12.14  Mouse Event Handling
+517
+Line 23 creates JPanel mousePanel. This JPanel’s mouse events aretracked by the app.
+Line 24 sets mousePanel’s background color to white. When the user moves the mouse into
+the mousePanel, the application will change mousePanel’s background color to green. When
+the user moves the mouse out of the mousePanel, the application will change the background
+color back to white. Line 25 attaches mousePanel to the JFrame. As you’ve learned, you typ-
+ically must specify the layout of the GUI components in a JFrame. In that section, we intro-
+89
+90
+      // handle event when user moves mouse
+91
+      @Override
+92
+      
+93
+      {
+94
+         statusBar.setText(String.format("Moved at [%d, %d]", 
+95
+            
+, 
+));
+96
+      } 
+97
+   } // end inner class MouseHandler
+98
+} // end class MouseTrackerFrame
+1
+// 
